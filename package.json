@@ -4,10 +4,10 @@
   "scripts": {
     "build": "turbo run build",
     "build:web": "turbo run build --filter=web",
-    "build:docs": "turbo run build --filter=docs",
+    "build:api": "turbo run build --filter=api",
     "dev": "turbo run dev",
     "dev:web": "turbo dev --filter=web",
-    "dev:docs": "turbo dev --filter=docs",
+    "dev:api": "turbo dev --filter=api",
     "lint": "turbo run lint",
     "format": "prettier --write \"**/*.{ts,tsx,md}\"",
     "check-types": "turbo run check-types"
