@@ -1,0 +1,176 @@
+
+import type { Equipment } from "@/types/equipment";
+
+export const mockEquipment: Equipment[] = [
+  {
+    id: "weapon-001",
+    name: "紫电太刀",
+    category: "weapon",
+    slot: "sword",
+    rarity: "legendary",
+    level: 150,
+    description: "以迅捷攻击和高爆发为特色的演示武器。",
+    icon: "⚔️",
+    stats: [
+      { name: "攻击力", value: 320 },
+      { name: "暴击率", value: "8%" },
+      { name: "攻击速度", value: "12%" },
+    ],
+    affixes: [
+      {
+        id: "affix-001",
+        name: "攻击强化",
+        description: "提高攻击能力。",
+        value: "+12%",
+      },
+      {
+        id: "affix-002",
+        name: "暴击强化",
+        description: "提高暴击相关能力。",
+        value: "+8%",
+      },
+    ],
+    set: {
+      id: "set-001",
+      name: "紫电套装",
+      description: "示例套装效果。",
+    },
+    gameVersion: "Demo 0.1",
+  },
+  {
+    id: "weapon-002",
+    name: "苍龙双刀",
+    category: "weapon",
+    slot: "dual-swords",
+    rarity: "epic",
+    level: 145,
+    description: "强调高速连击的演示武器。",
+    icon: "⚔️",
+    stats: [
+      { name: "攻击力", value: 265 },
+      { name: "攻击速度", value: "18%" },
+    ],
+    affixes: [
+      {
+        id: "affix-003",
+        name: "连击强化",
+        description: "提高连续攻击能力。",
+        value: "+10%",
+      },
+    ],
+    gameVersion: "Demo 0.1",
+  },
+  {
+    id: "weapon-003",
+    name: "山岳长枪",
+    category: "weapon",
+    slot: "spear",
+    rarity: "rare",
+    level: 140,
+    description: "强调稳定攻击距离的演示武器。",
+    icon: "🔱",
+    stats: [
+      { name: "攻击力", value: 290 },
+      { name: "防御力", value: 25 },
+    ],
+    affixes: [
+      {
+        id: "affix-004",
+        name: "防御强化",
+        description: "提高防御能力。",
+        value: "+6%",
+      },
+    ],
+    gameVersion: "Demo 0.1",
+  },
+  {
+    id: "armor-001",
+    name: "玄铁头盔",
+    category: "armor",
+    slot: "helmet",
+    rarity: "legendary",
+    level: 150,
+    description: "具有较高防御能力的演示头盔。",
+    icon: "🪖",
+    stats: [
+      { name: "防御力", value: 120 },
+      { name: "生命值", value: 180 },
+    ],
+    affixes: [
+      {
+        id: "affix-005",
+        name: "生命强化",
+        description: "提高角色生命值。",
+        value: "+8%",
+      },
+    ],
+    set: {
+      id: "set-002",
+      name: "玄铁套装",
+      description: "示例套装效果。",
+    },
+    gameVersion: "Demo 0.1",
+  },
+  {
+    id: "armor-002",
+    name: "龙鳞胸甲",
+    category: "armor",
+    slot: "chest",
+    rarity: "epic",
+    level: 145,
+    description: "攻防兼顾的演示胸甲。",
+    icon: "🛡️",
+    stats: [
+      { name: "防御力", value: 210 },
+      { name: "生命值", value: 260 },
+    ],
+    affixes: [
+      {
+        id: "affix-006",
+        name: "伤害减免",
+        description: "降低受到的伤害。",
+        value: "+5%",
+      },
+    ],
+    gameVersion: "Demo 0.1",
+  },
+  {
+    id: "armor-003",
+    name: "影行护腿",
+    category: "armor",
+    slot: "legs",
+    rarity: "rare",
+    level: 140,
+    description: "轻量化的演示护腿。",
+    icon: "🥾",
+    stats: [
+      { name: "防御力", value: 90 },
+      { name: "移动速度", value: "5%" },
+    ],
+    affixes: [],
+    gameVersion: "Demo 0.1",
+  },
+  {
+    id: "accessory-001",
+    name: "龙玉护符",
+    category: "accessory",
+    slot: "accessory",
+    rarity: "legendary",
+    level: 150,
+    description: "提供综合属性加成的演示饰品。",
+    icon: "💎",
+    stats: [
+      { name: "生命值", value: 100 },
+      { name: "攻击力", value: 30 },
+    ],
+    affixes: [
+      {
+        id: "affix-007",
+        name: "综合强化",
+        description: "提供综合属性加成。",
+        value: "+5%",
+      },
+    ],
+    gameVersion: "Demo 0.1",
+  },
+];
