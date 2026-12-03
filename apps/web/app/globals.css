@@ -1,30 +1,55 @@
+
+@import "tailwindcss";
+
+/* Tailwind CSS 4 主题变量 */
+@theme {
+  --color-background: #0b0d12;
+  --color-sidebar: #10131a;
+  --color-card: #161b25;
+  --color-card-hover: #1c2330;
+
+  --color-primary: #8b7cff;
+  --color-accent: #39c6a5;
+
+  --color-muted: #929baa;
+  --color-border: #252c39;
+
+  --color-text-main: #f1f3f8;
+}
+
+/* 全局基础样式 */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
-
-body {
-  color: var(--foreground);
-  background: var(--background);
+  color-scheme: dark;
 }
 
 * {
   box-sizing: border-box;
-  padding: 0;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
   margin: 0;
+  background-color: var(--color-background);
+  color: var(--color-text-main);
+  font-family:
+    Arial,
+    "Microsoft YaHei",
+    "PingFang SC",
+    sans-serif;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
 }
 
 a {
@@ -32,19 +57,6 @@ a {
   text-decoration: none;
 }
 
-.imgDark {
-  display: none;
-}
-
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
-
-  .imgLight {
-    display: none;
-  }
-  .imgDark {
-    display: unset;
-  }
+::selection {
+  background-color: #8b7cff55;
 }

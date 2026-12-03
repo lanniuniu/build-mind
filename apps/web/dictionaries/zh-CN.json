@@ -1,0 +1,14 @@
+{
+    "navigation": {
+      "home": "首页",
+      "builds": "Build 构筑",
+      "agent": "AI Agent",
+      "equipment": "装备资料",
+      "skills": "技能资料"
+    },
+    "dashboard": {
+      "welcome": "欢迎回来，开始你的构筑之旅",
+      "createBuild": "新建 Build",
+      "agentTitle": "让 AI 帮你构筑下一套 Build"
+    }
+  }
