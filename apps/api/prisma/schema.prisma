@@ -1,0 +1,118 @@
+
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+enum EquipmentCategory {
+  weapon
+  armor
+  accessory
+}
+
+enum EquipmentSlot {
+  sword
+  dual_swords
+  spear
+  helmet
+  chest
+  gloves
+  legs
+  boots
+  accessory
+}
+
+enum EquipmentRarity {
+  common
+  rare
+  epic
+  legendary
+}
+
+model Equipment {
+  id          String            @id @default(cuid()) @db.VarChar(30)
+  name        String            @db.VarChar(100)
+  category    EquipmentCategory
+  slot        EquipmentSlot
+  rarity      EquipmentRarity
+
+  level       Int               @default(1)
+  description String?           @db.Text
+  icon        String?           @db.VarChar(255)
+
+  gameVersion String            @db.VarChar(50)
+  source      String?           @db.VarChar(500)
+  verified    Boolean           @default(false)
+
+  stats       EquipmentStat[]
+  affixes     EquipmentAffix[]
+
+  setId       String?           @db.VarChar(30)
+  set         EquipmentSet?     @relation(fields: [setId], references: [id], onDelete: SetNull)
+
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+
+  @@index([category])
+  @@index([slot])
+  @@index([rarity])
+  @@index([name])
+  @@index([gameVersion])
+}
+
+model EquipmentStat {
+  id          String    @id @default(cuid()) @db.VarChar(30)
+  equipmentId String    @db.VarChar(30)
+
+  name        String    @db.VarChar(100)
+  value       String    @db.VarChar(100)
+  sortOrder   Int       @default(0)
+
+  equipment   Equipment @relation(fields: [equipmentId], references: [id], onDelete: Cascade)
+
+  @@index([equipmentId])
+}
+
+model EquipmentAffix {
+  id          String    @id @default(cuid()) @db.VarChar(30)
+  equipmentId String    @db.VarChar(30)
+
+  name        String    @db.VarChar(100)
+  description String    @db.Text
+  value       String?   @db.VarChar(100)
+  sortOrder   Int       @default(0)
+
+  equipment   Equipment @relation(fields: [equipmentId], references: [id], onDelete: Cascade)
+
+  @@index([equipmentId])
+}
+
+model EquipmentSet {
+  id          String            @id @default(cuid()) @db.VarChar(30)
+  name        String            @db.VarChar(100)
+  description String?           @db.Text
+
+  equipment   Equipment[]
+  bonuses     EquipmentSetBonus[]
+
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+}
+
+model EquipmentSetBonus {
+  id          String       @id @default(cuid()) @db.VarChar(30)
+  setId       String       @db.VarChar(30)
+
+  requiredCount Int
+  name          String     @db.VarChar(100)
+  description   String     @db.Text
+
+  set           EquipmentSet @relation(fields: [setId], references: [id], onDelete: Cascade)
+
+  @@index([setId])
+}
