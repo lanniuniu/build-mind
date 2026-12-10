@@ -40,7 +40,7 @@ import {
   
   const slotLabels: Record<string, string> = {
     sword: "太刀",
-    "dual-swords": "双刀",
+    dual_swords: "双刀",
     spear: "长枪",
     helmet: "头盔",
     chest: "胸甲",

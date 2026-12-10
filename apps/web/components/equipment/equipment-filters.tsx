@@ -30,7 +30,7 @@ const categories = [
 const slots = [
   { label: "全部槽位", value: "all" },
   { label: "太刀", value: "sword" },
-  { label: "双刀", value: "dual-swords" },
+  { label: "双刀", value: "dual_swords" },
   { label: "长枪", value: "spear" },
   { label: "头盔", value: "helmet" },
   { label: "胸甲", value: "chest" },

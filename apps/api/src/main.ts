@@ -5,6 +5,10 @@ import { ValidationPipe } from "@nestjs/common";
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
+  // 设置全局 API 前缀
+  const globalPrefix = 'api/v1';
+  app.setGlobalPrefix(globalPrefix);
+
   app.enableCors({
     origin: ['http://localhost:3000', 'http://localhost:3001'],
     credentials: true,
@@ -20,8 +24,10 @@ async function bootstrap() {
 
   app.enableShutdownHooks();
 
-  await app.listen(3002);
+  const port = process.env.PORT ?? 4000;
 
-  console.log(`BuildMind API running at http://localhost:${port}/api`);
+  await app.listen(port);
+
+  console.log(`BuildMind API running at http://localhost:${port}/${globalPrefix}`);
 }
 await bootstrap();
