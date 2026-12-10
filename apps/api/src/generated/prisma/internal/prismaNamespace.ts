@@ -397,6 +397,8 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 
 
 export const ModelName = {
+  Game: 'Game',
+  GameVersion: 'GameVersion',
   Equipment: 'Equipment',
   EquipmentStat: 'EquipmentStat',
   EquipmentAffix: 'EquipmentAffix',
@@ -417,10 +419,142 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "equipment" | "equipmentStat" | "equipmentAffix" | "equipmentSet" | "equipmentSetBonus"
+    modelProps: "game" | "gameVersion" | "equipment" | "equipmentStat" | "equipmentAffix" | "equipmentSet" | "equipmentSetBonus"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
+    Game: {
+      payload: Prisma.$GamePayload<ExtArgs>
+      fields: Prisma.GameFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.GameFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GamePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.GameFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GamePayload>
+        }
+        findFirst: {
+          args: Prisma.GameFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GamePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.GameFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GamePayload>
+        }
+        findMany: {
+          args: Prisma.GameFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GamePayload>[]
+        }
+        create: {
+          args: Prisma.GameCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GamePayload>
+        }
+        createMany: {
+          args: Prisma.GameCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.GameDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GamePayload>
+        }
+        update: {
+          args: Prisma.GameUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GamePayload>
+        }
+        deleteMany: {
+          args: Prisma.GameDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.GameUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.GameUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GamePayload>
+        }
+        aggregate: {
+          args: Prisma.GameAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateGame>
+        }
+        groupBy: {
+          args: Prisma.GameGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.GameGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.GameCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.GameCountAggregateOutputType> | number
+        }
+      }
+    }
+    GameVersion: {
+      payload: Prisma.$GameVersionPayload<ExtArgs>
+      fields: Prisma.GameVersionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.GameVersionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameVersionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.GameVersionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameVersionPayload>
+        }
+        findFirst: {
+          args: Prisma.GameVersionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameVersionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.GameVersionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameVersionPayload>
+        }
+        findMany: {
+          args: Prisma.GameVersionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameVersionPayload>[]
+        }
+        create: {
+          args: Prisma.GameVersionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameVersionPayload>
+        }
+        createMany: {
+          args: Prisma.GameVersionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.GameVersionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameVersionPayload>
+        }
+        update: {
+          args: Prisma.GameVersionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameVersionPayload>
+        }
+        deleteMany: {
+          args: Prisma.GameVersionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.GameVersionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.GameVersionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameVersionPayload>
+        }
+        aggregate: {
+          args: Prisma.GameVersionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateGameVersion>
+        }
+        groupBy: {
+          args: Prisma.GameVersionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.GameVersionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.GameVersionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.GameVersionCountAggregateOutputType> | number
+        }
+      }
+    }
     Equipment: {
       payload: Prisma.$EquipmentPayload<ExtArgs>
       fields: Prisma.EquipmentFieldRefs
@@ -790,6 +924,34 @@ export const TransactionIsolationLevel = runtime.makeStrictEnum({
 export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
 
 
+export const GameScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  slug: 'slug',
+  description: 'description',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type GameScalarFieldEnum = (typeof GameScalarFieldEnum)[keyof typeof GameScalarFieldEnum]
+
+
+export const GameVersionScalarFieldEnum = {
+  id: 'id',
+  gameId: 'gameId',
+  version: 'version',
+  name: 'name',
+  description: 'description',
+  isCurrent: 'isCurrent',
+  status: 'status',
+  releasedAt: 'releasedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type GameVersionScalarFieldEnum = (typeof GameVersionScalarFieldEnum)[keyof typeof GameVersionScalarFieldEnum]
+
+
 export const EquipmentScalarFieldEnum = {
   id: 'id',
   name: 'name',
@@ -799,7 +961,7 @@ export const EquipmentScalarFieldEnum = {
   level: 'level',
   description: 'description',
   icon: 'icon',
-  gameVersion: 'gameVersion',
+  gameVersionId: 'gameVersionId',
   source: 'source',
   verified: 'verified',
   setId: 'setId',
@@ -837,6 +999,7 @@ export const EquipmentSetScalarFieldEnum = {
   id: 'id',
   name: 'name',
   description: 'description',
+  gameVersionId: 'gameVersionId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -871,12 +1034,33 @@ export const NullsOrder = {
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 
 
+export const GameOrderByRelevanceFieldEnum = {
+  id: 'id',
+  name: 'name',
+  slug: 'slug',
+  description: 'description'
+} as const
+
+export type GameOrderByRelevanceFieldEnum = (typeof GameOrderByRelevanceFieldEnum)[keyof typeof GameOrderByRelevanceFieldEnum]
+
+
+export const GameVersionOrderByRelevanceFieldEnum = {
+  id: 'id',
+  gameId: 'gameId',
+  version: 'version',
+  name: 'name',
+  description: 'description'
+} as const
+
+export type GameVersionOrderByRelevanceFieldEnum = (typeof GameVersionOrderByRelevanceFieldEnum)[keyof typeof GameVersionOrderByRelevanceFieldEnum]
+
+
 export const EquipmentOrderByRelevanceFieldEnum = {
   id: 'id',
   name: 'name',
   description: 'description',
   icon: 'icon',
-  gameVersion: 'gameVersion',
+  gameVersionId: 'gameVersionId',
   source: 'source',
   setId: 'setId'
 } as const
@@ -908,7 +1092,8 @@ export type EquipmentAffixOrderByRelevanceFieldEnum = (typeof EquipmentAffixOrde
 export const EquipmentSetOrderByRelevanceFieldEnum = {
   id: 'id',
   name: 'name',
-  description: 'description'
+  description: 'description',
+  gameVersionId: 'gameVersionId'
 } as const
 
 export type EquipmentSetOrderByRelevanceFieldEnum = (typeof EquipmentSetOrderByRelevanceFieldEnum)[keyof typeof EquipmentSetOrderByRelevanceFieldEnum]
@@ -938,6 +1123,27 @@ export type StringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 
 
 
 /**
+ * Reference to a field of type 'DateTime'
+ */
+export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
+    
+
+
+/**
+ * Reference to a field of type 'Boolean'
+ */
+export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
+    
+
+
+/**
+ * Reference to a field of type 'GameVersionStatus'
+ */
+export type EnumGameVersionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'GameVersionStatus'>
+    
+
+
+/**
  * Reference to a field of type 'EquipmentCategory'
  */
 export type EnumEquipmentCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EquipmentCategory'>
@@ -962,20 +1168,6 @@ export type EnumEquipmentRarityFieldRefInput<$PrismaModel> = FieldRefInputType<$
  * Reference to a field of type 'Int'
  */
 export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
-    
-
-
-/**
- * Reference to a field of type 'Boolean'
- */
-export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
-    
-
-
-/**
- * Reference to a field of type 'DateTime'
- */
-export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
     
 
 
@@ -1136,6 +1328,8 @@ export interface PrismaClientOptionsWithAdapter extends PrismaClientBaseOptions 
  */
 export type PrismaClientOptions = PrismaClientOptionsWithAccelerateUrl | PrismaClientOptionsWithAdapter
 export type GlobalOmitConfig = {
+  game?: Prisma.GameOmit
+  gameVersion?: Prisma.GameVersionOmit
   equipment?: Prisma.EquipmentOmit
   equipmentStat?: Prisma.EquipmentStatOmit
   equipmentAffix?: Prisma.EquipmentAffixOmit

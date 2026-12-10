@@ -1,4 +1,3 @@
-
 generator client {
   provider     = "prisma-client"
   output       = "../src/generated/prisma"
@@ -34,85 +33,135 @@ enum EquipmentRarity {
   legendary
 }
 
+enum GameVersionStatus {
+  draft
+  active
+  archived
+}
+
+model Game {
+  id          String  @id @default(cuid()) @db.VarChar(30)
+  name        String  @db.VarChar(100)
+  slug        String  @unique @db.VarChar(100)
+  description String? @db.Text
+
+  versions GameVersion[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([name])
+}
+
+model GameVersion {
+  id     String @id @default(cuid()) @db.VarChar(30)
+  gameId String @db.VarChar(30)
+  game   Game   @relation(fields: [gameId], references: [id], onDelete: Restrict)
+
+  version     String  @db.VarChar(50)
+  name        String? @db.VarChar(100)
+  description String? @db.Text
+
+  isCurrent  Boolean           @default(false)
+  status     GameVersionStatus @default(draft)
+  releasedAt DateTime?
+
+  equipments    Equipment[]
+  equipmentSets EquipmentSet[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([gameId, version])
+  @@index([gameId, isCurrent])
+  @@index([status])
+}
+
 model Equipment {
-  id          String            @id @default(cuid()) @db.VarChar(30)
-  name        String            @db.VarChar(100)
-  category    EquipmentCategory
-  slot        EquipmentSlot
-  rarity      EquipmentRarity
+  id       String            @id @default(cuid()) @db.VarChar(30)
+  name     String            @db.VarChar(100)
+  category EquipmentCategory
+  slot     EquipmentSlot
+  rarity   EquipmentRarity
 
-  level       Int               @default(1)
-  description String?           @db.Text
-  icon        String?           @db.VarChar(255)
+  level       Int     @default(1)
+  description String? @db.Text
+  icon        String? @db.VarChar(255)
 
-  gameVersion String            @db.VarChar(50)
-  source      String?           @db.VarChar(500)
-  verified    Boolean           @default(false)
+  gameVersionId String      @db.VarChar(30)
+  version       GameVersion @relation(fields: [gameVersionId], references: [id], onDelete: Restrict)
+  source        String?      @db.VarChar(500)
+  verified      Boolean      @default(false)
 
-  stats       EquipmentStat[]
-  affixes     EquipmentAffix[]
+  stats   EquipmentStat[]
+  affixes EquipmentAffix[]
 
-  setId       String?           @db.VarChar(30)
-  set         EquipmentSet?     @relation(fields: [setId], references: [id], onDelete: SetNull)
+  setId String?       @db.VarChar(30)
+  set   EquipmentSet? @relation(fields: [setId], references: [id], onDelete: SetNull)
 
-  createdAt   DateTime          @default(now())
-  updatedAt   DateTime          @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   @@index([category])
   @@index([slot])
   @@index([rarity])
   @@index([name])
-  @@index([gameVersion])
+  @@index([gameVersionId])
 }
 
 model EquipmentStat {
-  id          String    @id @default(cuid()) @db.VarChar(30)
-  equipmentId String    @db.VarChar(30)
+  id          String @id @default(cuid()) @db.VarChar(30)
+  equipmentId String @db.VarChar(30)
 
-  name        String    @db.VarChar(100)
-  value       String    @db.VarChar(100)
-  sortOrder   Int       @default(0)
+  name      String @db.VarChar(100)
+  value     String @db.VarChar(100)
+  sortOrder Int    @default(0)
 
-  equipment   Equipment @relation(fields: [equipmentId], references: [id], onDelete: Cascade)
+  equipment Equipment @relation(fields: [equipmentId], references: [id], onDelete: Cascade)
 
   @@index([equipmentId])
 }
 
 model EquipmentAffix {
-  id          String    @id @default(cuid()) @db.VarChar(30)
-  equipmentId String    @db.VarChar(30)
+  id          String @id @default(cuid()) @db.VarChar(30)
+  equipmentId String @db.VarChar(30)
 
-  name        String    @db.VarChar(100)
-  description String    @db.Text
-  value       String?   @db.VarChar(100)
-  sortOrder   Int       @default(0)
+  name        String  @db.VarChar(100)
+  description String  @db.Text
+  value       String? @db.VarChar(100)
+  sortOrder   Int     @default(0)
 
-  equipment   Equipment @relation(fields: [equipmentId], references: [id], onDelete: Cascade)
+  equipment Equipment @relation(fields: [equipmentId], references: [id], onDelete: Cascade)
 
   @@index([equipmentId])
 }
 
 model EquipmentSet {
-  id          String            @id @default(cuid()) @db.VarChar(30)
-  name        String            @db.VarChar(100)
-  description String?           @db.Text
+  id          String  @id @default(cuid()) @db.VarChar(30)
+  name        String  @db.VarChar(100)
+  description String? @db.Text
 
-  equipment   Equipment[]
-  bonuses     EquipmentSetBonus[]
+  gameVersionId String      @db.VarChar(30)
+  version       GameVersion @relation(fields: [gameVersionId], references: [id], onDelete: Restrict)
 
-  createdAt   DateTime          @default(now())
-  updatedAt   DateTime          @updatedAt
+  equipment Equipment[]
+  bonuses   EquipmentSetBonus[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([gameVersionId])
 }
 
 model EquipmentSetBonus {
-  id          String       @id @default(cuid()) @db.VarChar(30)
-  setId       String       @db.VarChar(30)
+  id    String @id @default(cuid()) @db.VarChar(30)
+  setId String @db.VarChar(30)
 
   requiredCount Int
-  name          String     @db.VarChar(100)
-  description   String     @db.Text
+  name          String @db.VarChar(100)
+  description   String @db.Text
 
-  set           EquipmentSet @relation(fields: [setId], references: [id], onDelete: Cascade)
+  set EquipmentSet @relation(fields: [setId], references: [id], onDelete: Cascade)
 
   @@index([setId])
 }

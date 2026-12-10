@@ -41,3 +41,12 @@ export const EquipmentRarity = {
 } as const
 
 export type EquipmentRarity = (typeof EquipmentRarity)[keyof typeof EquipmentRarity]
+
+
+export const GameVersionStatus = {
+  draft: 'draft',
+  active: 'active',
+  archived: 'archived'
+} as const
+
+export type GameVersionStatus = (typeof GameVersionStatus)[keyof typeof GameVersionStatus]

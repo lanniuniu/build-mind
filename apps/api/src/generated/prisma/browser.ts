@@ -18,6 +18,16 @@ export { Prisma }
 export * as $Enums from './enums.js'
 export * from './enums.js';
 /**
+ * Model Game
+ * 
+ */
+export type Game = Prisma.GameModel
+/**
+ * Model GameVersion
+ * 
+ */
+export type GameVersion = Prisma.GameVersionModel
+/**
  * Model Equipment
  * 
  */

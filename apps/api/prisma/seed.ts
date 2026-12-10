@@ -50,11 +50,48 @@ async function main() {
   await prisma.equipmentSetBonus.deleteMany();
   await prisma.equipmentSet.deleteMany();
 
+  const game = await prisma.game.upsert({
+    where: {
+      slug: 'nioh-3',
+    },
+    update: {
+      name: '仁王3',
+    },
+    create: {
+      id: 'game-nioh-3',
+      name: '仁王3',
+      slug: 'nioh-3',
+    },
+  });
+  
+  const gameVersion = await prisma.gameVersion.upsert({
+    where: {
+      gameId_version: {
+        gameId: game.id,
+        version: 'Demo 0.1',
+      },
+    },
+    update: {
+      isCurrent: true,
+      status: 'active',
+    },
+    create: {
+      id: 'game-version-demo-01',
+      gameId: game.id,
+      version: 'Demo 0.1',
+      name: '演示版本',
+      isCurrent: true,
+      status: 'active',
+    },
+  });
+
   await prisma.equipmentSet.create({
     data: {
       id: 'set-001',
       name: '紫电套装',
       description: '演示用套装数据',
+      gameVersionId: gameVersion.id,
+  
       bonuses: {
         create: [
           {
@@ -83,10 +120,10 @@ async function main() {
         level: 150,
         description: '以迅捷攻击和高爆发为特色的演示武器。',
         icon: '⚔️',
-        gameVersion: 'Demo 0.1',
         source: 'BuildMind Demo',
         verified: false,
         setId: 'set-001',
+        gameVersionId: gameVersion.id,
       },
       {
         id: 'weapon-002',
@@ -97,9 +134,9 @@ async function main() {
         level: 145,
         description: '强调高速连击的演示武器。',
         icon: '⚔️',
-        gameVersion: 'Demo 0.1',
         source: 'BuildMind Demo',
         verified: false,
+        gameVersionId: gameVersion.id,
       },
       {
         id: 'armor-001',
@@ -110,9 +147,9 @@ async function main() {
         level: 150,
         description: '具有较高防御能力的演示头盔。',
         icon: '🪖',
-        gameVersion: 'Demo 0.1',
         source: 'BuildMind Demo',
         verified: false,
+        gameVersionId: gameVersion.id,
       },
     ],
   });

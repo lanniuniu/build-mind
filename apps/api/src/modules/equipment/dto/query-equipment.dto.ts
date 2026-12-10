@@ -65,4 +65,6 @@ export class QueryEquipmentDto {
   @Min(1)
   @Max(100)
   pageSize?: number = 12;
+
+  gameVersionId?: string;
 }

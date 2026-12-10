@@ -25,6 +25,10 @@ export class EquipmentService {
       ...(query.slot ? { slot: query.slot } : {}),
 
       ...(query.rarity ? { rarity: query.rarity } : {}),
+
+      ...(query.gameVersionId
+        ? { gameVersionId: query.gameVersionId }
+        : {}),
     };
 
     const [items, total] = await this.prisma.$transaction([

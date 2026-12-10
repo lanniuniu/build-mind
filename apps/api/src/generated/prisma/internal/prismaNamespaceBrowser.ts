@@ -51,6 +51,8 @@ export const AnyNull = runtime.AnyNull
 
 
 export const ModelName = {
+  Game: 'Game',
+  GameVersion: 'GameVersion',
   Equipment: 'Equipment',
   EquipmentStat: 'EquipmentStat',
   EquipmentAffix: 'EquipmentAffix',
@@ -74,6 +76,34 @@ export const TransactionIsolationLevel = runtime.makeStrictEnum({
 export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
 
 
+export const GameScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  slug: 'slug',
+  description: 'description',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type GameScalarFieldEnum = (typeof GameScalarFieldEnum)[keyof typeof GameScalarFieldEnum]
+
+
+export const GameVersionScalarFieldEnum = {
+  id: 'id',
+  gameId: 'gameId',
+  version: 'version',
+  name: 'name',
+  description: 'description',
+  isCurrent: 'isCurrent',
+  status: 'status',
+  releasedAt: 'releasedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type GameVersionScalarFieldEnum = (typeof GameVersionScalarFieldEnum)[keyof typeof GameVersionScalarFieldEnum]
+
+
 export const EquipmentScalarFieldEnum = {
   id: 'id',
   name: 'name',
@@ -83,7 +113,7 @@ export const EquipmentScalarFieldEnum = {
   level: 'level',
   description: 'description',
   icon: 'icon',
-  gameVersion: 'gameVersion',
+  gameVersionId: 'gameVersionId',
   source: 'source',
   verified: 'verified',
   setId: 'setId',
@@ -121,6 +151,7 @@ export const EquipmentSetScalarFieldEnum = {
   id: 'id',
   name: 'name',
   description: 'description',
+  gameVersionId: 'gameVersionId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -155,12 +186,33 @@ export const NullsOrder = {
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 
 
+export const GameOrderByRelevanceFieldEnum = {
+  id: 'id',
+  name: 'name',
+  slug: 'slug',
+  description: 'description'
+} as const
+
+export type GameOrderByRelevanceFieldEnum = (typeof GameOrderByRelevanceFieldEnum)[keyof typeof GameOrderByRelevanceFieldEnum]
+
+
+export const GameVersionOrderByRelevanceFieldEnum = {
+  id: 'id',
+  gameId: 'gameId',
+  version: 'version',
+  name: 'name',
+  description: 'description'
+} as const
+
+export type GameVersionOrderByRelevanceFieldEnum = (typeof GameVersionOrderByRelevanceFieldEnum)[keyof typeof GameVersionOrderByRelevanceFieldEnum]
+
+
 export const EquipmentOrderByRelevanceFieldEnum = {
   id: 'id',
   name: 'name',
   description: 'description',
   icon: 'icon',
-  gameVersion: 'gameVersion',
+  gameVersionId: 'gameVersionId',
   source: 'source',
   setId: 'setId'
 } as const
@@ -192,7 +244,8 @@ export type EquipmentAffixOrderByRelevanceFieldEnum = (typeof EquipmentAffixOrde
 export const EquipmentSetOrderByRelevanceFieldEnum = {
   id: 'id',
   name: 'name',
-  description: 'description'
+  description: 'description',
+  gameVersionId: 'gameVersionId'
 } as const
 
 export type EquipmentSetOrderByRelevanceFieldEnum = (typeof EquipmentSetOrderByRelevanceFieldEnum)[keyof typeof EquipmentSetOrderByRelevanceFieldEnum]
