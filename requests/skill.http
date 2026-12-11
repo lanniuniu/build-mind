@@ -1,0 +1,85 @@
+
+@baseUrl = http://localhost:4000/api/v1
+@gameId = game-nioh-3
+@versionId = cmxid13ei0000efmxqlhd70q2
+
+### ① 创建技能：居合斩
+POST {{baseUrl}}/games/{{gameId}}/versions/{{versionId}}/skills
+Content-Type: application/json
+
+{
+  "name": "居合斩",
+  "slug": "iaijutsu",
+  "category": "active",
+  "weaponType": "sword",
+  "description": "蓄力后发动强力斩击。",
+  "maxLevel": 5,
+  "source": "Demo data",
+  "effects": [
+    {
+      "effectType": "damage",
+      "target": "enemy",
+      "value": "150",
+      "unit": "%",
+      "description": "造成额外伤害",
+      "level": 1,
+      "sortOrder": 0
+    }
+  ]
+}
+
+### ② 创建技能：进阶居合（设置前置技能）
+# prerequisiteSkillId 请替换成上一步创建的真实技能 ID
+@prerequisiteSkillId = cmxioyiit0000ptmxcvvicyvc
+
+POST {{baseUrl}}/games/{{gameId}}/versions/{{versionId}}/skills
+Content-Type: application/json
+
+{
+  "name": "进阶居合",
+  "slug": "advanced-iaijutsu",
+  "category": "active",
+  "weaponType": "sword",
+  "maxLevel": 3,
+  "prerequisites": [
+    {
+      "prerequisiteSkillId": "{{prerequisiteSkillId}}",
+      "requiredLevel": 2
+    }
+  ]
+}
+
+### ③ 查询技能列表
+GET {{baseUrl}}/games/{{gameId}}/versions/{{versionId}}/skills?page=1&pageSize=20
+
+### ④ 按关键词查询技能
+GET {{baseUrl}}/games/{{gameId}}/versions/{{versionId}}/skills?keyword=居合
+
+### ⑤ 按分类筛选技能
+GET {{baseUrl}}/games/{{gameId}}/versions/{{versionId}}/skills?category=active
+
+### ⑥ 组合筛选技能
+GET {{baseUrl}}/games/{{gameId}}/versions/{{versionId}}/skills?category=active&weaponType=sword&verified=false
+
+### ⑦ 查询技能详情
+@skillId = cmxioyiit0000ptmxcvvicyvc
+GET {{baseUrl}}/games/{{gameId}}/versions/{{versionId}}/skills/{{skillId}}
+
+### ⑧ 修改技能
+PATCH {{baseUrl}}/games/{{gameId}}/versions/{{versionId}}/skills/{{skillId}}
+Content-Type: application/json
+
+{
+  "description": "修改后的技能说明",
+  "effects": [
+    {
+      "effectType": "damage",
+      "target": "enemy",
+      "value": "200",
+      "unit": "%"
+    }
+  ]
+}
+
+### ⑨ 删除技能
+DELETE {{baseUrl}}/games/{{gameId}}/versions/{{versionId}}/skills/{{skillId}}

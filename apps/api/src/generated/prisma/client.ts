@@ -74,3 +74,18 @@ export type EquipmentSet = Prisma.EquipmentSetModel
  * 
  */
 export type EquipmentSetBonus = Prisma.EquipmentSetBonusModel
+/**
+ * Model Skill
+ * 
+ */
+export type Skill = Prisma.SkillModel
+/**
+ * Model SkillEffect
+ * 
+ */
+export type SkillEffect = Prisma.SkillEffectModel
+/**
+ * Model SkillPrerequisite
+ * 
+ */
+export type SkillPrerequisite = Prisma.SkillPrerequisiteModel

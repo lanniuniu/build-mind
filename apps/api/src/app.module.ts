@@ -6,6 +6,7 @@ import { PrismaModule } from "./prisma/prisma.module.js";
 import { EquipmentModule } from "./modules/equipment/equipment.module.js";
 import { GameModule } from './modules/game/game.module.js';
 import { GameVersionModule } from './modules/game-version/game-version.module.js';
+import { SkillsModule } from './modules/skill/skill.module.js';
 
 @Module({
   imports: [
@@ -16,6 +17,7 @@ import { GameVersionModule } from './modules/game-version/game-version.module.js
     EquipmentModule,
     GameModule,
     GameVersionModule,
+    SkillsModule,
   ],
   controllers: [AppController],
   providers: [AppService],

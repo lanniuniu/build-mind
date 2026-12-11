@@ -403,7 +403,10 @@ export const ModelName = {
   EquipmentStat: 'EquipmentStat',
   EquipmentAffix: 'EquipmentAffix',
   EquipmentSet: 'EquipmentSet',
-  EquipmentSetBonus: 'EquipmentSetBonus'
+  EquipmentSetBonus: 'EquipmentSetBonus',
+  Skill: 'Skill',
+  SkillEffect: 'SkillEffect',
+  SkillPrerequisite: 'SkillPrerequisite'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -419,7 +422,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "game" | "gameVersion" | "equipment" | "equipmentStat" | "equipmentAffix" | "equipmentSet" | "equipmentSetBonus"
+    modelProps: "game" | "gameVersion" | "equipment" | "equipmentStat" | "equipmentAffix" | "equipmentSet" | "equipmentSetBonus" | "skill" | "skillEffect" | "skillPrerequisite"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -885,6 +888,204 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Skill: {
+      payload: Prisma.$SkillPayload<ExtArgs>
+      fields: Prisma.SkillFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SkillFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SkillPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SkillFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SkillPayload>
+        }
+        findFirst: {
+          args: Prisma.SkillFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SkillPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SkillFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SkillPayload>
+        }
+        findMany: {
+          args: Prisma.SkillFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SkillPayload>[]
+        }
+        create: {
+          args: Prisma.SkillCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SkillPayload>
+        }
+        createMany: {
+          args: Prisma.SkillCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.SkillDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SkillPayload>
+        }
+        update: {
+          args: Prisma.SkillUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SkillPayload>
+        }
+        deleteMany: {
+          args: Prisma.SkillDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SkillUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.SkillUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SkillPayload>
+        }
+        aggregate: {
+          args: Prisma.SkillAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSkill>
+        }
+        groupBy: {
+          args: Prisma.SkillGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SkillGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SkillCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SkillCountAggregateOutputType> | number
+        }
+      }
+    }
+    SkillEffect: {
+      payload: Prisma.$SkillEffectPayload<ExtArgs>
+      fields: Prisma.SkillEffectFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SkillEffectFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SkillEffectPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SkillEffectFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SkillEffectPayload>
+        }
+        findFirst: {
+          args: Prisma.SkillEffectFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SkillEffectPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SkillEffectFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SkillEffectPayload>
+        }
+        findMany: {
+          args: Prisma.SkillEffectFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SkillEffectPayload>[]
+        }
+        create: {
+          args: Prisma.SkillEffectCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SkillEffectPayload>
+        }
+        createMany: {
+          args: Prisma.SkillEffectCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.SkillEffectDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SkillEffectPayload>
+        }
+        update: {
+          args: Prisma.SkillEffectUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SkillEffectPayload>
+        }
+        deleteMany: {
+          args: Prisma.SkillEffectDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SkillEffectUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.SkillEffectUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SkillEffectPayload>
+        }
+        aggregate: {
+          args: Prisma.SkillEffectAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSkillEffect>
+        }
+        groupBy: {
+          args: Prisma.SkillEffectGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SkillEffectGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SkillEffectCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SkillEffectCountAggregateOutputType> | number
+        }
+      }
+    }
+    SkillPrerequisite: {
+      payload: Prisma.$SkillPrerequisitePayload<ExtArgs>
+      fields: Prisma.SkillPrerequisiteFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SkillPrerequisiteFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SkillPrerequisitePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SkillPrerequisiteFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SkillPrerequisitePayload>
+        }
+        findFirst: {
+          args: Prisma.SkillPrerequisiteFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SkillPrerequisitePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SkillPrerequisiteFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SkillPrerequisitePayload>
+        }
+        findMany: {
+          args: Prisma.SkillPrerequisiteFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SkillPrerequisitePayload>[]
+        }
+        create: {
+          args: Prisma.SkillPrerequisiteCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SkillPrerequisitePayload>
+        }
+        createMany: {
+          args: Prisma.SkillPrerequisiteCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.SkillPrerequisiteDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SkillPrerequisitePayload>
+        }
+        update: {
+          args: Prisma.SkillPrerequisiteUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SkillPrerequisitePayload>
+        }
+        deleteMany: {
+          args: Prisma.SkillPrerequisiteDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SkillPrerequisiteUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.SkillPrerequisiteUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SkillPrerequisitePayload>
+        }
+        aggregate: {
+          args: Prisma.SkillPrerequisiteAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSkillPrerequisite>
+        }
+        groupBy: {
+          args: Prisma.SkillPrerequisiteGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SkillPrerequisiteGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SkillPrerequisiteCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SkillPrerequisiteCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1018,6 +1219,54 @@ export const EquipmentSetBonusScalarFieldEnum = {
 export type EquipmentSetBonusScalarFieldEnum = (typeof EquipmentSetBonusScalarFieldEnum)[keyof typeof EquipmentSetBonusScalarFieldEnum]
 
 
+export const SkillScalarFieldEnum = {
+  id: 'id',
+  gameVersionId: 'gameVersionId',
+  name: 'name',
+  slug: 'slug',
+  category: 'category',
+  weaponType: 'weaponType',
+  description: 'description',
+  icon: 'icon',
+  maxLevel: 'maxLevel',
+  source: 'source',
+  verified: 'verified',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SkillScalarFieldEnum = (typeof SkillScalarFieldEnum)[keyof typeof SkillScalarFieldEnum]
+
+
+export const SkillEffectScalarFieldEnum = {
+  id: 'id',
+  skillId: 'skillId',
+  effectType: 'effectType',
+  target: 'target',
+  value: 'value',
+  unit: 'unit',
+  condition: 'condition',
+  description: 'description',
+  level: 'level',
+  sortOrder: 'sortOrder',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SkillEffectScalarFieldEnum = (typeof SkillEffectScalarFieldEnum)[keyof typeof SkillEffectScalarFieldEnum]
+
+
+export const SkillPrerequisiteScalarFieldEnum = {
+  id: 'id',
+  skillId: 'skillId',
+  prerequisiteSkillId: 'prerequisiteSkillId',
+  requiredLevel: 'requiredLevel',
+  createdAt: 'createdAt'
+} as const
+
+export type SkillPrerequisiteScalarFieldEnum = (typeof SkillPrerequisiteScalarFieldEnum)[keyof typeof SkillPrerequisiteScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -1107,6 +1356,44 @@ export const EquipmentSetBonusOrderByRelevanceFieldEnum = {
 } as const
 
 export type EquipmentSetBonusOrderByRelevanceFieldEnum = (typeof EquipmentSetBonusOrderByRelevanceFieldEnum)[keyof typeof EquipmentSetBonusOrderByRelevanceFieldEnum]
+
+
+export const SkillOrderByRelevanceFieldEnum = {
+  id: 'id',
+  gameVersionId: 'gameVersionId',
+  name: 'name',
+  slug: 'slug',
+  category: 'category',
+  weaponType: 'weaponType',
+  description: 'description',
+  icon: 'icon',
+  source: 'source'
+} as const
+
+export type SkillOrderByRelevanceFieldEnum = (typeof SkillOrderByRelevanceFieldEnum)[keyof typeof SkillOrderByRelevanceFieldEnum]
+
+
+export const SkillEffectOrderByRelevanceFieldEnum = {
+  id: 'id',
+  skillId: 'skillId',
+  effectType: 'effectType',
+  target: 'target',
+  value: 'value',
+  unit: 'unit',
+  condition: 'condition',
+  description: 'description'
+} as const
+
+export type SkillEffectOrderByRelevanceFieldEnum = (typeof SkillEffectOrderByRelevanceFieldEnum)[keyof typeof SkillEffectOrderByRelevanceFieldEnum]
+
+
+export const SkillPrerequisiteOrderByRelevanceFieldEnum = {
+  id: 'id',
+  skillId: 'skillId',
+  prerequisiteSkillId: 'prerequisiteSkillId'
+} as const
+
+export type SkillPrerequisiteOrderByRelevanceFieldEnum = (typeof SkillPrerequisiteOrderByRelevanceFieldEnum)[keyof typeof SkillPrerequisiteOrderByRelevanceFieldEnum]
 
 
 
@@ -1335,6 +1622,9 @@ export type GlobalOmitConfig = {
   equipmentAffix?: Prisma.EquipmentAffixOmit
   equipmentSet?: Prisma.EquipmentSetOmit
   equipmentSetBonus?: Prisma.EquipmentSetBonusOmit
+  skill?: Prisma.SkillOmit
+  skillEffect?: Prisma.SkillEffectOmit
+  skillPrerequisite?: Prisma.SkillPrerequisiteOmit
 }
 
 /* Types for Logging */

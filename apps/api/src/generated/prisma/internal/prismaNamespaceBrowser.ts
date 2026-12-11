@@ -57,7 +57,10 @@ export const ModelName = {
   EquipmentStat: 'EquipmentStat',
   EquipmentAffix: 'EquipmentAffix',
   EquipmentSet: 'EquipmentSet',
-  EquipmentSetBonus: 'EquipmentSetBonus'
+  EquipmentSetBonus: 'EquipmentSetBonus',
+  Skill: 'Skill',
+  SkillEffect: 'SkillEffect',
+  SkillPrerequisite: 'SkillPrerequisite'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -170,6 +173,54 @@ export const EquipmentSetBonusScalarFieldEnum = {
 export type EquipmentSetBonusScalarFieldEnum = (typeof EquipmentSetBonusScalarFieldEnum)[keyof typeof EquipmentSetBonusScalarFieldEnum]
 
 
+export const SkillScalarFieldEnum = {
+  id: 'id',
+  gameVersionId: 'gameVersionId',
+  name: 'name',
+  slug: 'slug',
+  category: 'category',
+  weaponType: 'weaponType',
+  description: 'description',
+  icon: 'icon',
+  maxLevel: 'maxLevel',
+  source: 'source',
+  verified: 'verified',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SkillScalarFieldEnum = (typeof SkillScalarFieldEnum)[keyof typeof SkillScalarFieldEnum]
+
+
+export const SkillEffectScalarFieldEnum = {
+  id: 'id',
+  skillId: 'skillId',
+  effectType: 'effectType',
+  target: 'target',
+  value: 'value',
+  unit: 'unit',
+  condition: 'condition',
+  description: 'description',
+  level: 'level',
+  sortOrder: 'sortOrder',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SkillEffectScalarFieldEnum = (typeof SkillEffectScalarFieldEnum)[keyof typeof SkillEffectScalarFieldEnum]
+
+
+export const SkillPrerequisiteScalarFieldEnum = {
+  id: 'id',
+  skillId: 'skillId',
+  prerequisiteSkillId: 'prerequisiteSkillId',
+  requiredLevel: 'requiredLevel',
+  createdAt: 'createdAt'
+} as const
+
+export type SkillPrerequisiteScalarFieldEnum = (typeof SkillPrerequisiteScalarFieldEnum)[keyof typeof SkillPrerequisiteScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -259,4 +310,42 @@ export const EquipmentSetBonusOrderByRelevanceFieldEnum = {
 } as const
 
 export type EquipmentSetBonusOrderByRelevanceFieldEnum = (typeof EquipmentSetBonusOrderByRelevanceFieldEnum)[keyof typeof EquipmentSetBonusOrderByRelevanceFieldEnum]
+
+
+export const SkillOrderByRelevanceFieldEnum = {
+  id: 'id',
+  gameVersionId: 'gameVersionId',
+  name: 'name',
+  slug: 'slug',
+  category: 'category',
+  weaponType: 'weaponType',
+  description: 'description',
+  icon: 'icon',
+  source: 'source'
+} as const
+
+export type SkillOrderByRelevanceFieldEnum = (typeof SkillOrderByRelevanceFieldEnum)[keyof typeof SkillOrderByRelevanceFieldEnum]
+
+
+export const SkillEffectOrderByRelevanceFieldEnum = {
+  id: 'id',
+  skillId: 'skillId',
+  effectType: 'effectType',
+  target: 'target',
+  value: 'value',
+  unit: 'unit',
+  condition: 'condition',
+  description: 'description'
+} as const
+
+export type SkillEffectOrderByRelevanceFieldEnum = (typeof SkillEffectOrderByRelevanceFieldEnum)[keyof typeof SkillEffectOrderByRelevanceFieldEnum]
+
+
+export const SkillPrerequisiteOrderByRelevanceFieldEnum = {
+  id: 'id',
+  skillId: 'skillId',
+  prerequisiteSkillId: 'prerequisiteSkillId'
+} as const
+
+export type SkillPrerequisiteOrderByRelevanceFieldEnum = (typeof SkillPrerequisiteOrderByRelevanceFieldEnum)[keyof typeof SkillPrerequisiteOrderByRelevanceFieldEnum]
 

@@ -68,6 +68,7 @@ model GameVersion {
 
   equipments    Equipment[]
   equipmentSets EquipmentSet[]
+  skills        Skill[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -90,8 +91,8 @@ model Equipment {
 
   gameVersionId String      @db.VarChar(30)
   version       GameVersion @relation(fields: [gameVersionId], references: [id], onDelete: Restrict)
-  source        String?      @db.VarChar(500)
-  verified      Boolean      @default(false)
+  source        String?     @db.VarChar(500)
+  verified      Boolean     @default(false)
 
   stats   EquipmentStat[]
   affixes EquipmentAffix[]
@@ -164,4 +165,97 @@ model EquipmentSetBonus {
   set EquipmentSet @relation(fields: [setId], references: [id], onDelete: Cascade)
 
   @@index([setId])
+}
+
+model Skill {
+  id String @id @default(cuid()) @db.VarChar(30)
+
+  // 所属游戏版本
+  gameVersionId String      @db.VarChar(30)
+  version       GameVersion @relation(fields: [gameVersionId], references: [id], onDelete: Restrict)
+
+  // 基础信息
+  name       String  @db.VarChar(100)
+  slug       String  @db.VarChar(100)
+  category   String  @db.VarChar(50)
+  weaponType String? @db.VarChar(50)
+
+  description String? @db.Text
+  icon        String? @db.VarChar(255)
+
+  maxLevel Int @default(1)
+
+  // 数据来源与验证
+  source   String? @db.VarChar(500)
+  verified Boolean @default(false)
+
+  // 关联
+  effects SkillEffect[]
+
+  prerequisites SkillPrerequisite[] @relation("SkillDependencies")
+  requiredBy    SkillPrerequisite[] @relation("SkillDependents")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // 同一游戏版本内 slug 唯一
+  @@unique([gameVersionId, slug])
+  @@index([gameVersionId])
+  @@index([category])
+  @@index([weaponType])
+  @@index([name])
+}
+
+model SkillEffect {
+  id String @id @default(cuid()) @db.VarChar(30)
+
+  skillId String @db.VarChar(30)
+  skill   Skill  @relation(fields: [skillId], references: [id], onDelete: Cascade)
+
+  // 效果类型
+  effectType String @db.VarChar(50)
+
+  // 效果目标
+  target String? @db.VarChar(50)
+
+  // 效果数值
+  value String  @db.VarChar(100)
+  unit  String? @db.VarChar(30)
+
+  // 触发条件
+  condition String? @db.Text
+
+  // 效果说明
+  description String? @db.Text
+
+  // 对应技能等级，为 null 表示所有等级适用
+  level Int?
+
+  sortOrder Int @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([skillId])
+  @@index([effectType])
+}
+
+model SkillPrerequisite {
+  id String @id @default(cuid()) @db.VarChar(30)
+
+  // 需要解锁的技能
+  skillId String @db.VarChar(30)
+  skill   Skill  @relation("SkillDependencies", fields: [skillId], references: [id], onDelete: Cascade)
+
+  // 前置技能
+  prerequisiteSkillId String @db.VarChar(30)
+  prerequisiteSkill   Skill  @relation("SkillDependents", fields: [prerequisiteSkillId], references: [id], onDelete: Cascade)
+
+  // 前置技能需要达到的等级
+  requiredLevel Int @default(1)
+
+  createdAt DateTime @default(now())
+
+  @@unique([skillId, prerequisiteSkillId])
+  @@index([prerequisiteSkillId])
 }

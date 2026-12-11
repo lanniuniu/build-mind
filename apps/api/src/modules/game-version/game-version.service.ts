@@ -87,31 +87,29 @@ export class GameVersionService {
   }
 
   async setCurrent(gameId: string, versionId: string) {
-    const version = await this.prisma.gameVersion.findFirst({
-      where: {
-        id: versionId,
-        gameId,
-      },
-    });
-
-    if (!version) {
-      throw new NotFoundException('游戏版本不存在');
-    }
-
-    if (version.status === 'archived') {
-      throw new ConflictException('已归档的版本不能设置为当前版本');
-    }
-
     try {
       return await this.prisma.$transaction(
         async (tx) => {
-          // 先取消该游戏所有版本的当前状态
+          const version = await tx.gameVersion.findFirst({
+            where: {
+              id: versionId,
+              gameId,
+            },
+          });
+
+          if (!version) {
+            throw new NotFoundException('游戏版本不存在');
+          }
+
+          if (version.status === 'archived') {
+            throw new ConflictException('已归档的版本不能设置为当前版本');
+          }
+
           await tx.gameVersion.updateMany({
             where: { gameId },
             data: { isCurrent: false },
           });
 
-          // 再将目标版本设为当前版本
           return tx.gameVersion.update({
             where: { id: versionId },
             data: {
