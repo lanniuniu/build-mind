@@ -1,0 +1,23 @@
+
+@baseUrl = http://localhost:4000/api/v1
+@gameId = game-nioh-3
+@sourceVersionId = cmxid13ei0000efmxqlhd70q2
+
+### 1. 查询源版本资料统计
+GET {{baseUrl}}/games/{{gameId}}/versions/{{sourceVersionId}}/summary
+
+### 2. 校验源版本
+POST {{baseUrl}}/games/{{gameId}}/versions/{{sourceVersionId}}/validate
+
+### 3. 复制版本
+POST {{baseUrl}}/games/{{gameId}}/versions/{{sourceVersionId}}/copy
+Content-Type: application/json
+
+{
+  "version": "Demo 0.3",
+  "name": "演示版本 0.3",
+  "description": "BuildMind 新版演示数据"
+}
+
+### 4. 查询所有游戏版本
+GET {{baseUrl}}/games/{{gameId}}/versions

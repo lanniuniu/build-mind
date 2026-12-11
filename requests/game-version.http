@@ -1,0 +1,9 @@
+@baseUrl = http://localhost:4000/api/v1
+@gameId = game-nioh-3
+@versionId = cmxid13ei0000efmxqlhd70q2
+
+### 获取版本统计
+GET {{baseUrl}}/games/{{gameId}}/versions/{{versionId}}/summary
+
+### 校验版本数据
+POST {{baseUrl}}/games/{{gameId}}/versions/{{versionId}}/validate
