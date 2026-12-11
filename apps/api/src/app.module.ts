@@ -4,6 +4,8 @@ import { AppService } from './app.service.js';
 import { ConfigModule } from "@nestjs/config";
 import { PrismaModule } from "./prisma/prisma.module.js";
 import { EquipmentModule } from "./modules/equipment/equipment.module.js";
+import { GameModule } from './modules/game/game.module.js';
+import { GameVersionModule } from './modules/game-version/game-version.module.js';
 
 @Module({
   imports: [
@@ -12,6 +14,8 @@ import { EquipmentModule } from "./modules/equipment/equipment.module.js";
     }),
     PrismaModule,
     EquipmentModule,
+    GameModule,
+    GameVersionModule,
   ],
   controllers: [AppController],
   providers: [AppService],
