@@ -5,9 +5,9 @@
 
 @baseUrl = http://localhost:4000/api/v1
 
-@buildId = cmxlaoaxa0000iomxa12ojxrq
-@revisionId = 请替换为实际RevisionID
-
+@buildId = cmxlnl0zw00006bmxt1e1shmd
+@revisionId = cmxlnl10y00016bmxey3g30d5
+@revision2Id= cmxlnm6u400026bmxe7zzu4as
 
 ### 1. 获取 Build 的 Revision 历史列表
 GET {{baseUrl}}/builds/{{buildId}}/revisions
@@ -32,3 +32,7 @@ GET {{baseUrl}}/builds/{{buildId}}/revisions/not-exists-revision
 ### 6. 获取其他 Build 下的 Revision
 ### 将 revisionId 替换为另一个 Build 的 Revision ID
 GET {{baseUrl}}/builds/{{buildId}}/revisions/{{revisionId}}
+
+
+### Revision 1 -> Revision 2：装备替换
+GET {{baseUrl}}/builds/{{buildId}}/revisions/{{revisionId}}/diff/{{revision2Id}}

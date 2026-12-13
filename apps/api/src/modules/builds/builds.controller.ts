@@ -124,4 +124,13 @@ export class BuildsController {
   ) {
     return this.buildRevisionService.findOne(id, revisionId);
   }
+
+  @Get(':id/revisions/:fromRevisionId/diff/:toRevisionId')
+  compareRevisions(
+    @Param('id') id: string,
+    @Param('fromRevisionId') fromRevisionId: string,
+    @Param('toRevisionId') toRevisionId: string,
+  ) {
+    return this.buildRevisionService.compare(id, fromRevisionId, toRevisionId);
+  }
 }
