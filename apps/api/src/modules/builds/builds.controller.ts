@@ -7,7 +7,7 @@ import {
   Patch,
   Post,
   Query,
-  Put
+  Put,
 } from '@nestjs/common';
 
 import { BuildsService } from './builds.service.js';
@@ -19,10 +19,15 @@ import { SetBuildEquipmentsDto } from './dto/set-build-equipments.dto.js';
 import { UpsertBuildEquipmentDto } from './dto/upsert-build-equipment.dto.js';
 import { SetBuildSkillsDto } from './dto/set-build-skills.dto.js';
 import { UpsertBuildSkillDto } from './dto/upsert-build-skill.dto.js';
+import { BuildValidatorService } from './build-validator.service.js';
+import { CopyBuildDto } from './dto/copy-build.dto.js';
 
 @Controller('builds')
 export class BuildsController {
-  constructor(private readonly buildsService: BuildsService) {}
+  constructor(
+    private readonly buildsService: BuildsService,
+    private readonly buildValidatorService: BuildValidatorService,
+  ) {}
 
   @Post()
   create(@Body() dto: CreateBuildDto) {
@@ -93,5 +98,15 @@ export class BuildsController {
   @Delete(':id/skills/:skillId')
   removeSkill(@Param('id') id: string, @Param('skillId') skillId: string) {
     return this.buildsService.removeSkill(id, skillId);
+  }
+
+  @Post(':id/validate')
+  validate(@Param('id') id: string) {
+    return this.buildValidatorService.validate(id);
+  }
+
+  @Post(':id/copy')
+  copy(@Param('id') id: string, @Body() dto: CopyBuildDto) {
+    return this.buildsService.copy(id, dto);
   }
 }
