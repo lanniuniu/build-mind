@@ -201,6 +201,7 @@ export type BuildWhereInput = {
   version?: Prisma.XOR<Prisma.GameVersionScalarRelationFilter, Prisma.GameVersionWhereInput>
   equipments?: Prisma.BuildEquipmentListRelationFilter
   skills?: Prisma.BuildSkillListRelationFilter
+  revisions?: Prisma.BuildRevisionListRelationFilter
 }
 
 export type BuildOrderByWithRelationInput = {
@@ -214,6 +215,7 @@ export type BuildOrderByWithRelationInput = {
   version?: Prisma.GameVersionOrderByWithRelationInput
   equipments?: Prisma.BuildEquipmentOrderByRelationAggregateInput
   skills?: Prisma.BuildSkillOrderByRelationAggregateInput
+  revisions?: Prisma.BuildRevisionOrderByRelationAggregateInput
   _relevance?: Prisma.BuildOrderByRelevanceInput
 }
 
@@ -231,6 +233,7 @@ export type BuildWhereUniqueInput = Prisma.AtLeast<{
   version?: Prisma.XOR<Prisma.GameVersionScalarRelationFilter, Prisma.GameVersionWhereInput>
   equipments?: Prisma.BuildEquipmentListRelationFilter
   skills?: Prisma.BuildSkillListRelationFilter
+  revisions?: Prisma.BuildRevisionListRelationFilter
 }, "id">
 
 export type BuildOrderByWithAggregationInput = {
@@ -269,6 +272,7 @@ export type BuildCreateInput = {
   version: Prisma.GameVersionCreateNestedOneWithoutBuildsInput
   equipments?: Prisma.BuildEquipmentCreateNestedManyWithoutBuildInput
   skills?: Prisma.BuildSkillCreateNestedManyWithoutBuildInput
+  revisions?: Prisma.BuildRevisionCreateNestedManyWithoutBuildInput
 }
 
 export type BuildUncheckedCreateInput = {
@@ -281,6 +285,7 @@ export type BuildUncheckedCreateInput = {
   updatedAt?: Date | string
   equipments?: Prisma.BuildEquipmentUncheckedCreateNestedManyWithoutBuildInput
   skills?: Prisma.BuildSkillUncheckedCreateNestedManyWithoutBuildInput
+  revisions?: Prisma.BuildRevisionUncheckedCreateNestedManyWithoutBuildInput
 }
 
 export type BuildUpdateInput = {
@@ -293,6 +298,7 @@ export type BuildUpdateInput = {
   version?: Prisma.GameVersionUpdateOneRequiredWithoutBuildsNestedInput
   equipments?: Prisma.BuildEquipmentUpdateManyWithoutBuildNestedInput
   skills?: Prisma.BuildSkillUpdateManyWithoutBuildNestedInput
+  revisions?: Prisma.BuildRevisionUpdateManyWithoutBuildNestedInput
 }
 
 export type BuildUncheckedUpdateInput = {
@@ -305,6 +311,7 @@ export type BuildUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   equipments?: Prisma.BuildEquipmentUncheckedUpdateManyWithoutBuildNestedInput
   skills?: Prisma.BuildSkillUncheckedUpdateManyWithoutBuildNestedInput
+  revisions?: Prisma.BuildRevisionUncheckedUpdateManyWithoutBuildNestedInput
 }
 
 export type BuildCreateManyInput = {
@@ -461,6 +468,20 @@ export type BuildUpdateOneRequiredWithoutSkillsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.BuildUpdateToOneWithWhereWithoutSkillsInput, Prisma.BuildUpdateWithoutSkillsInput>, Prisma.BuildUncheckedUpdateWithoutSkillsInput>
 }
 
+export type BuildCreateNestedOneWithoutRevisionsInput = {
+  create?: Prisma.XOR<Prisma.BuildCreateWithoutRevisionsInput, Prisma.BuildUncheckedCreateWithoutRevisionsInput>
+  connectOrCreate?: Prisma.BuildCreateOrConnectWithoutRevisionsInput
+  connect?: Prisma.BuildWhereUniqueInput
+}
+
+export type BuildUpdateOneRequiredWithoutRevisionsNestedInput = {
+  create?: Prisma.XOR<Prisma.BuildCreateWithoutRevisionsInput, Prisma.BuildUncheckedCreateWithoutRevisionsInput>
+  connectOrCreate?: Prisma.BuildCreateOrConnectWithoutRevisionsInput
+  upsert?: Prisma.BuildUpsertWithoutRevisionsInput
+  connect?: Prisma.BuildWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BuildUpdateToOneWithWhereWithoutRevisionsInput, Prisma.BuildUpdateWithoutRevisionsInput>, Prisma.BuildUncheckedUpdateWithoutRevisionsInput>
+}
+
 export type BuildCreateWithoutVersionInput = {
   id?: string
   name: string
@@ -470,6 +491,7 @@ export type BuildCreateWithoutVersionInput = {
   updatedAt?: Date | string
   equipments?: Prisma.BuildEquipmentCreateNestedManyWithoutBuildInput
   skills?: Prisma.BuildSkillCreateNestedManyWithoutBuildInput
+  revisions?: Prisma.BuildRevisionCreateNestedManyWithoutBuildInput
 }
 
 export type BuildUncheckedCreateWithoutVersionInput = {
@@ -481,6 +503,7 @@ export type BuildUncheckedCreateWithoutVersionInput = {
   updatedAt?: Date | string
   equipments?: Prisma.BuildEquipmentUncheckedCreateNestedManyWithoutBuildInput
   skills?: Prisma.BuildSkillUncheckedCreateNestedManyWithoutBuildInput
+  revisions?: Prisma.BuildRevisionUncheckedCreateNestedManyWithoutBuildInput
 }
 
 export type BuildCreateOrConnectWithoutVersionInput = {
@@ -531,6 +554,7 @@ export type BuildCreateWithoutEquipmentsInput = {
   updatedAt?: Date | string
   version: Prisma.GameVersionCreateNestedOneWithoutBuildsInput
   skills?: Prisma.BuildSkillCreateNestedManyWithoutBuildInput
+  revisions?: Prisma.BuildRevisionCreateNestedManyWithoutBuildInput
 }
 
 export type BuildUncheckedCreateWithoutEquipmentsInput = {
@@ -542,6 +566,7 @@ export type BuildUncheckedCreateWithoutEquipmentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   skills?: Prisma.BuildSkillUncheckedCreateNestedManyWithoutBuildInput
+  revisions?: Prisma.BuildRevisionUncheckedCreateNestedManyWithoutBuildInput
 }
 
 export type BuildCreateOrConnectWithoutEquipmentsInput = {
@@ -569,6 +594,7 @@ export type BuildUpdateWithoutEquipmentsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   version?: Prisma.GameVersionUpdateOneRequiredWithoutBuildsNestedInput
   skills?: Prisma.BuildSkillUpdateManyWithoutBuildNestedInput
+  revisions?: Prisma.BuildRevisionUpdateManyWithoutBuildNestedInput
 }
 
 export type BuildUncheckedUpdateWithoutEquipmentsInput = {
@@ -580,6 +606,7 @@ export type BuildUncheckedUpdateWithoutEquipmentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   skills?: Prisma.BuildSkillUncheckedUpdateManyWithoutBuildNestedInput
+  revisions?: Prisma.BuildRevisionUncheckedUpdateManyWithoutBuildNestedInput
 }
 
 export type BuildCreateWithoutSkillsInput = {
@@ -591,6 +618,7 @@ export type BuildCreateWithoutSkillsInput = {
   updatedAt?: Date | string
   version: Prisma.GameVersionCreateNestedOneWithoutBuildsInput
   equipments?: Prisma.BuildEquipmentCreateNestedManyWithoutBuildInput
+  revisions?: Prisma.BuildRevisionCreateNestedManyWithoutBuildInput
 }
 
 export type BuildUncheckedCreateWithoutSkillsInput = {
@@ -602,6 +630,7 @@ export type BuildUncheckedCreateWithoutSkillsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   equipments?: Prisma.BuildEquipmentUncheckedCreateNestedManyWithoutBuildInput
+  revisions?: Prisma.BuildRevisionUncheckedCreateNestedManyWithoutBuildInput
 }
 
 export type BuildCreateOrConnectWithoutSkillsInput = {
@@ -629,6 +658,7 @@ export type BuildUpdateWithoutSkillsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   version?: Prisma.GameVersionUpdateOneRequiredWithoutBuildsNestedInput
   equipments?: Prisma.BuildEquipmentUpdateManyWithoutBuildNestedInput
+  revisions?: Prisma.BuildRevisionUpdateManyWithoutBuildNestedInput
 }
 
 export type BuildUncheckedUpdateWithoutSkillsInput = {
@@ -640,6 +670,71 @@ export type BuildUncheckedUpdateWithoutSkillsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   equipments?: Prisma.BuildEquipmentUncheckedUpdateManyWithoutBuildNestedInput
+  revisions?: Prisma.BuildRevisionUncheckedUpdateManyWithoutBuildNestedInput
+}
+
+export type BuildCreateWithoutRevisionsInput = {
+  id?: string
+  name: string
+  description?: string | null
+  status?: $Enums.BuildStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  version: Prisma.GameVersionCreateNestedOneWithoutBuildsInput
+  equipments?: Prisma.BuildEquipmentCreateNestedManyWithoutBuildInput
+  skills?: Prisma.BuildSkillCreateNestedManyWithoutBuildInput
+}
+
+export type BuildUncheckedCreateWithoutRevisionsInput = {
+  id?: string
+  gameVersionId: string
+  name: string
+  description?: string | null
+  status?: $Enums.BuildStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  equipments?: Prisma.BuildEquipmentUncheckedCreateNestedManyWithoutBuildInput
+  skills?: Prisma.BuildSkillUncheckedCreateNestedManyWithoutBuildInput
+}
+
+export type BuildCreateOrConnectWithoutRevisionsInput = {
+  where: Prisma.BuildWhereUniqueInput
+  create: Prisma.XOR<Prisma.BuildCreateWithoutRevisionsInput, Prisma.BuildUncheckedCreateWithoutRevisionsInput>
+}
+
+export type BuildUpsertWithoutRevisionsInput = {
+  update: Prisma.XOR<Prisma.BuildUpdateWithoutRevisionsInput, Prisma.BuildUncheckedUpdateWithoutRevisionsInput>
+  create: Prisma.XOR<Prisma.BuildCreateWithoutRevisionsInput, Prisma.BuildUncheckedCreateWithoutRevisionsInput>
+  where?: Prisma.BuildWhereInput
+}
+
+export type BuildUpdateToOneWithWhereWithoutRevisionsInput = {
+  where?: Prisma.BuildWhereInput
+  data: Prisma.XOR<Prisma.BuildUpdateWithoutRevisionsInput, Prisma.BuildUncheckedUpdateWithoutRevisionsInput>
+}
+
+export type BuildUpdateWithoutRevisionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumBuildStatusFieldUpdateOperationsInput | $Enums.BuildStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  version?: Prisma.GameVersionUpdateOneRequiredWithoutBuildsNestedInput
+  equipments?: Prisma.BuildEquipmentUpdateManyWithoutBuildNestedInput
+  skills?: Prisma.BuildSkillUpdateManyWithoutBuildNestedInput
+}
+
+export type BuildUncheckedUpdateWithoutRevisionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  gameVersionId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumBuildStatusFieldUpdateOperationsInput | $Enums.BuildStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  equipments?: Prisma.BuildEquipmentUncheckedUpdateManyWithoutBuildNestedInput
+  skills?: Prisma.BuildSkillUncheckedUpdateManyWithoutBuildNestedInput
 }
 
 export type BuildCreateManyVersionInput = {
@@ -660,6 +755,7 @@ export type BuildUpdateWithoutVersionInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   equipments?: Prisma.BuildEquipmentUpdateManyWithoutBuildNestedInput
   skills?: Prisma.BuildSkillUpdateManyWithoutBuildNestedInput
+  revisions?: Prisma.BuildRevisionUpdateManyWithoutBuildNestedInput
 }
 
 export type BuildUncheckedUpdateWithoutVersionInput = {
@@ -671,6 +767,7 @@ export type BuildUncheckedUpdateWithoutVersionInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   equipments?: Prisma.BuildEquipmentUncheckedUpdateManyWithoutBuildNestedInput
   skills?: Prisma.BuildSkillUncheckedUpdateManyWithoutBuildNestedInput
+  revisions?: Prisma.BuildRevisionUncheckedUpdateManyWithoutBuildNestedInput
 }
 
 export type BuildUncheckedUpdateManyWithoutVersionInput = {
@@ -690,11 +787,13 @@ export type BuildUncheckedUpdateManyWithoutVersionInput = {
 export type BuildCountOutputType = {
   equipments: number
   skills: number
+  revisions: number
 }
 
 export type BuildCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   equipments?: boolean | BuildCountOutputTypeCountEquipmentsArgs
   skills?: boolean | BuildCountOutputTypeCountSkillsArgs
+  revisions?: boolean | BuildCountOutputTypeCountRevisionsArgs
 }
 
 /**
@@ -721,6 +820,13 @@ export type BuildCountOutputTypeCountSkillsArgs<ExtArgs extends runtime.Types.Ex
   where?: Prisma.BuildSkillWhereInput
 }
 
+/**
+ * BuildCountOutputType without action
+ */
+export type BuildCountOutputTypeCountRevisionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BuildRevisionWhereInput
+}
+
 
 export type BuildSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -733,6 +839,7 @@ export type BuildSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   version?: boolean | Prisma.GameVersionDefaultArgs<ExtArgs>
   equipments?: boolean | Prisma.Build$equipmentsArgs<ExtArgs>
   skills?: boolean | Prisma.Build$skillsArgs<ExtArgs>
+  revisions?: boolean | Prisma.Build$revisionsArgs<ExtArgs>
   _count?: boolean | Prisma.BuildCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["build"]>
 
@@ -753,6 +860,7 @@ export type BuildInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   version?: boolean | Prisma.GameVersionDefaultArgs<ExtArgs>
   equipments?: boolean | Prisma.Build$equipmentsArgs<ExtArgs>
   skills?: boolean | Prisma.Build$skillsArgs<ExtArgs>
+  revisions?: boolean | Prisma.Build$revisionsArgs<ExtArgs>
   _count?: boolean | Prisma.BuildCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -762,6 +870,7 @@ export type $BuildPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     version: Prisma.$GameVersionPayload<ExtArgs>
     equipments: Prisma.$BuildEquipmentPayload<ExtArgs>[]
     skills: Prisma.$BuildSkillPayload<ExtArgs>[]
+    revisions: Prisma.$BuildRevisionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1114,6 +1223,7 @@ export interface Prisma__BuildClient<T, Null = never, ExtArgs extends runtime.Ty
   version<T extends Prisma.GameVersionDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.GameVersionDefaultArgs<ExtArgs>>): Prisma.Prisma__GameVersionClient<runtime.Types.Result.GetResult<Prisma.$GameVersionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   equipments<T extends Prisma.Build$equipmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Build$equipmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BuildEquipmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   skills<T extends Prisma.Build$skillsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Build$skillsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BuildSkillPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  revisions<T extends Prisma.Build$revisionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Build$revisionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BuildRevisionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1543,6 +1653,30 @@ export type Build$skillsArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
   take?: number
   skip?: number
   distinct?: Prisma.BuildSkillScalarFieldEnum | Prisma.BuildSkillScalarFieldEnum[]
+}
+
+/**
+ * Build.revisions
+ */
+export type Build$revisionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BuildRevision
+   */
+  select?: Prisma.BuildRevisionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BuildRevision
+   */
+  omit?: Prisma.BuildRevisionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BuildRevisionInclude<ExtArgs> | null
+  where?: Prisma.BuildRevisionWhereInput
+  orderBy?: Prisma.BuildRevisionOrderByWithRelationInput | Prisma.BuildRevisionOrderByWithRelationInput[]
+  cursor?: Prisma.BuildRevisionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BuildRevisionScalarFieldEnum | Prisma.BuildRevisionScalarFieldEnum[]
 }
 
 /**

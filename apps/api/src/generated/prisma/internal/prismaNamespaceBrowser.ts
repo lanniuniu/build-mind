@@ -63,7 +63,8 @@ export const ModelName = {
   SkillPrerequisite: 'SkillPrerequisite',
   Build: 'Build',
   BuildEquipment: 'BuildEquipment',
-  BuildSkill: 'BuildSkill'
+  BuildSkill: 'BuildSkill',
+  BuildRevision: 'BuildRevision'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -262,12 +263,35 @@ export const BuildSkillScalarFieldEnum = {
 export type BuildSkillScalarFieldEnum = (typeof BuildSkillScalarFieldEnum)[keyof typeof BuildSkillScalarFieldEnum]
 
 
+export const BuildRevisionScalarFieldEnum = {
+  id: 'id',
+  buildId: 'buildId',
+  revision: 'revision',
+  name: 'name',
+  description: 'description',
+  status: 'status',
+  snapshot: 'snapshot',
+  changeType: 'changeType',
+  changeSummary: 'changeSummary',
+  createdAt: 'createdAt'
+} as const
+
+export type BuildRevisionScalarFieldEnum = (typeof BuildRevisionScalarFieldEnum)[keyof typeof BuildRevisionScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const NullsOrder = {
@@ -417,4 +441,33 @@ export const BuildSkillOrderByRelevanceFieldEnum = {
 } as const
 
 export type BuildSkillOrderByRelevanceFieldEnum = (typeof BuildSkillOrderByRelevanceFieldEnum)[keyof typeof BuildSkillOrderByRelevanceFieldEnum]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
+
+
+export const QueryMode = {
+  default: 'default',
+  insensitive: 'insensitive'
+} as const
+
+export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
+
+
+export const BuildRevisionOrderByRelevanceFieldEnum = {
+  id: 'id',
+  buildId: 'buildId',
+  name: 'name',
+  description: 'description',
+  changeType: 'changeType',
+  changeSummary: 'changeSummary'
+} as const
+
+export type BuildRevisionOrderByRelevanceFieldEnum = (typeof BuildRevisionOrderByRelevanceFieldEnum)[keyof typeof BuildRevisionOrderByRelevanceFieldEnum]
 

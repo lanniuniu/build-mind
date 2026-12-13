@@ -14,12 +14,14 @@ import { SetBuildSkillsDto } from './dto/set-build-skills.dto.js';
 import { UpsertBuildSkillDto } from './dto/upsert-build-skill.dto.js';
 import { BuildValidatorService } from './build-validator.service.js';
 import { CopyBuildDto } from './dto/copy-build.dto.js';
+import { BuildRevisionService } from './build-revision.service.js';
 
 @Injectable()
 export class BuildsService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly buildValidatorService: BuildValidatorService,
+    private readonly buildRevisionService: BuildRevisionService,
   ) {}
 
   // 创建 Build
@@ -34,16 +36,29 @@ export class BuildsService {
       throw new BadRequestException('游戏版本不存在');
     }
 
-    return this.prisma.build.create({
-      data: {
-        name: dto.name,
-        description: dto.description,
-        version: {
-          connect: {
-            id: dto.gameVersionId,
+    return this.prisma.$transaction(async (tx) => {
+      // 1. 创建 Build
+      const build = await tx.build.create({
+        data: {
+          name: dto.name,
+          description: dto.description,
+          version: {
+            connect: {
+              id: dto.gameVersionId,
+            },
           },
         },
-      },
+      });
+
+      // 2. 创建初始 Revision
+      await this.buildRevisionService.createRevision(
+        tx,
+        build.id,
+        'create',
+        '创建初始 Build',
+      );
+
+      return build;
     });
   }
 
@@ -192,15 +207,28 @@ export class BuildsService {
       }
     }
 
-    return this.prisma.build.update({
-      where: { id },
-      data: {
-        ...(dto.name !== undefined ? { name: dto.name } : {}),
-        ...(dto.description !== undefined
-          ? { description: dto.description }
-          : {}),
-        ...(dto.status !== undefined ? { status: dto.status as any } : {}),
-      },
+    return this.prisma.$transaction(async (tx) => {
+      // 1. 更新 Build
+      const build = await tx.build.update({
+        where: { id },
+        data: {
+          ...(dto.name !== undefined ? { name: dto.name } : {}),
+          ...(dto.description !== undefined
+            ? { description: dto.description }
+            : {}),
+          ...(dto.status !== undefined ? { status: dto.status as any } : {}),
+        },
+      });
+
+      // 2. 创建 Revision
+      await this.buildRevisionService.createRevision(
+        tx,
+        id,
+        'update',
+        '修改 Build 基本信息',
+      );
+
+      return build;
     });
   }
 
@@ -304,13 +332,23 @@ export class BuildsService {
         });
       }
 
-      return tx.buildEquipment.findMany({
+      const result = await tx.buildEquipment.findMany({
         where: { buildId },
         orderBy: [{ slot: 'asc' }, { slotIndex: 'asc' }],
         include: {
           equipment: true,
         },
       });
+
+      // 创建 Revision
+      await this.buildRevisionService.createRevision(
+        tx,
+        buildId,
+        'equipment_update',
+        '批量修改装备配置',
+      );
+
+      return result;
     });
   }
 
@@ -364,7 +402,7 @@ export class BuildsService {
         },
       });
 
-      return tx.buildEquipment.upsert({
+      const result = await tx.buildEquipment.upsert({
         where: {
           buildId_slot_slotIndex: {
             buildId,
@@ -385,29 +423,48 @@ export class BuildsService {
           equipment: true,
         },
       });
+
+      await this.buildRevisionService.createRevision(
+        tx,
+        buildId,
+        'equipment_update',
+        '添加或修改装备',
+      );
+
+      return result;
     });
   }
 
   async removeEquipment(buildId: string, equipmentId: string) {
-    const result = await this.prisma.buildEquipment.deleteMany({
-      where: {
+    return this.prisma.$transaction(async (tx) => {
+      const result = await tx.buildEquipment.deleteMany({
+        where: {
+          buildId,
+          equipmentId,
+        },
+      });
+
+      if (result.count === 0) {
+        throw new NotFoundException('该 Build 中不存在这件装备');
+      }
+
+      await this.buildRevisionService.createRevision(
+        tx,
         buildId,
-        equipmentId,
-      },
+        'equipment_update',
+        '移除装备',
+      );
+
+      return {
+        success: true,
+        message: '装备移除成功',
+      };
     });
-
-    if (result.count === 0) {
-      throw new NotFoundException('该 Build 中不存在这件装备');
-    }
-
-    return {
-      success: true,
-      message: '装备移除成功',
-    };
   }
 
   async setSkills(buildId: string, dto: SetBuildSkillsDto) {
     return this.prisma.$transaction(async (tx) => {
+      // 1. 查询 Build 是否存在
       const build = await tx.build.findUnique({
         where: { id: buildId },
         select: {
@@ -420,12 +477,15 @@ export class BuildsService {
         throw new NotFoundException('Build 不存在');
       }
 
+      // 2. 提取技能 ID
       const skillIds = dto.skills.map((item) => item.skillId);
 
+      // 3. 检查是否有重复技能
       if (new Set(skillIds).size !== skillIds.length) {
         throw new BadRequestException('同一个技能不能重复添加');
       }
 
+      // 4. 查询技能，确保技能属于当前 Build 的游戏版本
       const skills = await tx.skill.findMany({
         where: {
           id: { in: skillIds },
@@ -444,8 +504,10 @@ export class BuildsService {
         );
       }
 
+      // 5. 建立技能 Map，方便后续校验
       const skillMap = new Map(skills.map((item) => [item.id, item]));
 
+      // 6. 检查技能等级
       for (const item of dto.skills) {
         const skill = skillMap.get(item.skillId);
 
@@ -456,10 +518,12 @@ export class BuildsService {
         }
       }
 
+      // 7. 删除 Build 原有的技能配置
       await tx.buildSkill.deleteMany({
         where: { buildId },
       });
 
+      // 8. 批量创建新的技能配置
       if (dto.skills.length > 0) {
         await tx.buildSkill.createMany({
           data: dto.skills.map((item) => ({
@@ -470,12 +534,24 @@ export class BuildsService {
         });
       }
 
-      return tx.buildSkill.findMany({
+      // 9. 查询更新后的技能配置
+      const result = await tx.buildSkill.findMany({
         where: { buildId },
         include: {
           skill: true,
         },
       });
+
+      // 10. 创建 Build Revision
+      await this.buildRevisionService.createRevision(
+        tx,
+        buildId,
+        'skill_update',
+        '批量修改技能配置',
+      );
+
+      // 11. 返回更新结果
+      return result;
     });
   }
 
@@ -514,43 +590,63 @@ export class BuildsService {
       throw new BadRequestException(`技能等级不能超过 ${skill.maxLevel}`);
     }
 
-    return this.prisma.buildSkill.upsert({
-      where: {
-        buildId_skillId: {
+    return this.prisma.$transaction(async (tx) => {
+      const result = await tx.buildSkill.upsert({
+        where: {
+          buildId_skillId: {
+            buildId,
+            skillId: dto.skillId,
+          },
+        },
+        create: {
           buildId,
           skillId: dto.skillId,
+          level: dto.level,
         },
-      },
-      create: {
+        update: {
+          level: dto.level,
+        },
+        include: {
+          skill: true,
+        },
+      });
+
+      await this.buildRevisionService.createRevision(
+        tx,
         buildId,
-        skillId: dto.skillId,
-        level: dto.level,
-      },
-      update: {
-        level: dto.level,
-      },
-      include: {
-        skill: true,
-      },
+        'skill_update',
+        '添加或修改技能',
+      );
+
+      return result;
     });
   }
 
   async removeSkill(buildId: string, skillId: string) {
-    const result = await this.prisma.buildSkill.deleteMany({
-      where: {
+    return this.prisma.$transaction(async (tx) => {
+      const result = await tx.buildSkill.deleteMany({
+        where: {
+          buildId,
+          skillId,
+        },
+      });
+
+      if (result.count === 0) {
+        throw new NotFoundException('该 Build 中不存在这个技能');
+      }
+
+      await this.buildRevisionService.createRevision(
+        tx,
         buildId,
-        skillId,
-      },
+        'skill_update',
+        '移除技能',
+      );
+
+      return {
+        success: true,
+        message: '技能移除成功',
+      };
     });
-
-    if (result.count === 0) {
-      throw new NotFoundException('该 Build 中不存在这个技能');
-    }
-
-    return {
-      success: true,
-      message: '技能移除成功',
-    };
   }
 
   async copy(id: string, dto: CopyBuildDto) {
@@ -572,26 +668,26 @@ export class BuildsService {
         },
       },
     });
-  
+
     if (!source) {
       throw new NotFoundException('Build 不存在');
     }
-  
+
     const name = dto.name?.trim() || `${source.name}（副本）`;
-  
+
     if (!name) {
       throw new BadRequestException('Build 名称不能为空');
     }
-  
+
     return this.prisma.$transaction(
       async (tx) => {
-        return tx.build.create({
+        const build = await tx.build.create({
           data: {
             gameVersionId: source.gameVersionId,
             name,
             description: source.description,
             status: 'draft',
-  
+
             equipments: {
               create: source.equipments.map((item) => ({
                 equipmentId: item.equipmentId,
@@ -599,7 +695,7 @@ export class BuildsService {
                 slotIndex: item.slotIndex,
               })),
             },
-  
+
             skills: {
               create: source.skills.map((item) => ({
                 skillId: item.skillId,
@@ -625,6 +721,16 @@ export class BuildsService {
             },
           },
         });
+
+        // 创建副本的初始 Revision
+        await this.buildRevisionService.createRevision(
+          tx,
+          build.id,
+          'copy',
+          `从 Build ${source.name} 复制`,
+        );
+
+        return build;
       },
       {
         isolationLevel: 'Serializable',

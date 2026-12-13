@@ -291,6 +291,9 @@ model Build {
   equipments BuildEquipment[]
   skills     BuildSkill[]
 
+  // build快照
+  revisions BuildRevision[]
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -344,4 +347,27 @@ model BuildSkill {
   @@unique([buildId, skillId])
   @@index([buildId])
   @@index([skillId])
+}
+
+model BuildRevision {
+  id      String @id @default(cuid()) @db.VarChar(30)
+  buildId String @db.VarChar(30)
+  build   Build  @relation(fields: [buildId], references: [id], onDelete: Cascade)
+
+  revision    Int
+  name        String      @db.VarChar(100)
+  description String?     @db.Text
+  status      BuildStatus
+
+  // 保存当时的装备和技能配置
+  snapshot Json
+
+  // 本次修订的来源说明
+  changeType    String  @default("manual") @db.VarChar(30)
+  changeSummary String? @db.VarChar(500)
+
+  createdAt DateTime @default(now())
+
+  @@unique([buildId, revision])
+  @@index([buildId, createdAt])
 }

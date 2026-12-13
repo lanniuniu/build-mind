@@ -82,3 +82,8 @@ export type BuildEquipment = Prisma.BuildEquipmentModel
  * 
  */
 export type BuildSkill = Prisma.BuildSkillModel
+/**
+ * Model BuildRevision
+ * 
+ */
+export type BuildRevision = Prisma.BuildRevisionModel

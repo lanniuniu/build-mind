@@ -409,7 +409,8 @@ export const ModelName = {
   SkillPrerequisite: 'SkillPrerequisite',
   Build: 'Build',
   BuildEquipment: 'BuildEquipment',
-  BuildSkill: 'BuildSkill'
+  BuildSkill: 'BuildSkill',
+  BuildRevision: 'BuildRevision'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -425,7 +426,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "game" | "gameVersion" | "equipment" | "equipmentStat" | "equipmentAffix" | "equipmentSet" | "equipmentSetBonus" | "skill" | "skillEffect" | "skillPrerequisite" | "build" | "buildEquipment" | "buildSkill"
+    modelProps: "game" | "gameVersion" | "equipment" | "equipmentStat" | "equipmentAffix" | "equipmentSet" | "equipmentSetBonus" | "skill" | "skillEffect" | "skillPrerequisite" | "build" | "buildEquipment" | "buildSkill" | "buildRevision"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1287,6 +1288,72 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    BuildRevision: {
+      payload: Prisma.$BuildRevisionPayload<ExtArgs>
+      fields: Prisma.BuildRevisionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.BuildRevisionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BuildRevisionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.BuildRevisionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BuildRevisionPayload>
+        }
+        findFirst: {
+          args: Prisma.BuildRevisionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BuildRevisionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.BuildRevisionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BuildRevisionPayload>
+        }
+        findMany: {
+          args: Prisma.BuildRevisionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BuildRevisionPayload>[]
+        }
+        create: {
+          args: Prisma.BuildRevisionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BuildRevisionPayload>
+        }
+        createMany: {
+          args: Prisma.BuildRevisionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.BuildRevisionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BuildRevisionPayload>
+        }
+        update: {
+          args: Prisma.BuildRevisionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BuildRevisionPayload>
+        }
+        deleteMany: {
+          args: Prisma.BuildRevisionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.BuildRevisionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.BuildRevisionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BuildRevisionPayload>
+        }
+        aggregate: {
+          args: Prisma.BuildRevisionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateBuildRevision>
+        }
+        groupBy: {
+          args: Prisma.BuildRevisionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BuildRevisionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.BuildRevisionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BuildRevisionCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1506,12 +1573,35 @@ export const BuildSkillScalarFieldEnum = {
 export type BuildSkillScalarFieldEnum = (typeof BuildSkillScalarFieldEnum)[keyof typeof BuildSkillScalarFieldEnum]
 
 
+export const BuildRevisionScalarFieldEnum = {
+  id: 'id',
+  buildId: 'buildId',
+  revision: 'revision',
+  name: 'name',
+  description: 'description',
+  status: 'status',
+  snapshot: 'snapshot',
+  changeType: 'changeType',
+  changeSummary: 'changeSummary',
+  createdAt: 'createdAt'
+} as const
+
+export type BuildRevisionScalarFieldEnum = (typeof BuildRevisionScalarFieldEnum)[keyof typeof BuildRevisionScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const NullsOrder = {
@@ -1663,6 +1753,35 @@ export const BuildSkillOrderByRelevanceFieldEnum = {
 export type BuildSkillOrderByRelevanceFieldEnum = (typeof BuildSkillOrderByRelevanceFieldEnum)[keyof typeof BuildSkillOrderByRelevanceFieldEnum]
 
 
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
+
+
+export const QueryMode = {
+  default: 'default',
+  insensitive: 'insensitive'
+} as const
+
+export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
+
+
+export const BuildRevisionOrderByRelevanceFieldEnum = {
+  id: 'id',
+  buildId: 'buildId',
+  name: 'name',
+  description: 'description',
+  changeType: 'changeType',
+  changeSummary: 'changeSummary'
+} as const
+
+export type BuildRevisionOrderByRelevanceFieldEnum = (typeof BuildRevisionOrderByRelevanceFieldEnum)[keyof typeof BuildRevisionOrderByRelevanceFieldEnum]
+
+
 
 /**
  * Field references
@@ -1729,6 +1848,20 @@ export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'In
  * Reference to a field of type 'BuildStatus'
  */
 export type EnumBuildStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BuildStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'Json'
+ */
+export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+    
+
+
+/**
+ * Reference to a field of type 'QueryMode'
+ */
+export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
     
 
 
@@ -1902,6 +2035,7 @@ export type GlobalOmitConfig = {
   build?: Prisma.BuildOmit
   buildEquipment?: Prisma.BuildEquipmentOmit
   buildSkill?: Prisma.BuildSkillOmit
+  buildRevision?: Prisma.BuildRevisionOmit
 }
 
 /* Types for Logging */

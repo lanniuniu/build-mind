@@ -21,12 +21,14 @@ import { SetBuildSkillsDto } from './dto/set-build-skills.dto.js';
 import { UpsertBuildSkillDto } from './dto/upsert-build-skill.dto.js';
 import { BuildValidatorService } from './build-validator.service.js';
 import { CopyBuildDto } from './dto/copy-build.dto.js';
+import { BuildRevisionService } from './build-revision.service.js';
 
 @Controller('builds')
 export class BuildsController {
   constructor(
     private readonly buildsService: BuildsService,
     private readonly buildValidatorService: BuildValidatorService,
+    private readonly buildRevisionService: BuildRevisionService,
   ) {}
 
   @Post()
@@ -108,5 +110,18 @@ export class BuildsController {
   @Post(':id/copy')
   copy(@Param('id') id: string, @Body() dto: CopyBuildDto) {
     return this.buildsService.copy(id, dto);
+  }
+
+  @Get(':id/revisions')
+  findRevisions(@Param('id') id: string) {
+    return this.buildRevisionService.findAll(id);
+  }
+
+  @Get(':id/revisions/:revisionId')
+  findRevision(
+    @Param('id') id: string,
+    @Param('revisionId') revisionId: string,
+  ) {
+    return this.buildRevisionService.findOne(id, revisionId);
   }
 }
