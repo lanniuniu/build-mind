@@ -89,3 +89,18 @@ export type SkillEffect = Prisma.SkillEffectModel
  * 
  */
 export type SkillPrerequisite = Prisma.SkillPrerequisiteModel
+/**
+ * Model Build
+ * 
+ */
+export type Build = Prisma.BuildModel
+/**
+ * Model BuildEquipment
+ * 
+ */
+export type BuildEquipment = Prisma.BuildEquipmentModel
+/**
+ * Model BuildSkill
+ * 
+ */
+export type BuildSkill = Prisma.BuildSkillModel

@@ -1,0 +1,109 @@
+@baseUrl = http://localhost:4000/api/v1
+@buildId = cmxlaoaxa0000iomxa12ojxrq
+
+@weaponId = cmxl9gp7e0000slmxqt2w6lqg
+@helmetId = cmxl9i7cv000044mxvp3bewij
+@chestId = cmxl9iqap000344mxu0a88g7u
+@accessoryId1 = cmxl9j7zn000744mx1lniqmo3
+@accessoryId2 = cmxl9jqhh000a44mxz8ik1yah
+
+@skillId1 = cmxioyiit0000ptmxcvvicyvc
+@skillId2 = cmxip0cm60002ptmxyrcwl1ka
+
+### 1. 批量设置装备
+PUT {{baseUrl}}/builds/{{buildId}}/equipments
+Content-Type: application/json
+
+{
+  "equipments": [
+    {
+      "equipmentId": "{{weaponId}}",
+      "slot": "sword",
+      "slotIndex": 1
+    },
+    {
+      "equipmentId": "{{helmetId}}",
+      "slot": "helmet",
+      "slotIndex": 1
+    },
+    {
+      "equipmentId": "{{chestId}}",
+      "slot": "chest",
+      "slotIndex": 1
+    },
+    {
+      "equipmentId": "{{accessoryId1}}",
+      "slot": "accessory",
+      "slotIndex": 1
+    },
+    {
+      "equipmentId": "{{accessoryId2}}",
+      "slot": "accessory",
+      "slotIndex": 2
+    }
+  ]
+}
+
+### 2. 查询 Build 详情，检查装备
+GET {{baseUrl}}/builds/{{buildId}}
+
+### 3. 单独替换武器
+POST {{baseUrl}}/builds/{{buildId}}/equipments
+Content-Type: application/json
+
+{
+  "equipmentId": "{{weaponId}}",
+  "slot": "sword",
+  "slotIndex": 1
+}
+
+### 4. 移除一件装备
+DELETE {{baseUrl}}/builds/{{buildId}}/equipments/{{helmetId}}
+
+### 5. 批量设置技能
+PUT {{baseUrl}}/builds/{{buildId}}/skills
+Content-Type: application/json
+
+{
+  "skills": [
+    {
+      "skillId": "{{skillId1}}",
+      "level": 3
+    },
+    {
+      "skillId": "{{skillId2}}",
+      "level": 2
+    }
+  ]
+}
+
+### 6. 查询 Build 详情，检查技能
+GET {{baseUrl}}/builds/{{buildId}}
+
+### 7. 单独更新技能等级
+POST {{baseUrl}}/builds/{{buildId}}/skills
+Content-Type: application/json
+
+{
+  "skillId": "{{skillId1}}",
+  "level": 5
+}
+
+### 8. 移除技能
+DELETE {{baseUrl}}/builds/{{buildId}}/skills/{{skillId2}}
+
+### 9. 清空全部装备
+PUT {{baseUrl}}/builds/{{buildId}}/equipments
+Content-Type: application/json
+
+{
+  "equipments": []
+}
+
+### 10. 清空全部技能
+PUT {{baseUrl}}/builds/{{buildId}}/skills
+Content-Type: application/json
+
+{
+  "skills": []
+}

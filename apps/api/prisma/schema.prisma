@@ -39,6 +39,12 @@ enum GameVersionStatus {
   archived
 }
 
+enum BuildStatus {
+  draft
+  published
+  archived
+}
+
 model Game {
   id          String  @id @default(cuid()) @db.VarChar(30)
   name        String  @db.VarChar(100)
@@ -70,6 +76,9 @@ model GameVersion {
   equipmentSets EquipmentSet[]
   skills        Skill[]
 
+  // 新增：该版本下的所有构筑
+  builds Build[]
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -99,6 +108,8 @@ model Equipment {
 
   setId String?       @db.VarChar(30)
   set   EquipmentSet? @relation(fields: [setId], references: [id], onDelete: SetNull)
+
+  buildEquipments BuildEquipment[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -195,6 +206,8 @@ model Skill {
   prerequisites SkillPrerequisite[] @relation("SkillDependencies")
   requiredBy    SkillPrerequisite[] @relation("SkillDependents")
 
+  buildSkills BuildSkill[]
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -258,4 +271,77 @@ model SkillPrerequisite {
 
   @@unique([skillId, prerequisiteSkillId])
   @@index([prerequisiteSkillId])
+}
+
+model Build {
+  id String @id @default(cuid()) @db.VarChar(30)
+
+  // 所属游戏数据版本
+  gameVersionId String      @db.VarChar(30)
+  version       GameVersion @relation(fields: [gameVersionId], references: [id], onDelete: Restrict)
+
+  // 基础信息
+  name        String  @db.VarChar(100)
+  description String? @db.Text
+
+  // 构筑状态
+  status BuildStatus @default(draft)
+
+  // 装备与技能
+  equipments BuildEquipment[]
+  skills     BuildSkill[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([gameVersionId])
+  @@index([status])
+  @@index([updatedAt])
+}
+
+model BuildEquipment {
+  id String @id @default(cuid()) @db.VarChar(30)
+
+  buildId String @db.VarChar(30)
+  build   Build  @relation(fields: [buildId], references: [id], onDelete: Cascade)
+
+  equipmentId String    @db.VarChar(30)
+  equipment   Equipment @relation(fields: [equipmentId], references: [id], onDelete: Restrict)
+
+  // 装备槽位
+  // 冗余保存 slot，是为了能够建立槽位唯一约束
+  slot EquipmentSlot
+
+  // 同一槽位的位置编号
+  // 例如 accessory 可以有位置 1 和 2
+  slotIndex Int @default(1)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // 同一个 Build 的同一槽位位置只能放一件装备
+  @@unique([buildId, slot, slotIndex])
+  @@index([buildId])
+  @@index([equipmentId])
+}
+
+model BuildSkill {
+  id String @id @default(cuid()) @db.VarChar(30)
+
+  buildId String @db.VarChar(30)
+  build   Build  @relation(fields: [buildId], references: [id], onDelete: Cascade)
+
+  skillId String @db.VarChar(30)
+  skill   Skill  @relation(fields: [skillId], references: [id], onDelete: Restrict)
+
+  // 当前构筑中该技能的等级
+  level Int @default(1)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // 同一个 Build 中不能重复添加同一个技能
+  @@unique([buildId, skillId])
+  @@index([buildId])
+  @@index([skillId])
 }

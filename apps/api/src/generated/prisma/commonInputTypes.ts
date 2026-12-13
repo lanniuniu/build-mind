@@ -270,6 +270,23 @@ export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedIntNullableFilter<$PrismaModel>
 }
 
+export type EnumBuildStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.BuildStatus | Prisma.EnumBuildStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.BuildStatus[]
+  notIn?: $Enums.BuildStatus[]
+  not?: Prisma.NestedEnumBuildStatusFilter<$PrismaModel> | $Enums.BuildStatus
+}
+
+export type EnumBuildStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.BuildStatus | Prisma.EnumBuildStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.BuildStatus[]
+  notIn?: $Enums.BuildStatus[]
+  not?: Prisma.NestedEnumBuildStatusWithAggregatesFilter<$PrismaModel> | $Enums.BuildStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumBuildStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumBuildStatusFilter<$PrismaModel>
+}
+
 export type NestedStringFilter<$PrismaModel = never> = {
   equals?: string | Prisma.StringFieldRefInput<$PrismaModel>
   in?: string[]
@@ -541,6 +558,23 @@ export type NestedFloatNullableFilter<$PrismaModel = never> = {
   gt?: number | Prisma.FloatFieldRefInput<$PrismaModel>
   gte?: number | Prisma.FloatFieldRefInput<$PrismaModel>
   not?: Prisma.NestedFloatNullableFilter<$PrismaModel> | number | null
+}
+
+export type NestedEnumBuildStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.BuildStatus | Prisma.EnumBuildStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.BuildStatus[]
+  notIn?: $Enums.BuildStatus[]
+  not?: Prisma.NestedEnumBuildStatusFilter<$PrismaModel> | $Enums.BuildStatus
+}
+
+export type NestedEnumBuildStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.BuildStatus | Prisma.EnumBuildStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.BuildStatus[]
+  notIn?: $Enums.BuildStatus[]
+  not?: Prisma.NestedEnumBuildStatusWithAggregatesFilter<$PrismaModel> | $Enums.BuildStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumBuildStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumBuildStatusFilter<$PrismaModel>
 }
 
 

@@ -1,0 +1,59 @@
+@baseUrl = http://localhost:4000/api/v1
+@gameVersionId = cmxiz1y9k0000xtmx72y5hh1v
+@buildId = cmxk1mwc10000zymxbwn8txek
+
+### 1. 创建 Build
+POST {{baseUrl}}/builds
+Content-Type: application/json
+
+{
+  "gameVersionId": "{{gameVersionId}}",
+  "name": "太刀高输出 Build",
+  "description": "以高输出为目标的演示构筑"
+}
+
+### 2. 查询 Build 列表
+GET {{baseUrl}}/builds
+
+### 3. 按游戏版本筛选
+GET {{baseUrl}}/builds?gameVersionId={{gameVersionId}}
+
+### 4. 按状态筛选
+GET {{baseUrl}}/builds?status=draft
+
+### 5. 按名称搜索
+GET {{baseUrl}}/builds?keyword=太刀
+
+### 6. 分页查询
+GET {{baseUrl}}/builds?page=1&pageSize=10
+
+### 7. 查询 Build 详情
+GET {{baseUrl}}/builds/{{buildId}}
+
+### 8. 修改 Build
+PATCH {{baseUrl}}/builds/{{buildId}}
+Content-Type: application/json
+
+{
+  "name": "太刀高输出 Build V2",
+  "description": "调整后的构筑方案"
+}
+
+### 9. 发布 Build
+PATCH {{baseUrl}}/builds/{{buildId}}
+Content-Type: application/json
+
+{
+  "status": "published"
+}
+
+### 10. 归档 Build
+PATCH {{baseUrl}}/builds/{{buildId}}
+Content-Type: application/json
+
+{
+  "status": "archived"
+}
+
+### 11. 删除 Build
+DELETE {{baseUrl}}/builds/{{buildId}}

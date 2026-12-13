@@ -50,3 +50,12 @@ export const GameVersionStatus = {
 } as const
 
 export type GameVersionStatus = (typeof GameVersionStatus)[keyof typeof GameVersionStatus]
+
+
+export const BuildStatus = {
+  draft: 'draft',
+  published: 'published',
+  archived: 'archived'
+} as const
+
+export type BuildStatus = (typeof BuildStatus)[keyof typeof BuildStatus]

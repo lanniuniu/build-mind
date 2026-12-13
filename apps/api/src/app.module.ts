@@ -7,6 +7,7 @@ import { EquipmentModule } from "./modules/equipment/equipment.module.js";
 import { GameModule } from './modules/game/game.module.js';
 import { GameVersionModule } from './modules/game-version/game-version.module.js';
 import { SkillsModule } from './modules/skill/skill.module.js';
+import { BuildsModule } from './modules/builds/builds.module.js';
 
 @Module({
   imports: [
@@ -18,6 +19,7 @@ import { SkillsModule } from './modules/skill/skill.module.js';
     GameModule,
     GameVersionModule,
     SkillsModule,
+    BuildsModule,
   ],
   controllers: [AppController],
   providers: [AppService],

@@ -1,0 +1,153 @@
+
+@baseUrl = http://localhost:4000/api/v1
+@gameId = game-nioh-3
+@versionId = cmxid13ei0000efmxqlhd70q2
+
+### ① 创建武器：试作太刀
+POST {{baseUrl}}/games/{{gameId}}/versions/{{versionId}}/equipment
+Content-Type: application/json
+
+{
+  "name": "试作太刀",
+  "category": "weapon",
+  "slot": "sword",
+  "rarity": "legendary",
+  "description": "以居合斩和近距离攻击为核心的武器",
+  "stats": [
+    {
+      "name": "攻击力",
+      "value": "250",
+      "sortOrder": 0
+    }
+  ],
+  "affixes": [
+    {
+      "name": "近距离伤害",
+      "value": "10%",
+      "sortOrder": 0,
+      "description": "提高角色近距离攻击造成的伤害。"
+    },
+    {
+      "name": "武技伤害",
+      "value": "15%",
+      "sortOrder": 1,
+      "description": "提高角色武技伤害。"
+    }
+  ]
+}
+
+### ② 创建头盔：试作武士头盔
+POST {{baseUrl}}/games/{{gameId}}/versions/{{versionId}}/equipment
+Content-Type: application/json
+
+{
+  "name": "试作武士头盔",
+  "category": "armor",
+  "slot": "helmet",
+  "rarity": "epic",
+  "description": "提供防御和精力恢复加成",
+  "stats": [
+    {
+      "name": "防御力",
+      "value": "80",
+      "sortOrder": 0
+    }
+  ],
+  "affixes": [
+    {
+      "name": "精力恢复速度",
+      "value": "8%",
+      "sortOrder": 0,
+      "description": "提供精力恢复加成"
+    }
+  ]
+}
+
+### ③ 创建胸甲：试作武士胸甲
+POST {{baseUrl}}/games/{{gameId}}/versions/{{versionId}}/equipment
+Content-Type: application/json
+
+{
+  "name": "试作武士胸甲",
+  "category": "armor",
+  "slot": "chest",
+  "rarity": "legendary",
+  "description": "提供生命值和伤害减免",
+  "stats": [
+    {
+      "name": "防御力",
+      "value": "120",
+      "sortOrder": 0
+    },
+    {
+      "name": "生命值",
+      "value": "200",
+      "sortOrder": 1
+    }
+  ],
+  "affixes": [
+    {
+      "name": "伤害减免",
+      "value": "5%",
+      "sortOrder": 0,
+      "description": "提供伤害减免"
+    }
+  ]
+}
+
+### ④ 创建饰品一：试作护身符
+POST {{baseUrl}}/games/{{gameId}}/versions/{{versionId}}/equipment
+Content-Type: application/json
+
+{
+  "name": "试作护身符",
+  "category": "accessory",
+  "slot": "accessory",
+  "rarity": "legendary",
+  "description": "增加近距离伤害和攻击力",
+  "stats": [
+    {
+      "name": "攻击力",
+      "value": "30",
+      "sortOrder": 0
+    }
+  ],
+  "affixes": [
+    {
+      "name": "近距离伤害",
+      "value": "8%",
+      "sortOrder": 0,
+      "description": "增加近距离伤害"
+    }
+  ]
+}
+
+### ⑤ 创建饰品二：试作勾玉
+POST {{baseUrl}}/games/{{gameId}}/versions/{{versionId}}/equipment
+Content-Type: application/json
+
+{
+  "name": "试作勾玉",
+  "category": "accessory",
+  "slot": "accessory",
+  "rarity": "epic",
+  "description": "增加技能伤害和精力恢复",
+  "stats": [
+    {
+      "name": "精力",
+      "value": "50",
+      "sortOrder": 0
+    }
+  ],
+  "affixes": [
+    {
+      "name": "武技伤害",
+      "value": "6%",
+      "sortOrder": 0,
+      "description": "增加武技伤害"
+    }
+  ]
+}
+
+### ⑥ 查询装备列表
+GET {{baseUrl}}/games/{{gameId}}/versions/{{versionId}}/equipment

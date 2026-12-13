@@ -60,7 +60,10 @@ export const ModelName = {
   EquipmentSetBonus: 'EquipmentSetBonus',
   Skill: 'Skill',
   SkillEffect: 'SkillEffect',
-  SkillPrerequisite: 'SkillPrerequisite'
+  SkillPrerequisite: 'SkillPrerequisite',
+  Build: 'Build',
+  BuildEquipment: 'BuildEquipment',
+  BuildSkill: 'BuildSkill'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -221,6 +224,44 @@ export const SkillPrerequisiteScalarFieldEnum = {
 export type SkillPrerequisiteScalarFieldEnum = (typeof SkillPrerequisiteScalarFieldEnum)[keyof typeof SkillPrerequisiteScalarFieldEnum]
 
 
+export const BuildScalarFieldEnum = {
+  id: 'id',
+  gameVersionId: 'gameVersionId',
+  name: 'name',
+  description: 'description',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BuildScalarFieldEnum = (typeof BuildScalarFieldEnum)[keyof typeof BuildScalarFieldEnum]
+
+
+export const BuildEquipmentScalarFieldEnum = {
+  id: 'id',
+  buildId: 'buildId',
+  equipmentId: 'equipmentId',
+  slot: 'slot',
+  slotIndex: 'slotIndex',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BuildEquipmentScalarFieldEnum = (typeof BuildEquipmentScalarFieldEnum)[keyof typeof BuildEquipmentScalarFieldEnum]
+
+
+export const BuildSkillScalarFieldEnum = {
+  id: 'id',
+  buildId: 'buildId',
+  skillId: 'skillId',
+  level: 'level',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BuildSkillScalarFieldEnum = (typeof BuildSkillScalarFieldEnum)[keyof typeof BuildSkillScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -348,4 +389,32 @@ export const SkillPrerequisiteOrderByRelevanceFieldEnum = {
 } as const
 
 export type SkillPrerequisiteOrderByRelevanceFieldEnum = (typeof SkillPrerequisiteOrderByRelevanceFieldEnum)[keyof typeof SkillPrerequisiteOrderByRelevanceFieldEnum]
+
+
+export const BuildOrderByRelevanceFieldEnum = {
+  id: 'id',
+  gameVersionId: 'gameVersionId',
+  name: 'name',
+  description: 'description'
+} as const
+
+export type BuildOrderByRelevanceFieldEnum = (typeof BuildOrderByRelevanceFieldEnum)[keyof typeof BuildOrderByRelevanceFieldEnum]
+
+
+export const BuildEquipmentOrderByRelevanceFieldEnum = {
+  id: 'id',
+  buildId: 'buildId',
+  equipmentId: 'equipmentId'
+} as const
+
+export type BuildEquipmentOrderByRelevanceFieldEnum = (typeof BuildEquipmentOrderByRelevanceFieldEnum)[keyof typeof BuildEquipmentOrderByRelevanceFieldEnum]
+
+
+export const BuildSkillOrderByRelevanceFieldEnum = {
+  id: 'id',
+  buildId: 'buildId',
+  skillId: 'skillId'
+} as const
+
+export type BuildSkillOrderByRelevanceFieldEnum = (typeof BuildSkillOrderByRelevanceFieldEnum)[keyof typeof BuildSkillOrderByRelevanceFieldEnum]
 

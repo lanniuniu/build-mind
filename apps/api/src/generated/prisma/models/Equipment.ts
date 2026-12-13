@@ -292,6 +292,7 @@ export type EquipmentWhereInput = {
   stats?: Prisma.EquipmentStatListRelationFilter
   affixes?: Prisma.EquipmentAffixListRelationFilter
   set?: Prisma.XOR<Prisma.EquipmentSetNullableScalarRelationFilter, Prisma.EquipmentSetWhereInput> | null
+  buildEquipments?: Prisma.BuildEquipmentListRelationFilter
 }
 
 export type EquipmentOrderByWithRelationInput = {
@@ -313,6 +314,7 @@ export type EquipmentOrderByWithRelationInput = {
   stats?: Prisma.EquipmentStatOrderByRelationAggregateInput
   affixes?: Prisma.EquipmentAffixOrderByRelationAggregateInput
   set?: Prisma.EquipmentSetOrderByWithRelationInput
+  buildEquipments?: Prisma.BuildEquipmentOrderByRelationAggregateInput
   _relevance?: Prisma.EquipmentOrderByRelevanceInput
 }
 
@@ -338,6 +340,7 @@ export type EquipmentWhereUniqueInput = Prisma.AtLeast<{
   stats?: Prisma.EquipmentStatListRelationFilter
   affixes?: Prisma.EquipmentAffixListRelationFilter
   set?: Prisma.XOR<Prisma.EquipmentSetNullableScalarRelationFilter, Prisma.EquipmentSetWhereInput> | null
+  buildEquipments?: Prisma.BuildEquipmentListRelationFilter
 }, "id">
 
 export type EquipmentOrderByWithAggregationInput = {
@@ -399,6 +402,7 @@ export type EquipmentCreateInput = {
   stats?: Prisma.EquipmentStatCreateNestedManyWithoutEquipmentInput
   affixes?: Prisma.EquipmentAffixCreateNestedManyWithoutEquipmentInput
   set?: Prisma.EquipmentSetCreateNestedOneWithoutEquipmentInput
+  buildEquipments?: Prisma.BuildEquipmentCreateNestedManyWithoutEquipmentInput
 }
 
 export type EquipmentUncheckedCreateInput = {
@@ -418,6 +422,7 @@ export type EquipmentUncheckedCreateInput = {
   updatedAt?: Date | string
   stats?: Prisma.EquipmentStatUncheckedCreateNestedManyWithoutEquipmentInput
   affixes?: Prisma.EquipmentAffixUncheckedCreateNestedManyWithoutEquipmentInput
+  buildEquipments?: Prisma.BuildEquipmentUncheckedCreateNestedManyWithoutEquipmentInput
 }
 
 export type EquipmentUpdateInput = {
@@ -437,6 +442,7 @@ export type EquipmentUpdateInput = {
   stats?: Prisma.EquipmentStatUpdateManyWithoutEquipmentNestedInput
   affixes?: Prisma.EquipmentAffixUpdateManyWithoutEquipmentNestedInput
   set?: Prisma.EquipmentSetUpdateOneWithoutEquipmentNestedInput
+  buildEquipments?: Prisma.BuildEquipmentUpdateManyWithoutEquipmentNestedInput
 }
 
 export type EquipmentUncheckedUpdateInput = {
@@ -456,6 +462,7 @@ export type EquipmentUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   stats?: Prisma.EquipmentStatUncheckedUpdateManyWithoutEquipmentNestedInput
   affixes?: Prisma.EquipmentAffixUncheckedUpdateManyWithoutEquipmentNestedInput
+  buildEquipments?: Prisma.BuildEquipmentUncheckedUpdateManyWithoutEquipmentNestedInput
 }
 
 export type EquipmentCreateManyInput = {
@@ -719,6 +726,20 @@ export type EquipmentUncheckedUpdateManyWithoutSetNestedInput = {
   deleteMany?: Prisma.EquipmentScalarWhereInput | Prisma.EquipmentScalarWhereInput[]
 }
 
+export type EquipmentCreateNestedOneWithoutBuildEquipmentsInput = {
+  create?: Prisma.XOR<Prisma.EquipmentCreateWithoutBuildEquipmentsInput, Prisma.EquipmentUncheckedCreateWithoutBuildEquipmentsInput>
+  connectOrCreate?: Prisma.EquipmentCreateOrConnectWithoutBuildEquipmentsInput
+  connect?: Prisma.EquipmentWhereUniqueInput
+}
+
+export type EquipmentUpdateOneRequiredWithoutBuildEquipmentsNestedInput = {
+  create?: Prisma.XOR<Prisma.EquipmentCreateWithoutBuildEquipmentsInput, Prisma.EquipmentUncheckedCreateWithoutBuildEquipmentsInput>
+  connectOrCreate?: Prisma.EquipmentCreateOrConnectWithoutBuildEquipmentsInput
+  upsert?: Prisma.EquipmentUpsertWithoutBuildEquipmentsInput
+  connect?: Prisma.EquipmentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.EquipmentUpdateToOneWithWhereWithoutBuildEquipmentsInput, Prisma.EquipmentUpdateWithoutBuildEquipmentsInput>, Prisma.EquipmentUncheckedUpdateWithoutBuildEquipmentsInput>
+}
+
 export type EquipmentCreateWithoutVersionInput = {
   id?: string
   name: string
@@ -735,6 +756,7 @@ export type EquipmentCreateWithoutVersionInput = {
   stats?: Prisma.EquipmentStatCreateNestedManyWithoutEquipmentInput
   affixes?: Prisma.EquipmentAffixCreateNestedManyWithoutEquipmentInput
   set?: Prisma.EquipmentSetCreateNestedOneWithoutEquipmentInput
+  buildEquipments?: Prisma.BuildEquipmentCreateNestedManyWithoutEquipmentInput
 }
 
 export type EquipmentUncheckedCreateWithoutVersionInput = {
@@ -753,6 +775,7 @@ export type EquipmentUncheckedCreateWithoutVersionInput = {
   updatedAt?: Date | string
   stats?: Prisma.EquipmentStatUncheckedCreateNestedManyWithoutEquipmentInput
   affixes?: Prisma.EquipmentAffixUncheckedCreateNestedManyWithoutEquipmentInput
+  buildEquipments?: Prisma.BuildEquipmentUncheckedCreateNestedManyWithoutEquipmentInput
 }
 
 export type EquipmentCreateOrConnectWithoutVersionInput = {
@@ -817,6 +840,7 @@ export type EquipmentCreateWithoutStatsInput = {
   version: Prisma.GameVersionCreateNestedOneWithoutEquipmentsInput
   affixes?: Prisma.EquipmentAffixCreateNestedManyWithoutEquipmentInput
   set?: Prisma.EquipmentSetCreateNestedOneWithoutEquipmentInput
+  buildEquipments?: Prisma.BuildEquipmentCreateNestedManyWithoutEquipmentInput
 }
 
 export type EquipmentUncheckedCreateWithoutStatsInput = {
@@ -835,6 +859,7 @@ export type EquipmentUncheckedCreateWithoutStatsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   affixes?: Prisma.EquipmentAffixUncheckedCreateNestedManyWithoutEquipmentInput
+  buildEquipments?: Prisma.BuildEquipmentUncheckedCreateNestedManyWithoutEquipmentInput
 }
 
 export type EquipmentCreateOrConnectWithoutStatsInput = {
@@ -869,6 +894,7 @@ export type EquipmentUpdateWithoutStatsInput = {
   version?: Prisma.GameVersionUpdateOneRequiredWithoutEquipmentsNestedInput
   affixes?: Prisma.EquipmentAffixUpdateManyWithoutEquipmentNestedInput
   set?: Prisma.EquipmentSetUpdateOneWithoutEquipmentNestedInput
+  buildEquipments?: Prisma.BuildEquipmentUpdateManyWithoutEquipmentNestedInput
 }
 
 export type EquipmentUncheckedUpdateWithoutStatsInput = {
@@ -887,6 +913,7 @@ export type EquipmentUncheckedUpdateWithoutStatsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   affixes?: Prisma.EquipmentAffixUncheckedUpdateManyWithoutEquipmentNestedInput
+  buildEquipments?: Prisma.BuildEquipmentUncheckedUpdateManyWithoutEquipmentNestedInput
 }
 
 export type EquipmentCreateWithoutAffixesInput = {
@@ -905,6 +932,7 @@ export type EquipmentCreateWithoutAffixesInput = {
   version: Prisma.GameVersionCreateNestedOneWithoutEquipmentsInput
   stats?: Prisma.EquipmentStatCreateNestedManyWithoutEquipmentInput
   set?: Prisma.EquipmentSetCreateNestedOneWithoutEquipmentInput
+  buildEquipments?: Prisma.BuildEquipmentCreateNestedManyWithoutEquipmentInput
 }
 
 export type EquipmentUncheckedCreateWithoutAffixesInput = {
@@ -923,6 +951,7 @@ export type EquipmentUncheckedCreateWithoutAffixesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   stats?: Prisma.EquipmentStatUncheckedCreateNestedManyWithoutEquipmentInput
+  buildEquipments?: Prisma.BuildEquipmentUncheckedCreateNestedManyWithoutEquipmentInput
 }
 
 export type EquipmentCreateOrConnectWithoutAffixesInput = {
@@ -957,6 +986,7 @@ export type EquipmentUpdateWithoutAffixesInput = {
   version?: Prisma.GameVersionUpdateOneRequiredWithoutEquipmentsNestedInput
   stats?: Prisma.EquipmentStatUpdateManyWithoutEquipmentNestedInput
   set?: Prisma.EquipmentSetUpdateOneWithoutEquipmentNestedInput
+  buildEquipments?: Prisma.BuildEquipmentUpdateManyWithoutEquipmentNestedInput
 }
 
 export type EquipmentUncheckedUpdateWithoutAffixesInput = {
@@ -975,6 +1005,7 @@ export type EquipmentUncheckedUpdateWithoutAffixesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   stats?: Prisma.EquipmentStatUncheckedUpdateManyWithoutEquipmentNestedInput
+  buildEquipments?: Prisma.BuildEquipmentUncheckedUpdateManyWithoutEquipmentNestedInput
 }
 
 export type EquipmentCreateWithoutSetInput = {
@@ -993,6 +1024,7 @@ export type EquipmentCreateWithoutSetInput = {
   version: Prisma.GameVersionCreateNestedOneWithoutEquipmentsInput
   stats?: Prisma.EquipmentStatCreateNestedManyWithoutEquipmentInput
   affixes?: Prisma.EquipmentAffixCreateNestedManyWithoutEquipmentInput
+  buildEquipments?: Prisma.BuildEquipmentCreateNestedManyWithoutEquipmentInput
 }
 
 export type EquipmentUncheckedCreateWithoutSetInput = {
@@ -1011,6 +1043,7 @@ export type EquipmentUncheckedCreateWithoutSetInput = {
   updatedAt?: Date | string
   stats?: Prisma.EquipmentStatUncheckedCreateNestedManyWithoutEquipmentInput
   affixes?: Prisma.EquipmentAffixUncheckedCreateNestedManyWithoutEquipmentInput
+  buildEquipments?: Prisma.BuildEquipmentUncheckedCreateNestedManyWithoutEquipmentInput
 }
 
 export type EquipmentCreateOrConnectWithoutSetInput = {
@@ -1037,6 +1070,98 @@ export type EquipmentUpdateWithWhereUniqueWithoutSetInput = {
 export type EquipmentUpdateManyWithWhereWithoutSetInput = {
   where: Prisma.EquipmentScalarWhereInput
   data: Prisma.XOR<Prisma.EquipmentUpdateManyMutationInput, Prisma.EquipmentUncheckedUpdateManyWithoutSetInput>
+}
+
+export type EquipmentCreateWithoutBuildEquipmentsInput = {
+  id?: string
+  name: string
+  category: $Enums.EquipmentCategory
+  slot: $Enums.EquipmentSlot
+  rarity: $Enums.EquipmentRarity
+  level?: number
+  description?: string | null
+  icon?: string | null
+  source?: string | null
+  verified?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  version: Prisma.GameVersionCreateNestedOneWithoutEquipmentsInput
+  stats?: Prisma.EquipmentStatCreateNestedManyWithoutEquipmentInput
+  affixes?: Prisma.EquipmentAffixCreateNestedManyWithoutEquipmentInput
+  set?: Prisma.EquipmentSetCreateNestedOneWithoutEquipmentInput
+}
+
+export type EquipmentUncheckedCreateWithoutBuildEquipmentsInput = {
+  id?: string
+  name: string
+  category: $Enums.EquipmentCategory
+  slot: $Enums.EquipmentSlot
+  rarity: $Enums.EquipmentRarity
+  level?: number
+  description?: string | null
+  icon?: string | null
+  gameVersionId: string
+  source?: string | null
+  verified?: boolean
+  setId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stats?: Prisma.EquipmentStatUncheckedCreateNestedManyWithoutEquipmentInput
+  affixes?: Prisma.EquipmentAffixUncheckedCreateNestedManyWithoutEquipmentInput
+}
+
+export type EquipmentCreateOrConnectWithoutBuildEquipmentsInput = {
+  where: Prisma.EquipmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.EquipmentCreateWithoutBuildEquipmentsInput, Prisma.EquipmentUncheckedCreateWithoutBuildEquipmentsInput>
+}
+
+export type EquipmentUpsertWithoutBuildEquipmentsInput = {
+  update: Prisma.XOR<Prisma.EquipmentUpdateWithoutBuildEquipmentsInput, Prisma.EquipmentUncheckedUpdateWithoutBuildEquipmentsInput>
+  create: Prisma.XOR<Prisma.EquipmentCreateWithoutBuildEquipmentsInput, Prisma.EquipmentUncheckedCreateWithoutBuildEquipmentsInput>
+  where?: Prisma.EquipmentWhereInput
+}
+
+export type EquipmentUpdateToOneWithWhereWithoutBuildEquipmentsInput = {
+  where?: Prisma.EquipmentWhereInput
+  data: Prisma.XOR<Prisma.EquipmentUpdateWithoutBuildEquipmentsInput, Prisma.EquipmentUncheckedUpdateWithoutBuildEquipmentsInput>
+}
+
+export type EquipmentUpdateWithoutBuildEquipmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.EnumEquipmentCategoryFieldUpdateOperationsInput | $Enums.EquipmentCategory
+  slot?: Prisma.EnumEquipmentSlotFieldUpdateOperationsInput | $Enums.EquipmentSlot
+  rarity?: Prisma.EnumEquipmentRarityFieldUpdateOperationsInput | $Enums.EquipmentRarity
+  level?: Prisma.IntFieldUpdateOperationsInput | number
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  version?: Prisma.GameVersionUpdateOneRequiredWithoutEquipmentsNestedInput
+  stats?: Prisma.EquipmentStatUpdateManyWithoutEquipmentNestedInput
+  affixes?: Prisma.EquipmentAffixUpdateManyWithoutEquipmentNestedInput
+  set?: Prisma.EquipmentSetUpdateOneWithoutEquipmentNestedInput
+}
+
+export type EquipmentUncheckedUpdateWithoutBuildEquipmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.EnumEquipmentCategoryFieldUpdateOperationsInput | $Enums.EquipmentCategory
+  slot?: Prisma.EnumEquipmentSlotFieldUpdateOperationsInput | $Enums.EquipmentSlot
+  rarity?: Prisma.EnumEquipmentRarityFieldUpdateOperationsInput | $Enums.EquipmentRarity
+  level?: Prisma.IntFieldUpdateOperationsInput | number
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gameVersionId?: Prisma.StringFieldUpdateOperationsInput | string
+  source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  setId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stats?: Prisma.EquipmentStatUncheckedUpdateManyWithoutEquipmentNestedInput
+  affixes?: Prisma.EquipmentAffixUncheckedUpdateManyWithoutEquipmentNestedInput
 }
 
 export type EquipmentCreateManyVersionInput = {
@@ -1071,6 +1196,7 @@ export type EquipmentUpdateWithoutVersionInput = {
   stats?: Prisma.EquipmentStatUpdateManyWithoutEquipmentNestedInput
   affixes?: Prisma.EquipmentAffixUpdateManyWithoutEquipmentNestedInput
   set?: Prisma.EquipmentSetUpdateOneWithoutEquipmentNestedInput
+  buildEquipments?: Prisma.BuildEquipmentUpdateManyWithoutEquipmentNestedInput
 }
 
 export type EquipmentUncheckedUpdateWithoutVersionInput = {
@@ -1089,6 +1215,7 @@ export type EquipmentUncheckedUpdateWithoutVersionInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   stats?: Prisma.EquipmentStatUncheckedUpdateManyWithoutEquipmentNestedInput
   affixes?: Prisma.EquipmentAffixUncheckedUpdateManyWithoutEquipmentNestedInput
+  buildEquipments?: Prisma.BuildEquipmentUncheckedUpdateManyWithoutEquipmentNestedInput
 }
 
 export type EquipmentUncheckedUpdateManyWithoutVersionInput = {
@@ -1139,6 +1266,7 @@ export type EquipmentUpdateWithoutSetInput = {
   version?: Prisma.GameVersionUpdateOneRequiredWithoutEquipmentsNestedInput
   stats?: Prisma.EquipmentStatUpdateManyWithoutEquipmentNestedInput
   affixes?: Prisma.EquipmentAffixUpdateManyWithoutEquipmentNestedInput
+  buildEquipments?: Prisma.BuildEquipmentUpdateManyWithoutEquipmentNestedInput
 }
 
 export type EquipmentUncheckedUpdateWithoutSetInput = {
@@ -1157,6 +1285,7 @@ export type EquipmentUncheckedUpdateWithoutSetInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   stats?: Prisma.EquipmentStatUncheckedUpdateManyWithoutEquipmentNestedInput
   affixes?: Prisma.EquipmentAffixUncheckedUpdateManyWithoutEquipmentNestedInput
+  buildEquipments?: Prisma.BuildEquipmentUncheckedUpdateManyWithoutEquipmentNestedInput
 }
 
 export type EquipmentUncheckedUpdateManyWithoutSetInput = {
@@ -1183,11 +1312,13 @@ export type EquipmentUncheckedUpdateManyWithoutSetInput = {
 export type EquipmentCountOutputType = {
   stats: number
   affixes: number
+  buildEquipments: number
 }
 
 export type EquipmentCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   stats?: boolean | EquipmentCountOutputTypeCountStatsArgs
   affixes?: boolean | EquipmentCountOutputTypeCountAffixesArgs
+  buildEquipments?: boolean | EquipmentCountOutputTypeCountBuildEquipmentsArgs
 }
 
 /**
@@ -1214,6 +1345,13 @@ export type EquipmentCountOutputTypeCountAffixesArgs<ExtArgs extends runtime.Typ
   where?: Prisma.EquipmentAffixWhereInput
 }
 
+/**
+ * EquipmentCountOutputType without action
+ */
+export type EquipmentCountOutputTypeCountBuildEquipmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BuildEquipmentWhereInput
+}
+
 
 export type EquipmentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1234,6 +1372,7 @@ export type EquipmentSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   stats?: boolean | Prisma.Equipment$statsArgs<ExtArgs>
   affixes?: boolean | Prisma.Equipment$affixesArgs<ExtArgs>
   set?: boolean | Prisma.Equipment$setArgs<ExtArgs>
+  buildEquipments?: boolean | Prisma.Equipment$buildEquipmentsArgs<ExtArgs>
   _count?: boolean | Prisma.EquipmentCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["equipment"]>
 
@@ -1262,6 +1401,7 @@ export type EquipmentInclude<ExtArgs extends runtime.Types.Extensions.InternalAr
   stats?: boolean | Prisma.Equipment$statsArgs<ExtArgs>
   affixes?: boolean | Prisma.Equipment$affixesArgs<ExtArgs>
   set?: boolean | Prisma.Equipment$setArgs<ExtArgs>
+  buildEquipments?: boolean | Prisma.Equipment$buildEquipmentsArgs<ExtArgs>
   _count?: boolean | Prisma.EquipmentCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -1272,6 +1412,7 @@ export type $EquipmentPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     stats: Prisma.$EquipmentStatPayload<ExtArgs>[]
     affixes: Prisma.$EquipmentAffixPayload<ExtArgs>[]
     set: Prisma.$EquipmentSetPayload<ExtArgs> | null
+    buildEquipments: Prisma.$BuildEquipmentPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1632,6 +1773,7 @@ export interface Prisma__EquipmentClient<T, Null = never, ExtArgs extends runtim
   stats<T extends Prisma.Equipment$statsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Equipment$statsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EquipmentStatPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   affixes<T extends Prisma.Equipment$affixesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Equipment$affixesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EquipmentAffixPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   set<T extends Prisma.Equipment$setArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Equipment$setArgs<ExtArgs>>): Prisma.Prisma__EquipmentSetClient<runtime.Types.Result.GetResult<Prisma.$EquipmentSetPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  buildEquipments<T extends Prisma.Equipment$buildEquipmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Equipment$buildEquipmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BuildEquipmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2087,6 +2229,30 @@ export type Equipment$setArgs<ExtArgs extends runtime.Types.Extensions.InternalA
    */
   include?: Prisma.EquipmentSetInclude<ExtArgs> | null
   where?: Prisma.EquipmentSetWhereInput
+}
+
+/**
+ * Equipment.buildEquipments
+ */
+export type Equipment$buildEquipmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BuildEquipment
+   */
+  select?: Prisma.BuildEquipmentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BuildEquipment
+   */
+  omit?: Prisma.BuildEquipmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BuildEquipmentInclude<ExtArgs> | null
+  where?: Prisma.BuildEquipmentWhereInput
+  orderBy?: Prisma.BuildEquipmentOrderByWithRelationInput | Prisma.BuildEquipmentOrderByWithRelationInput[]
+  cursor?: Prisma.BuildEquipmentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BuildEquipmentScalarFieldEnum | Prisma.BuildEquipmentScalarFieldEnum[]
 }
 
 /**

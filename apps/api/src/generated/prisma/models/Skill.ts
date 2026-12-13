@@ -284,6 +284,7 @@ export type SkillWhereInput = {
   effects?: Prisma.SkillEffectListRelationFilter
   prerequisites?: Prisma.SkillPrerequisiteListRelationFilter
   requiredBy?: Prisma.SkillPrerequisiteListRelationFilter
+  buildSkills?: Prisma.BuildSkillListRelationFilter
 }
 
 export type SkillOrderByWithRelationInput = {
@@ -304,6 +305,7 @@ export type SkillOrderByWithRelationInput = {
   effects?: Prisma.SkillEffectOrderByRelationAggregateInput
   prerequisites?: Prisma.SkillPrerequisiteOrderByRelationAggregateInput
   requiredBy?: Prisma.SkillPrerequisiteOrderByRelationAggregateInput
+  buildSkills?: Prisma.BuildSkillOrderByRelationAggregateInput
   _relevance?: Prisma.SkillOrderByRelevanceInput
 }
 
@@ -329,6 +331,7 @@ export type SkillWhereUniqueInput = Prisma.AtLeast<{
   effects?: Prisma.SkillEffectListRelationFilter
   prerequisites?: Prisma.SkillPrerequisiteListRelationFilter
   requiredBy?: Prisma.SkillPrerequisiteListRelationFilter
+  buildSkills?: Prisma.BuildSkillListRelationFilter
 }, "id" | "gameVersionId_slug">
 
 export type SkillOrderByWithAggregationInput = {
@@ -388,6 +391,7 @@ export type SkillCreateInput = {
   effects?: Prisma.SkillEffectCreateNestedManyWithoutSkillInput
   prerequisites?: Prisma.SkillPrerequisiteCreateNestedManyWithoutSkillInput
   requiredBy?: Prisma.SkillPrerequisiteCreateNestedManyWithoutPrerequisiteSkillInput
+  buildSkills?: Prisma.BuildSkillCreateNestedManyWithoutSkillInput
 }
 
 export type SkillUncheckedCreateInput = {
@@ -407,6 +411,7 @@ export type SkillUncheckedCreateInput = {
   effects?: Prisma.SkillEffectUncheckedCreateNestedManyWithoutSkillInput
   prerequisites?: Prisma.SkillPrerequisiteUncheckedCreateNestedManyWithoutSkillInput
   requiredBy?: Prisma.SkillPrerequisiteUncheckedCreateNestedManyWithoutPrerequisiteSkillInput
+  buildSkills?: Prisma.BuildSkillUncheckedCreateNestedManyWithoutSkillInput
 }
 
 export type SkillUpdateInput = {
@@ -426,6 +431,7 @@ export type SkillUpdateInput = {
   effects?: Prisma.SkillEffectUpdateManyWithoutSkillNestedInput
   prerequisites?: Prisma.SkillPrerequisiteUpdateManyWithoutSkillNestedInput
   requiredBy?: Prisma.SkillPrerequisiteUpdateManyWithoutPrerequisiteSkillNestedInput
+  buildSkills?: Prisma.BuildSkillUpdateManyWithoutSkillNestedInput
 }
 
 export type SkillUncheckedUpdateInput = {
@@ -445,6 +451,7 @@ export type SkillUncheckedUpdateInput = {
   effects?: Prisma.SkillEffectUncheckedUpdateManyWithoutSkillNestedInput
   prerequisites?: Prisma.SkillPrerequisiteUncheckedUpdateManyWithoutSkillNestedInput
   requiredBy?: Prisma.SkillPrerequisiteUncheckedUpdateManyWithoutPrerequisiteSkillNestedInput
+  buildSkills?: Prisma.BuildSkillUncheckedUpdateManyWithoutSkillNestedInput
 }
 
 export type SkillCreateManyInput = {
@@ -660,6 +667,20 @@ export type SkillUpdateOneRequiredWithoutRequiredByNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.SkillUpdateToOneWithWhereWithoutRequiredByInput, Prisma.SkillUpdateWithoutRequiredByInput>, Prisma.SkillUncheckedUpdateWithoutRequiredByInput>
 }
 
+export type SkillCreateNestedOneWithoutBuildSkillsInput = {
+  create?: Prisma.XOR<Prisma.SkillCreateWithoutBuildSkillsInput, Prisma.SkillUncheckedCreateWithoutBuildSkillsInput>
+  connectOrCreate?: Prisma.SkillCreateOrConnectWithoutBuildSkillsInput
+  connect?: Prisma.SkillWhereUniqueInput
+}
+
+export type SkillUpdateOneRequiredWithoutBuildSkillsNestedInput = {
+  create?: Prisma.XOR<Prisma.SkillCreateWithoutBuildSkillsInput, Prisma.SkillUncheckedCreateWithoutBuildSkillsInput>
+  connectOrCreate?: Prisma.SkillCreateOrConnectWithoutBuildSkillsInput
+  upsert?: Prisma.SkillUpsertWithoutBuildSkillsInput
+  connect?: Prisma.SkillWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SkillUpdateToOneWithWhereWithoutBuildSkillsInput, Prisma.SkillUpdateWithoutBuildSkillsInput>, Prisma.SkillUncheckedUpdateWithoutBuildSkillsInput>
+}
+
 export type SkillCreateWithoutVersionInput = {
   id?: string
   name: string
@@ -676,6 +697,7 @@ export type SkillCreateWithoutVersionInput = {
   effects?: Prisma.SkillEffectCreateNestedManyWithoutSkillInput
   prerequisites?: Prisma.SkillPrerequisiteCreateNestedManyWithoutSkillInput
   requiredBy?: Prisma.SkillPrerequisiteCreateNestedManyWithoutPrerequisiteSkillInput
+  buildSkills?: Prisma.BuildSkillCreateNestedManyWithoutSkillInput
 }
 
 export type SkillUncheckedCreateWithoutVersionInput = {
@@ -694,6 +716,7 @@ export type SkillUncheckedCreateWithoutVersionInput = {
   effects?: Prisma.SkillEffectUncheckedCreateNestedManyWithoutSkillInput
   prerequisites?: Prisma.SkillPrerequisiteUncheckedCreateNestedManyWithoutSkillInput
   requiredBy?: Prisma.SkillPrerequisiteUncheckedCreateNestedManyWithoutPrerequisiteSkillInput
+  buildSkills?: Prisma.BuildSkillUncheckedCreateNestedManyWithoutSkillInput
 }
 
 export type SkillCreateOrConnectWithoutVersionInput = {
@@ -757,6 +780,7 @@ export type SkillCreateWithoutEffectsInput = {
   version: Prisma.GameVersionCreateNestedOneWithoutSkillsInput
   prerequisites?: Prisma.SkillPrerequisiteCreateNestedManyWithoutSkillInput
   requiredBy?: Prisma.SkillPrerequisiteCreateNestedManyWithoutPrerequisiteSkillInput
+  buildSkills?: Prisma.BuildSkillCreateNestedManyWithoutSkillInput
 }
 
 export type SkillUncheckedCreateWithoutEffectsInput = {
@@ -775,6 +799,7 @@ export type SkillUncheckedCreateWithoutEffectsInput = {
   updatedAt?: Date | string
   prerequisites?: Prisma.SkillPrerequisiteUncheckedCreateNestedManyWithoutSkillInput
   requiredBy?: Prisma.SkillPrerequisiteUncheckedCreateNestedManyWithoutPrerequisiteSkillInput
+  buildSkills?: Prisma.BuildSkillUncheckedCreateNestedManyWithoutSkillInput
 }
 
 export type SkillCreateOrConnectWithoutEffectsInput = {
@@ -809,6 +834,7 @@ export type SkillUpdateWithoutEffectsInput = {
   version?: Prisma.GameVersionUpdateOneRequiredWithoutSkillsNestedInput
   prerequisites?: Prisma.SkillPrerequisiteUpdateManyWithoutSkillNestedInput
   requiredBy?: Prisma.SkillPrerequisiteUpdateManyWithoutPrerequisiteSkillNestedInput
+  buildSkills?: Prisma.BuildSkillUpdateManyWithoutSkillNestedInput
 }
 
 export type SkillUncheckedUpdateWithoutEffectsInput = {
@@ -827,6 +853,7 @@ export type SkillUncheckedUpdateWithoutEffectsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   prerequisites?: Prisma.SkillPrerequisiteUncheckedUpdateManyWithoutSkillNestedInput
   requiredBy?: Prisma.SkillPrerequisiteUncheckedUpdateManyWithoutPrerequisiteSkillNestedInput
+  buildSkills?: Prisma.BuildSkillUncheckedUpdateManyWithoutSkillNestedInput
 }
 
 export type SkillCreateWithoutPrerequisitesInput = {
@@ -845,6 +872,7 @@ export type SkillCreateWithoutPrerequisitesInput = {
   version: Prisma.GameVersionCreateNestedOneWithoutSkillsInput
   effects?: Prisma.SkillEffectCreateNestedManyWithoutSkillInput
   requiredBy?: Prisma.SkillPrerequisiteCreateNestedManyWithoutPrerequisiteSkillInput
+  buildSkills?: Prisma.BuildSkillCreateNestedManyWithoutSkillInput
 }
 
 export type SkillUncheckedCreateWithoutPrerequisitesInput = {
@@ -863,6 +891,7 @@ export type SkillUncheckedCreateWithoutPrerequisitesInput = {
   updatedAt?: Date | string
   effects?: Prisma.SkillEffectUncheckedCreateNestedManyWithoutSkillInput
   requiredBy?: Prisma.SkillPrerequisiteUncheckedCreateNestedManyWithoutPrerequisiteSkillInput
+  buildSkills?: Prisma.BuildSkillUncheckedCreateNestedManyWithoutSkillInput
 }
 
 export type SkillCreateOrConnectWithoutPrerequisitesInput = {
@@ -886,6 +915,7 @@ export type SkillCreateWithoutRequiredByInput = {
   version: Prisma.GameVersionCreateNestedOneWithoutSkillsInput
   effects?: Prisma.SkillEffectCreateNestedManyWithoutSkillInput
   prerequisites?: Prisma.SkillPrerequisiteCreateNestedManyWithoutSkillInput
+  buildSkills?: Prisma.BuildSkillCreateNestedManyWithoutSkillInput
 }
 
 export type SkillUncheckedCreateWithoutRequiredByInput = {
@@ -904,6 +934,7 @@ export type SkillUncheckedCreateWithoutRequiredByInput = {
   updatedAt?: Date | string
   effects?: Prisma.SkillEffectUncheckedCreateNestedManyWithoutSkillInput
   prerequisites?: Prisma.SkillPrerequisiteUncheckedCreateNestedManyWithoutSkillInput
+  buildSkills?: Prisma.BuildSkillUncheckedCreateNestedManyWithoutSkillInput
 }
 
 export type SkillCreateOrConnectWithoutRequiredByInput = {
@@ -938,6 +969,7 @@ export type SkillUpdateWithoutPrerequisitesInput = {
   version?: Prisma.GameVersionUpdateOneRequiredWithoutSkillsNestedInput
   effects?: Prisma.SkillEffectUpdateManyWithoutSkillNestedInput
   requiredBy?: Prisma.SkillPrerequisiteUpdateManyWithoutPrerequisiteSkillNestedInput
+  buildSkills?: Prisma.BuildSkillUpdateManyWithoutSkillNestedInput
 }
 
 export type SkillUncheckedUpdateWithoutPrerequisitesInput = {
@@ -956,6 +988,7 @@ export type SkillUncheckedUpdateWithoutPrerequisitesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   effects?: Prisma.SkillEffectUncheckedUpdateManyWithoutSkillNestedInput
   requiredBy?: Prisma.SkillPrerequisiteUncheckedUpdateManyWithoutPrerequisiteSkillNestedInput
+  buildSkills?: Prisma.BuildSkillUncheckedUpdateManyWithoutSkillNestedInput
 }
 
 export type SkillUpsertWithoutRequiredByInput = {
@@ -985,6 +1018,7 @@ export type SkillUpdateWithoutRequiredByInput = {
   version?: Prisma.GameVersionUpdateOneRequiredWithoutSkillsNestedInput
   effects?: Prisma.SkillEffectUpdateManyWithoutSkillNestedInput
   prerequisites?: Prisma.SkillPrerequisiteUpdateManyWithoutSkillNestedInput
+  buildSkills?: Prisma.BuildSkillUpdateManyWithoutSkillNestedInput
 }
 
 export type SkillUncheckedUpdateWithoutRequiredByInput = {
@@ -1003,6 +1037,99 @@ export type SkillUncheckedUpdateWithoutRequiredByInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   effects?: Prisma.SkillEffectUncheckedUpdateManyWithoutSkillNestedInput
   prerequisites?: Prisma.SkillPrerequisiteUncheckedUpdateManyWithoutSkillNestedInput
+  buildSkills?: Prisma.BuildSkillUncheckedUpdateManyWithoutSkillNestedInput
+}
+
+export type SkillCreateWithoutBuildSkillsInput = {
+  id?: string
+  name: string
+  slug: string
+  category: string
+  weaponType?: string | null
+  description?: string | null
+  icon?: string | null
+  maxLevel?: number
+  source?: string | null
+  verified?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  version: Prisma.GameVersionCreateNestedOneWithoutSkillsInput
+  effects?: Prisma.SkillEffectCreateNestedManyWithoutSkillInput
+  prerequisites?: Prisma.SkillPrerequisiteCreateNestedManyWithoutSkillInput
+  requiredBy?: Prisma.SkillPrerequisiteCreateNestedManyWithoutPrerequisiteSkillInput
+}
+
+export type SkillUncheckedCreateWithoutBuildSkillsInput = {
+  id?: string
+  gameVersionId: string
+  name: string
+  slug: string
+  category: string
+  weaponType?: string | null
+  description?: string | null
+  icon?: string | null
+  maxLevel?: number
+  source?: string | null
+  verified?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  effects?: Prisma.SkillEffectUncheckedCreateNestedManyWithoutSkillInput
+  prerequisites?: Prisma.SkillPrerequisiteUncheckedCreateNestedManyWithoutSkillInput
+  requiredBy?: Prisma.SkillPrerequisiteUncheckedCreateNestedManyWithoutPrerequisiteSkillInput
+}
+
+export type SkillCreateOrConnectWithoutBuildSkillsInput = {
+  where: Prisma.SkillWhereUniqueInput
+  create: Prisma.XOR<Prisma.SkillCreateWithoutBuildSkillsInput, Prisma.SkillUncheckedCreateWithoutBuildSkillsInput>
+}
+
+export type SkillUpsertWithoutBuildSkillsInput = {
+  update: Prisma.XOR<Prisma.SkillUpdateWithoutBuildSkillsInput, Prisma.SkillUncheckedUpdateWithoutBuildSkillsInput>
+  create: Prisma.XOR<Prisma.SkillCreateWithoutBuildSkillsInput, Prisma.SkillUncheckedCreateWithoutBuildSkillsInput>
+  where?: Prisma.SkillWhereInput
+}
+
+export type SkillUpdateToOneWithWhereWithoutBuildSkillsInput = {
+  where?: Prisma.SkillWhereInput
+  data: Prisma.XOR<Prisma.SkillUpdateWithoutBuildSkillsInput, Prisma.SkillUncheckedUpdateWithoutBuildSkillsInput>
+}
+
+export type SkillUpdateWithoutBuildSkillsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  weaponType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  maxLevel?: Prisma.IntFieldUpdateOperationsInput | number
+  source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  version?: Prisma.GameVersionUpdateOneRequiredWithoutSkillsNestedInput
+  effects?: Prisma.SkillEffectUpdateManyWithoutSkillNestedInput
+  prerequisites?: Prisma.SkillPrerequisiteUpdateManyWithoutSkillNestedInput
+  requiredBy?: Prisma.SkillPrerequisiteUpdateManyWithoutPrerequisiteSkillNestedInput
+}
+
+export type SkillUncheckedUpdateWithoutBuildSkillsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  gameVersionId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  weaponType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  maxLevel?: Prisma.IntFieldUpdateOperationsInput | number
+  source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  effects?: Prisma.SkillEffectUncheckedUpdateManyWithoutSkillNestedInput
+  prerequisites?: Prisma.SkillPrerequisiteUncheckedUpdateManyWithoutSkillNestedInput
+  requiredBy?: Prisma.SkillPrerequisiteUncheckedUpdateManyWithoutPrerequisiteSkillNestedInput
 }
 
 export type SkillCreateManyVersionInput = {
@@ -1036,6 +1163,7 @@ export type SkillUpdateWithoutVersionInput = {
   effects?: Prisma.SkillEffectUpdateManyWithoutSkillNestedInput
   prerequisites?: Prisma.SkillPrerequisiteUpdateManyWithoutSkillNestedInput
   requiredBy?: Prisma.SkillPrerequisiteUpdateManyWithoutPrerequisiteSkillNestedInput
+  buildSkills?: Prisma.BuildSkillUpdateManyWithoutSkillNestedInput
 }
 
 export type SkillUncheckedUpdateWithoutVersionInput = {
@@ -1054,6 +1182,7 @@ export type SkillUncheckedUpdateWithoutVersionInput = {
   effects?: Prisma.SkillEffectUncheckedUpdateManyWithoutSkillNestedInput
   prerequisites?: Prisma.SkillPrerequisiteUncheckedUpdateManyWithoutSkillNestedInput
   requiredBy?: Prisma.SkillPrerequisiteUncheckedUpdateManyWithoutPrerequisiteSkillNestedInput
+  buildSkills?: Prisma.BuildSkillUncheckedUpdateManyWithoutSkillNestedInput
 }
 
 export type SkillUncheckedUpdateManyWithoutVersionInput = {
@@ -1080,12 +1209,14 @@ export type SkillCountOutputType = {
   effects: number
   prerequisites: number
   requiredBy: number
+  buildSkills: number
 }
 
 export type SkillCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   effects?: boolean | SkillCountOutputTypeCountEffectsArgs
   prerequisites?: boolean | SkillCountOutputTypeCountPrerequisitesArgs
   requiredBy?: boolean | SkillCountOutputTypeCountRequiredByArgs
+  buildSkills?: boolean | SkillCountOutputTypeCountBuildSkillsArgs
 }
 
 /**
@@ -1119,6 +1250,13 @@ export type SkillCountOutputTypeCountRequiredByArgs<ExtArgs extends runtime.Type
   where?: Prisma.SkillPrerequisiteWhereInput
 }
 
+/**
+ * SkillCountOutputType without action
+ */
+export type SkillCountOutputTypeCountBuildSkillsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BuildSkillWhereInput
+}
+
 
 export type SkillSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1138,6 +1276,7 @@ export type SkillSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   effects?: boolean | Prisma.Skill$effectsArgs<ExtArgs>
   prerequisites?: boolean | Prisma.Skill$prerequisitesArgs<ExtArgs>
   requiredBy?: boolean | Prisma.Skill$requiredByArgs<ExtArgs>
+  buildSkills?: boolean | Prisma.Skill$buildSkillsArgs<ExtArgs>
   _count?: boolean | Prisma.SkillCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["skill"]>
 
@@ -1165,6 +1304,7 @@ export type SkillInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   effects?: boolean | Prisma.Skill$effectsArgs<ExtArgs>
   prerequisites?: boolean | Prisma.Skill$prerequisitesArgs<ExtArgs>
   requiredBy?: boolean | Prisma.Skill$requiredByArgs<ExtArgs>
+  buildSkills?: boolean | Prisma.Skill$buildSkillsArgs<ExtArgs>
   _count?: boolean | Prisma.SkillCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -1175,6 +1315,7 @@ export type $SkillPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     effects: Prisma.$SkillEffectPayload<ExtArgs>[]
     prerequisites: Prisma.$SkillPrerequisitePayload<ExtArgs>[]
     requiredBy: Prisma.$SkillPrerequisitePayload<ExtArgs>[]
+    buildSkills: Prisma.$BuildSkillPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1534,6 +1675,7 @@ export interface Prisma__SkillClient<T, Null = never, ExtArgs extends runtime.Ty
   effects<T extends Prisma.Skill$effectsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Skill$effectsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SkillEffectPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   prerequisites<T extends Prisma.Skill$prerequisitesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Skill$prerequisitesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SkillPrerequisitePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   requiredBy<T extends Prisma.Skill$requiredByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Skill$requiredByArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SkillPrerequisitePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  buildSkills<T extends Prisma.Skill$buildSkillsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Skill$buildSkillsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BuildSkillPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1993,6 +2135,30 @@ export type Skill$requiredByArgs<ExtArgs extends runtime.Types.Extensions.Intern
   take?: number
   skip?: number
   distinct?: Prisma.SkillPrerequisiteScalarFieldEnum | Prisma.SkillPrerequisiteScalarFieldEnum[]
+}
+
+/**
+ * Skill.buildSkills
+ */
+export type Skill$buildSkillsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BuildSkill
+   */
+  select?: Prisma.BuildSkillSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BuildSkill
+   */
+  omit?: Prisma.BuildSkillOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BuildSkillInclude<ExtArgs> | null
+  where?: Prisma.BuildSkillWhereInput
+  orderBy?: Prisma.BuildSkillOrderByWithRelationInput | Prisma.BuildSkillOrderByWithRelationInput[]
+  cursor?: Prisma.BuildSkillWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BuildSkillScalarFieldEnum | Prisma.BuildSkillScalarFieldEnum[]
 }
 
 /**

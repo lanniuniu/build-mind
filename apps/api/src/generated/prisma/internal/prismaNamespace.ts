@@ -406,7 +406,10 @@ export const ModelName = {
   EquipmentSetBonus: 'EquipmentSetBonus',
   Skill: 'Skill',
   SkillEffect: 'SkillEffect',
-  SkillPrerequisite: 'SkillPrerequisite'
+  SkillPrerequisite: 'SkillPrerequisite',
+  Build: 'Build',
+  BuildEquipment: 'BuildEquipment',
+  BuildSkill: 'BuildSkill'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -422,7 +425,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "game" | "gameVersion" | "equipment" | "equipmentStat" | "equipmentAffix" | "equipmentSet" | "equipmentSetBonus" | "skill" | "skillEffect" | "skillPrerequisite"
+    modelProps: "game" | "gameVersion" | "equipment" | "equipmentStat" | "equipmentAffix" | "equipmentSet" | "equipmentSetBonus" | "skill" | "skillEffect" | "skillPrerequisite" | "build" | "buildEquipment" | "buildSkill"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1086,6 +1089,204 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Build: {
+      payload: Prisma.$BuildPayload<ExtArgs>
+      fields: Prisma.BuildFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.BuildFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BuildPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.BuildFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BuildPayload>
+        }
+        findFirst: {
+          args: Prisma.BuildFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BuildPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.BuildFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BuildPayload>
+        }
+        findMany: {
+          args: Prisma.BuildFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BuildPayload>[]
+        }
+        create: {
+          args: Prisma.BuildCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BuildPayload>
+        }
+        createMany: {
+          args: Prisma.BuildCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.BuildDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BuildPayload>
+        }
+        update: {
+          args: Prisma.BuildUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BuildPayload>
+        }
+        deleteMany: {
+          args: Prisma.BuildDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.BuildUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.BuildUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BuildPayload>
+        }
+        aggregate: {
+          args: Prisma.BuildAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateBuild>
+        }
+        groupBy: {
+          args: Prisma.BuildGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BuildGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.BuildCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BuildCountAggregateOutputType> | number
+        }
+      }
+    }
+    BuildEquipment: {
+      payload: Prisma.$BuildEquipmentPayload<ExtArgs>
+      fields: Prisma.BuildEquipmentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.BuildEquipmentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BuildEquipmentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.BuildEquipmentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BuildEquipmentPayload>
+        }
+        findFirst: {
+          args: Prisma.BuildEquipmentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BuildEquipmentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.BuildEquipmentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BuildEquipmentPayload>
+        }
+        findMany: {
+          args: Prisma.BuildEquipmentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BuildEquipmentPayload>[]
+        }
+        create: {
+          args: Prisma.BuildEquipmentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BuildEquipmentPayload>
+        }
+        createMany: {
+          args: Prisma.BuildEquipmentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.BuildEquipmentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BuildEquipmentPayload>
+        }
+        update: {
+          args: Prisma.BuildEquipmentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BuildEquipmentPayload>
+        }
+        deleteMany: {
+          args: Prisma.BuildEquipmentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.BuildEquipmentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.BuildEquipmentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BuildEquipmentPayload>
+        }
+        aggregate: {
+          args: Prisma.BuildEquipmentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateBuildEquipment>
+        }
+        groupBy: {
+          args: Prisma.BuildEquipmentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BuildEquipmentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.BuildEquipmentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BuildEquipmentCountAggregateOutputType> | number
+        }
+      }
+    }
+    BuildSkill: {
+      payload: Prisma.$BuildSkillPayload<ExtArgs>
+      fields: Prisma.BuildSkillFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.BuildSkillFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BuildSkillPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.BuildSkillFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BuildSkillPayload>
+        }
+        findFirst: {
+          args: Prisma.BuildSkillFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BuildSkillPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.BuildSkillFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BuildSkillPayload>
+        }
+        findMany: {
+          args: Prisma.BuildSkillFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BuildSkillPayload>[]
+        }
+        create: {
+          args: Prisma.BuildSkillCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BuildSkillPayload>
+        }
+        createMany: {
+          args: Prisma.BuildSkillCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.BuildSkillDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BuildSkillPayload>
+        }
+        update: {
+          args: Prisma.BuildSkillUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BuildSkillPayload>
+        }
+        deleteMany: {
+          args: Prisma.BuildSkillDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.BuildSkillUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.BuildSkillUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BuildSkillPayload>
+        }
+        aggregate: {
+          args: Prisma.BuildSkillAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateBuildSkill>
+        }
+        groupBy: {
+          args: Prisma.BuildSkillGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BuildSkillGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.BuildSkillCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BuildSkillCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1267,6 +1468,44 @@ export const SkillPrerequisiteScalarFieldEnum = {
 export type SkillPrerequisiteScalarFieldEnum = (typeof SkillPrerequisiteScalarFieldEnum)[keyof typeof SkillPrerequisiteScalarFieldEnum]
 
 
+export const BuildScalarFieldEnum = {
+  id: 'id',
+  gameVersionId: 'gameVersionId',
+  name: 'name',
+  description: 'description',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BuildScalarFieldEnum = (typeof BuildScalarFieldEnum)[keyof typeof BuildScalarFieldEnum]
+
+
+export const BuildEquipmentScalarFieldEnum = {
+  id: 'id',
+  buildId: 'buildId',
+  equipmentId: 'equipmentId',
+  slot: 'slot',
+  slotIndex: 'slotIndex',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BuildEquipmentScalarFieldEnum = (typeof BuildEquipmentScalarFieldEnum)[keyof typeof BuildEquipmentScalarFieldEnum]
+
+
+export const BuildSkillScalarFieldEnum = {
+  id: 'id',
+  buildId: 'buildId',
+  skillId: 'skillId',
+  level: 'level',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BuildSkillScalarFieldEnum = (typeof BuildSkillScalarFieldEnum)[keyof typeof BuildSkillScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -1396,6 +1635,34 @@ export const SkillPrerequisiteOrderByRelevanceFieldEnum = {
 export type SkillPrerequisiteOrderByRelevanceFieldEnum = (typeof SkillPrerequisiteOrderByRelevanceFieldEnum)[keyof typeof SkillPrerequisiteOrderByRelevanceFieldEnum]
 
 
+export const BuildOrderByRelevanceFieldEnum = {
+  id: 'id',
+  gameVersionId: 'gameVersionId',
+  name: 'name',
+  description: 'description'
+} as const
+
+export type BuildOrderByRelevanceFieldEnum = (typeof BuildOrderByRelevanceFieldEnum)[keyof typeof BuildOrderByRelevanceFieldEnum]
+
+
+export const BuildEquipmentOrderByRelevanceFieldEnum = {
+  id: 'id',
+  buildId: 'buildId',
+  equipmentId: 'equipmentId'
+} as const
+
+export type BuildEquipmentOrderByRelevanceFieldEnum = (typeof BuildEquipmentOrderByRelevanceFieldEnum)[keyof typeof BuildEquipmentOrderByRelevanceFieldEnum]
+
+
+export const BuildSkillOrderByRelevanceFieldEnum = {
+  id: 'id',
+  buildId: 'buildId',
+  skillId: 'skillId'
+} as const
+
+export type BuildSkillOrderByRelevanceFieldEnum = (typeof BuildSkillOrderByRelevanceFieldEnum)[keyof typeof BuildSkillOrderByRelevanceFieldEnum]
+
+
 
 /**
  * Field references
@@ -1455,6 +1722,13 @@ export type EnumEquipmentRarityFieldRefInput<$PrismaModel> = FieldRefInputType<$
  * Reference to a field of type 'Int'
  */
 export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
+    
+
+
+/**
+ * Reference to a field of type 'BuildStatus'
+ */
+export type EnumBuildStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BuildStatus'>
     
 
 
@@ -1625,6 +1899,9 @@ export type GlobalOmitConfig = {
   skill?: Prisma.SkillOmit
   skillEffect?: Prisma.SkillEffectOmit
   skillPrerequisite?: Prisma.SkillPrerequisiteOmit
+  build?: Prisma.BuildOmit
+  buildEquipment?: Prisma.BuildEquipmentOmit
+  buildSkill?: Prisma.BuildSkillOmit
 }
 
 /* Types for Logging */
