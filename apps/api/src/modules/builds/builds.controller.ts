@@ -22,6 +22,8 @@ import { UpsertBuildSkillDto } from './dto/upsert-build-skill.dto.js';
 import { BuildValidatorService } from './build-validator.service.js';
 import { CopyBuildDto } from './dto/copy-build.dto.js';
 import { BuildRevisionService } from './build-revision.service.js';
+import { RestoreBuildRevisionDto } from './dto/restore-build-revision.dto.js';
+import { BuildCompareService } from './build-compare.service.js';
 
 @Controller('builds')
 export class BuildsController {
@@ -29,6 +31,7 @@ export class BuildsController {
     private readonly buildsService: BuildsService,
     private readonly buildValidatorService: BuildValidatorService,
     private readonly buildRevisionService: BuildRevisionService,
+    private readonly buildCompareService: BuildCompareService,
   ) {}
 
   @Post()
@@ -132,5 +135,22 @@ export class BuildsController {
     @Param('toRevisionId') toRevisionId: string,
   ) {
     return this.buildRevisionService.compare(id, fromRevisionId, toRevisionId);
+  }
+
+  @Post(':id/revisions/:revisionId/restore')
+  restoreRevision(
+    @Param('id') id: string,
+    @Param('revisionId') revisionId: string,
+    @Body() dto: RestoreBuildRevisionDto,
+  ) {
+    return this.buildRevisionService.restore(id, revisionId, dto);
+  }
+
+  @Get(':buildId/compare/:targetBuildId')
+  compare(
+    @Param('buildId') buildId: string,
+    @Param('targetBuildId') targetBuildId: string,
+  ) {
+    return this.buildCompareService.compare(buildId, targetBuildId);
   }
 }

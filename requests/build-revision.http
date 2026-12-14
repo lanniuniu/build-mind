@@ -36,3 +36,12 @@ GET {{baseUrl}}/builds/{{buildId}}/revisions/{{revisionId}}
 
 ### Revision 1 -> Revision 2：装备替换
 GET {{baseUrl}}/builds/{{buildId}}/revisions/{{revisionId}}/diff/{{revision2Id}}
+
+
+### 恢复到 Revision 1
+POST {{baseUrl}}/builds/{{buildId}}/revisions/{{revisionId}}/restore
+Content-Type: application/json
+
+{
+  "changeSummary": "恢复到更换武器之前的方案"
+}

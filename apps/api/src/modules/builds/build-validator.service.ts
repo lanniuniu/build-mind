@@ -6,13 +6,17 @@ import {
   BuildValidationIssue,
   BuildValidationResult,
 } from './types/build-validation.types.js';
+import { Prisma } from '@/src/generated/prisma/client.js';
 
 @Injectable()
 export class BuildValidatorService {
   constructor(private readonly prisma: PrismaService) {}
 
-  async validate(buildId: string): Promise<BuildValidationResult> {
-    const build = await this.prisma.build.findUnique({
+  async validate(
+    buildId: string,
+    db: PrismaService | Prisma.TransactionClient = this.prisma,
+  ): Promise<BuildValidationResult> {
+    const build = await db.build.findUnique({
       where: { id: buildId },
       include: {
         version: true,

@@ -1,6 +1,8 @@
 @baseUrl = http://localhost:4000/api/v1
 @gameVersionId = cmxiz1y9k0000xtmx72y5hh1v
 @buildId = cmxlnl0zw00006bmxt1e1shmd
+@buildIdA = cmxlaoaxa0000iomxa12ojxrq
+@buildIdB = cmxlgd6oy0000gamxxdo2aqhe
 
 ### 1. 创建 Build
 POST {{baseUrl}}/builds
@@ -68,3 +70,10 @@ Content-Type: application/json
 {
   "name": "太刀高输出 Build - 方案 B"
 }
+
+### 比较两个 Build
+GET {{baseUrl}}/builds/{{buildIdA}}/compare/{{buildIdB}}
+
+
+### 比较同一个 Build（预期 409）
+GET {{baseUrl}}/builds/{{buildId}}/compare/{{buildIdA}}
