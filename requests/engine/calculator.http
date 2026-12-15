@@ -1,0 +1,31 @@
+### Calculate Build
+POST http://localhost:4100/internal/v1/calculate
+Content-Type: application/json
+
+{
+  "buildId": "build-001",
+  "gameVersionId": "version-001",
+  "baseStats": {
+    "attack": 100
+  },
+  "modifiers": [
+    {
+      "stat": "attack",
+      "operation": "flat",
+      "value": 20,
+      "source": "weapon"
+    },
+    {
+      "stat": "attack",
+      "operation": "percent_add",
+      "value": 0.1,
+      "source": "affix-a"
+    },
+    {
+      "stat": "attack",
+      "operation": "percent_multiplier",
+      "value": 0.2,
+      "source": "skill-a"
+    }
+  ]
+}
