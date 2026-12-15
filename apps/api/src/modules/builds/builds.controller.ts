@@ -24,6 +24,7 @@ import { CopyBuildDto } from './dto/copy-build.dto.js';
 import { BuildRevisionService } from './build-revision.service.js';
 import { RestoreBuildRevisionDto } from './dto/restore-build-revision.dto.js';
 import { BuildCompareService } from './build-compare.service.js';
+import { BuildCalculationService } from './build-calculation.service.js';
 
 @Controller('builds')
 export class BuildsController {
@@ -32,6 +33,7 @@ export class BuildsController {
     private readonly buildValidatorService: BuildValidatorService,
     private readonly buildRevisionService: BuildRevisionService,
     private readonly buildCompareService: BuildCompareService,
+    private readonly buildCalculationService: BuildCalculationService,
   ) {}
 
   @Post()
@@ -152,5 +154,10 @@ export class BuildsController {
     @Param('targetBuildId') targetBuildId: string,
   ) {
     return this.buildCompareService.compare(buildId, targetBuildId);
+  }
+
+  @Post(':id/calculate')
+  calculate(@Param('id') id: string) {
+    return this.buildCalculationService.calculate(id);
   }
 }

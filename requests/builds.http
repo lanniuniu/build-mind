@@ -77,3 +77,7 @@ GET {{baseUrl}}/builds/{{buildIdA}}/compare/{{buildIdB}}
 
 ### 比较同一个 Build（预期 409）
 GET {{baseUrl}}/builds/{{buildId}}/compare/{{buildIdA}}
+
+
+### 计算 Build（NestJS -> Go）
+POST {{baseUrl}}/builds/{{buildId}}/calculate
