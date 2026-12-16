@@ -210,6 +210,7 @@ export type EquipmentSetOrderByWithRelationInput = {
 
 export type EquipmentSetWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  gameVersionId_name?: Prisma.EquipmentSetGameVersionIdNameCompoundUniqueInput
   AND?: Prisma.EquipmentSetWhereInput | Prisma.EquipmentSetWhereInput[]
   OR?: Prisma.EquipmentSetWhereInput[]
   NOT?: Prisma.EquipmentSetWhereInput | Prisma.EquipmentSetWhereInput[]
@@ -221,7 +222,7 @@ export type EquipmentSetWhereUniqueInput = Prisma.AtLeast<{
   version?: Prisma.XOR<Prisma.GameVersionScalarRelationFilter, Prisma.GameVersionWhereInput>
   equipment?: Prisma.EquipmentListRelationFilter
   bonuses?: Prisma.EquipmentSetBonusListRelationFilter
-}, "id">
+}, "id" | "gameVersionId_name">
 
 export type EquipmentSetOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -336,6 +337,11 @@ export type EquipmentSetOrderByRelevanceInput = {
   fields: Prisma.EquipmentSetOrderByRelevanceFieldEnum | Prisma.EquipmentSetOrderByRelevanceFieldEnum[]
   sort: Prisma.SortOrder
   search: string
+}
+
+export type EquipmentSetGameVersionIdNameCompoundUniqueInput = {
+  gameVersionId: string
+  name: string
 }
 
 export type EquipmentSetCountOrderByAggregateInput = {

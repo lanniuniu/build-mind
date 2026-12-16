@@ -10,7 +10,9 @@
  */
 export type * from './models/Game.js'
 export type * from './models/GameVersion.js'
+export type * from './models/EffectDefinition.js'
 export type * from './models/Equipment.js'
+export type * from './models/EquipmentScaling.js'
 export type * from './models/EquipmentStat.js'
 export type * from './models/EquipmentAffix.js'
 export type * from './models/EquipmentSet.js'

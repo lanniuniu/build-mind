@@ -45,6 +45,12 @@ enum BuildStatus {
   archived
 }
 
+enum EquipmentAffixType {
+  innate
+  random
+  fixed
+}
+
 model Game {
   id          String  @id @default(cuid()) @db.VarChar(30)
   name        String  @db.VarChar(100)
@@ -72,9 +78,10 @@ model GameVersion {
   status     GameVersionStatus @default(draft)
   releasedAt DateTime?
 
-  equipments    Equipment[]
-  equipmentSets EquipmentSet[]
-  skills        Skill[]
+  equipments        Equipment[]
+  equipmentSets     EquipmentSet[]
+  skills            Skill[]
+  effectDefinitions EffectDefinition[]
 
   // 新增：该版本下的所有构筑
   builds Build[]
@@ -85,6 +92,42 @@ model GameVersion {
   @@unique([gameId, version])
   @@index([gameId, isCurrent])
   @@index([status])
+}
+
+model EffectDefinition {
+  id String @id @default(cuid()) @db.VarChar(30)
+
+  // 每个游戏版本独立维护效果字典
+  gameVersionId String      @db.VarChar(30)
+  version       GameVersion @relation(fields: [gameVersionId], references: [id], onDelete: Restrict)
+
+  // 稳定标识，例如 close_range_damage
+  code String @db.VarChar(100)
+
+  // 中文名称，例如近距离攻击伤害
+  name String @db.VarChar(100)
+
+  // damage_bonus、stamina_recovery 等
+  category String @db.VarChar(50)
+
+  description String? @db.Text
+
+  // 数据来源和验证状态
+  source   String? @db.VarChar(500)
+  verified Boolean @default(false)
+
+  // 被不同类型的效果实例引用
+  equipmentAffixes EquipmentAffix[]
+  setBonuses       EquipmentSetBonus[]
+  skillEffects     SkillEffect[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([gameVersionId, code])
+  @@index([gameVersionId])
+  @@index([category])
+  @@index([name])
 }
 
 model Equipment {
@@ -103,8 +146,14 @@ model Equipment {
   source        String?     @db.VarChar(500)
   verified      Boolean     @default(false)
 
-  stats   EquipmentStat[]
-  affixes EquipmentAffix[]
+  // 崩解
+  breakValue Int?
+  // 接招
+  blockValue Int?
+
+  stats    EquipmentStat[]
+  affixes  EquipmentAffix[]
+  scalings EquipmentScaling[]
 
   setId String?       @db.VarChar(30)
   set   EquipmentSet? @relation(fields: [setId], references: [id], onDelete: SetNull)
@@ -119,6 +168,25 @@ model Equipment {
   @@index([rarity])
   @@index([name])
   @@index([gameVersionId])
+}
+
+model EquipmentScaling {
+  id          String @id @default(cuid()) @db.VarChar(30)
+  equipmentId String @db.VarChar(30)
+
+  // 心、武、智等能力属性
+  attribute String @db.VarChar(50)
+
+  // C、D+、A 等反映等级，未知时为空
+  grade String? @db.VarChar(20)
+
+  sortOrder Int @default(0)
+
+  equipment Equipment @relation(fields: [equipmentId], references: [id], onDelete: Cascade)
+
+  // 同一装备不能重复记录同一种能力属性
+  @@unique([equipmentId, attribute])
+  @@index([equipmentId])
 }
 
 model EquipmentStat {
@@ -139,13 +207,22 @@ model EquipmentAffix {
   equipmentId String @db.VarChar(30)
 
   name        String  @db.VarChar(100)
-  description String  @db.Text
+  description String? @db.Text
   value       String? @db.VarChar(100)
-  sortOrder   Int     @default(0)
+
+  // 固有词条、随机词条、固定词条
+  type EquipmentAffixType @default(innate)
+
+  // 关联统一效果定义
+  effectDefinitionId String? @db.VarChar(30)
+  effectDefinition   EffectDefinition? @relation(fields: [effectDefinitionId], references: [id], onDelete: SetNull)
+
+  sortOrder Int @default(0)
 
   equipment Equipment @relation(fields: [equipmentId], references: [id], onDelete: Cascade)
 
   @@index([equipmentId])
+  @@index([effectDefinitionId])
 }
 
 model EquipmentSet {
@@ -162,6 +239,7 @@ model EquipmentSet {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
+  @@unique([gameVersionId, name])
   @@index([gameVersionId])
 }
 
@@ -169,13 +247,16 @@ model EquipmentSetBonus {
   id    String @id @default(cuid()) @db.VarChar(30)
   setId String @db.VarChar(30)
 
-  requiredCount Int
-  name          String @db.VarChar(100)
-  description   String @db.Text
+  requiredCount      Int
+  name               String            @db.VarChar(100)
+  description        String            @db.Text
+  effectDefinitionId String? @db.VarChar(30)
+  effectDefinition   EffectDefinition? @relation(fields: [effectDefinitionId], references: [id], onDelete: SetNull)
+  set                EquipmentSet      @relation(fields: [setId], references: [id], onDelete: Cascade)
 
-  set EquipmentSet @relation(fields: [setId], references: [id], onDelete: Cascade)
-
+  @@unique([setId, requiredCount])
   @@index([setId])
+  @@index([effectDefinitionId])
 }
 
 model Skill {
@@ -244,6 +325,9 @@ model SkillEffect {
   // 对应技能等级，为 null 表示所有等级适用
   level Int?
 
+  effectDefinitionId String? @db.VarChar(30)
+  effectDefinition   EffectDefinition? @relation(fields: [effectDefinitionId], references: [id], onDelete: SetNull)
+
   sortOrder Int @default(0)
 
   createdAt DateTime @default(now())
@@ -251,6 +335,7 @@ model SkillEffect {
 
   @@index([skillId])
   @@index([effectType])
+  @@index([effectDefinitionId])
 }
 
 model SkillPrerequisite {

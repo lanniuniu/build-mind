@@ -46,6 +46,7 @@ export type SkillEffectMinAggregateOutputType = {
   condition: string | null
   description: string | null
   level: number | null
+  effectDefinitionId: string | null
   sortOrder: number | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -61,6 +62,7 @@ export type SkillEffectMaxAggregateOutputType = {
   condition: string | null
   description: string | null
   level: number | null
+  effectDefinitionId: string | null
   sortOrder: number | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -76,6 +78,7 @@ export type SkillEffectCountAggregateOutputType = {
   condition: number
   description: number
   level: number
+  effectDefinitionId: number
   sortOrder: number
   createdAt: number
   updatedAt: number
@@ -103,6 +106,7 @@ export type SkillEffectMinAggregateInputType = {
   condition?: true
   description?: true
   level?: true
+  effectDefinitionId?: true
   sortOrder?: true
   createdAt?: true
   updatedAt?: true
@@ -118,6 +122,7 @@ export type SkillEffectMaxAggregateInputType = {
   condition?: true
   description?: true
   level?: true
+  effectDefinitionId?: true
   sortOrder?: true
   createdAt?: true
   updatedAt?: true
@@ -133,6 +138,7 @@ export type SkillEffectCountAggregateInputType = {
   condition?: true
   description?: true
   level?: true
+  effectDefinitionId?: true
   sortOrder?: true
   createdAt?: true
   updatedAt?: true
@@ -235,6 +241,7 @@ export type SkillEffectGroupByOutputType = {
   condition: string | null
   description: string | null
   level: number | null
+  effectDefinitionId: string | null
   sortOrder: number
   createdAt: Date
   updatedAt: Date
@@ -273,10 +280,12 @@ export type SkillEffectWhereInput = {
   condition?: Prisma.StringNullableFilter<"SkillEffect"> | string | null
   description?: Prisma.StringNullableFilter<"SkillEffect"> | string | null
   level?: Prisma.IntNullableFilter<"SkillEffect"> | number | null
+  effectDefinitionId?: Prisma.StringNullableFilter<"SkillEffect"> | string | null
   sortOrder?: Prisma.IntFilter<"SkillEffect"> | number
   createdAt?: Prisma.DateTimeFilter<"SkillEffect"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"SkillEffect"> | Date | string
   skill?: Prisma.XOR<Prisma.SkillScalarRelationFilter, Prisma.SkillWhereInput>
+  effectDefinition?: Prisma.XOR<Prisma.EffectDefinitionNullableScalarRelationFilter, Prisma.EffectDefinitionWhereInput> | null
 }
 
 export type SkillEffectOrderByWithRelationInput = {
@@ -289,10 +298,12 @@ export type SkillEffectOrderByWithRelationInput = {
   condition?: Prisma.SortOrderInput | Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   level?: Prisma.SortOrderInput | Prisma.SortOrder
+  effectDefinitionId?: Prisma.SortOrderInput | Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   skill?: Prisma.SkillOrderByWithRelationInput
+  effectDefinition?: Prisma.EffectDefinitionOrderByWithRelationInput
   _relevance?: Prisma.SkillEffectOrderByRelevanceInput
 }
 
@@ -309,10 +320,12 @@ export type SkillEffectWhereUniqueInput = Prisma.AtLeast<{
   condition?: Prisma.StringNullableFilter<"SkillEffect"> | string | null
   description?: Prisma.StringNullableFilter<"SkillEffect"> | string | null
   level?: Prisma.IntNullableFilter<"SkillEffect"> | number | null
+  effectDefinitionId?: Prisma.StringNullableFilter<"SkillEffect"> | string | null
   sortOrder?: Prisma.IntFilter<"SkillEffect"> | number
   createdAt?: Prisma.DateTimeFilter<"SkillEffect"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"SkillEffect"> | Date | string
   skill?: Prisma.XOR<Prisma.SkillScalarRelationFilter, Prisma.SkillWhereInput>
+  effectDefinition?: Prisma.XOR<Prisma.EffectDefinitionNullableScalarRelationFilter, Prisma.EffectDefinitionWhereInput> | null
 }, "id">
 
 export type SkillEffectOrderByWithAggregationInput = {
@@ -325,6 +338,7 @@ export type SkillEffectOrderByWithAggregationInput = {
   condition?: Prisma.SortOrderInput | Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   level?: Prisma.SortOrderInput | Prisma.SortOrder
+  effectDefinitionId?: Prisma.SortOrderInput | Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -348,6 +362,7 @@ export type SkillEffectScalarWhereWithAggregatesInput = {
   condition?: Prisma.StringNullableWithAggregatesFilter<"SkillEffect"> | string | null
   description?: Prisma.StringNullableWithAggregatesFilter<"SkillEffect"> | string | null
   level?: Prisma.IntNullableWithAggregatesFilter<"SkillEffect"> | number | null
+  effectDefinitionId?: Prisma.StringNullableWithAggregatesFilter<"SkillEffect"> | string | null
   sortOrder?: Prisma.IntWithAggregatesFilter<"SkillEffect"> | number
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"SkillEffect"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"SkillEffect"> | Date | string
@@ -366,6 +381,7 @@ export type SkillEffectCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   skill: Prisma.SkillCreateNestedOneWithoutEffectsInput
+  effectDefinition?: Prisma.EffectDefinitionCreateNestedOneWithoutSkillEffectsInput
 }
 
 export type SkillEffectUncheckedCreateInput = {
@@ -378,6 +394,7 @@ export type SkillEffectUncheckedCreateInput = {
   condition?: string | null
   description?: string | null
   level?: number | null
+  effectDefinitionId?: string | null
   sortOrder?: number
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -396,6 +413,7 @@ export type SkillEffectUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   skill?: Prisma.SkillUpdateOneRequiredWithoutEffectsNestedInput
+  effectDefinition?: Prisma.EffectDefinitionUpdateOneWithoutSkillEffectsNestedInput
 }
 
 export type SkillEffectUncheckedUpdateInput = {
@@ -408,6 +426,7 @@ export type SkillEffectUncheckedUpdateInput = {
   condition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   level?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  effectDefinitionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -423,6 +442,7 @@ export type SkillEffectCreateManyInput = {
   condition?: string | null
   description?: string | null
   level?: number | null
+  effectDefinitionId?: string | null
   sortOrder?: number
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -452,6 +472,7 @@ export type SkillEffectUncheckedUpdateManyInput = {
   condition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   level?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  effectDefinitionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -483,6 +504,7 @@ export type SkillEffectCountOrderByAggregateInput = {
   condition?: Prisma.SortOrder
   description?: Prisma.SortOrder
   level?: Prisma.SortOrder
+  effectDefinitionId?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -503,6 +525,7 @@ export type SkillEffectMaxOrderByAggregateInput = {
   condition?: Prisma.SortOrder
   description?: Prisma.SortOrder
   level?: Prisma.SortOrder
+  effectDefinitionId?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -518,6 +541,7 @@ export type SkillEffectMinOrderByAggregateInput = {
   condition?: Prisma.SortOrder
   description?: Prisma.SortOrder
   level?: Prisma.SortOrder
+  effectDefinitionId?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -526,6 +550,48 @@ export type SkillEffectMinOrderByAggregateInput = {
 export type SkillEffectSumOrderByAggregateInput = {
   level?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
+}
+
+export type SkillEffectCreateNestedManyWithoutEffectDefinitionInput = {
+  create?: Prisma.XOR<Prisma.SkillEffectCreateWithoutEffectDefinitionInput, Prisma.SkillEffectUncheckedCreateWithoutEffectDefinitionInput> | Prisma.SkillEffectCreateWithoutEffectDefinitionInput[] | Prisma.SkillEffectUncheckedCreateWithoutEffectDefinitionInput[]
+  connectOrCreate?: Prisma.SkillEffectCreateOrConnectWithoutEffectDefinitionInput | Prisma.SkillEffectCreateOrConnectWithoutEffectDefinitionInput[]
+  createMany?: Prisma.SkillEffectCreateManyEffectDefinitionInputEnvelope
+  connect?: Prisma.SkillEffectWhereUniqueInput | Prisma.SkillEffectWhereUniqueInput[]
+}
+
+export type SkillEffectUncheckedCreateNestedManyWithoutEffectDefinitionInput = {
+  create?: Prisma.XOR<Prisma.SkillEffectCreateWithoutEffectDefinitionInput, Prisma.SkillEffectUncheckedCreateWithoutEffectDefinitionInput> | Prisma.SkillEffectCreateWithoutEffectDefinitionInput[] | Prisma.SkillEffectUncheckedCreateWithoutEffectDefinitionInput[]
+  connectOrCreate?: Prisma.SkillEffectCreateOrConnectWithoutEffectDefinitionInput | Prisma.SkillEffectCreateOrConnectWithoutEffectDefinitionInput[]
+  createMany?: Prisma.SkillEffectCreateManyEffectDefinitionInputEnvelope
+  connect?: Prisma.SkillEffectWhereUniqueInput | Prisma.SkillEffectWhereUniqueInput[]
+}
+
+export type SkillEffectUpdateManyWithoutEffectDefinitionNestedInput = {
+  create?: Prisma.XOR<Prisma.SkillEffectCreateWithoutEffectDefinitionInput, Prisma.SkillEffectUncheckedCreateWithoutEffectDefinitionInput> | Prisma.SkillEffectCreateWithoutEffectDefinitionInput[] | Prisma.SkillEffectUncheckedCreateWithoutEffectDefinitionInput[]
+  connectOrCreate?: Prisma.SkillEffectCreateOrConnectWithoutEffectDefinitionInput | Prisma.SkillEffectCreateOrConnectWithoutEffectDefinitionInput[]
+  upsert?: Prisma.SkillEffectUpsertWithWhereUniqueWithoutEffectDefinitionInput | Prisma.SkillEffectUpsertWithWhereUniqueWithoutEffectDefinitionInput[]
+  createMany?: Prisma.SkillEffectCreateManyEffectDefinitionInputEnvelope
+  set?: Prisma.SkillEffectWhereUniqueInput | Prisma.SkillEffectWhereUniqueInput[]
+  disconnect?: Prisma.SkillEffectWhereUniqueInput | Prisma.SkillEffectWhereUniqueInput[]
+  delete?: Prisma.SkillEffectWhereUniqueInput | Prisma.SkillEffectWhereUniqueInput[]
+  connect?: Prisma.SkillEffectWhereUniqueInput | Prisma.SkillEffectWhereUniqueInput[]
+  update?: Prisma.SkillEffectUpdateWithWhereUniqueWithoutEffectDefinitionInput | Prisma.SkillEffectUpdateWithWhereUniqueWithoutEffectDefinitionInput[]
+  updateMany?: Prisma.SkillEffectUpdateManyWithWhereWithoutEffectDefinitionInput | Prisma.SkillEffectUpdateManyWithWhereWithoutEffectDefinitionInput[]
+  deleteMany?: Prisma.SkillEffectScalarWhereInput | Prisma.SkillEffectScalarWhereInput[]
+}
+
+export type SkillEffectUncheckedUpdateManyWithoutEffectDefinitionNestedInput = {
+  create?: Prisma.XOR<Prisma.SkillEffectCreateWithoutEffectDefinitionInput, Prisma.SkillEffectUncheckedCreateWithoutEffectDefinitionInput> | Prisma.SkillEffectCreateWithoutEffectDefinitionInput[] | Prisma.SkillEffectUncheckedCreateWithoutEffectDefinitionInput[]
+  connectOrCreate?: Prisma.SkillEffectCreateOrConnectWithoutEffectDefinitionInput | Prisma.SkillEffectCreateOrConnectWithoutEffectDefinitionInput[]
+  upsert?: Prisma.SkillEffectUpsertWithWhereUniqueWithoutEffectDefinitionInput | Prisma.SkillEffectUpsertWithWhereUniqueWithoutEffectDefinitionInput[]
+  createMany?: Prisma.SkillEffectCreateManyEffectDefinitionInputEnvelope
+  set?: Prisma.SkillEffectWhereUniqueInput | Prisma.SkillEffectWhereUniqueInput[]
+  disconnect?: Prisma.SkillEffectWhereUniqueInput | Prisma.SkillEffectWhereUniqueInput[]
+  delete?: Prisma.SkillEffectWhereUniqueInput | Prisma.SkillEffectWhereUniqueInput[]
+  connect?: Prisma.SkillEffectWhereUniqueInput | Prisma.SkillEffectWhereUniqueInput[]
+  update?: Prisma.SkillEffectUpdateWithWhereUniqueWithoutEffectDefinitionInput | Prisma.SkillEffectUpdateWithWhereUniqueWithoutEffectDefinitionInput[]
+  updateMany?: Prisma.SkillEffectUpdateManyWithWhereWithoutEffectDefinitionInput | Prisma.SkillEffectUpdateManyWithWhereWithoutEffectDefinitionInput[]
+  deleteMany?: Prisma.SkillEffectScalarWhereInput | Prisma.SkillEffectScalarWhereInput[]
 }
 
 export type SkillEffectCreateNestedManyWithoutSkillInput = {
@@ -570,12 +636,79 @@ export type SkillEffectUncheckedUpdateManyWithoutSkillNestedInput = {
   deleteMany?: Prisma.SkillEffectScalarWhereInput | Prisma.SkillEffectScalarWhereInput[]
 }
 
-export type NullableIntFieldUpdateOperationsInput = {
-  set?: number | null
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
+export type SkillEffectCreateWithoutEffectDefinitionInput = {
+  id?: string
+  effectType: string
+  target?: string | null
+  value: string
+  unit?: string | null
+  condition?: string | null
+  description?: string | null
+  level?: number | null
+  sortOrder?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  skill: Prisma.SkillCreateNestedOneWithoutEffectsInput
+}
+
+export type SkillEffectUncheckedCreateWithoutEffectDefinitionInput = {
+  id?: string
+  skillId: string
+  effectType: string
+  target?: string | null
+  value: string
+  unit?: string | null
+  condition?: string | null
+  description?: string | null
+  level?: number | null
+  sortOrder?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type SkillEffectCreateOrConnectWithoutEffectDefinitionInput = {
+  where: Prisma.SkillEffectWhereUniqueInput
+  create: Prisma.XOR<Prisma.SkillEffectCreateWithoutEffectDefinitionInput, Prisma.SkillEffectUncheckedCreateWithoutEffectDefinitionInput>
+}
+
+export type SkillEffectCreateManyEffectDefinitionInputEnvelope = {
+  data: Prisma.SkillEffectCreateManyEffectDefinitionInput | Prisma.SkillEffectCreateManyEffectDefinitionInput[]
+  skipDuplicates?: boolean
+}
+
+export type SkillEffectUpsertWithWhereUniqueWithoutEffectDefinitionInput = {
+  where: Prisma.SkillEffectWhereUniqueInput
+  update: Prisma.XOR<Prisma.SkillEffectUpdateWithoutEffectDefinitionInput, Prisma.SkillEffectUncheckedUpdateWithoutEffectDefinitionInput>
+  create: Prisma.XOR<Prisma.SkillEffectCreateWithoutEffectDefinitionInput, Prisma.SkillEffectUncheckedCreateWithoutEffectDefinitionInput>
+}
+
+export type SkillEffectUpdateWithWhereUniqueWithoutEffectDefinitionInput = {
+  where: Prisma.SkillEffectWhereUniqueInput
+  data: Prisma.XOR<Prisma.SkillEffectUpdateWithoutEffectDefinitionInput, Prisma.SkillEffectUncheckedUpdateWithoutEffectDefinitionInput>
+}
+
+export type SkillEffectUpdateManyWithWhereWithoutEffectDefinitionInput = {
+  where: Prisma.SkillEffectScalarWhereInput
+  data: Prisma.XOR<Prisma.SkillEffectUpdateManyMutationInput, Prisma.SkillEffectUncheckedUpdateManyWithoutEffectDefinitionInput>
+}
+
+export type SkillEffectScalarWhereInput = {
+  AND?: Prisma.SkillEffectScalarWhereInput | Prisma.SkillEffectScalarWhereInput[]
+  OR?: Prisma.SkillEffectScalarWhereInput[]
+  NOT?: Prisma.SkillEffectScalarWhereInput | Prisma.SkillEffectScalarWhereInput[]
+  id?: Prisma.StringFilter<"SkillEffect"> | string
+  skillId?: Prisma.StringFilter<"SkillEffect"> | string
+  effectType?: Prisma.StringFilter<"SkillEffect"> | string
+  target?: Prisma.StringNullableFilter<"SkillEffect"> | string | null
+  value?: Prisma.StringFilter<"SkillEffect"> | string
+  unit?: Prisma.StringNullableFilter<"SkillEffect"> | string | null
+  condition?: Prisma.StringNullableFilter<"SkillEffect"> | string | null
+  description?: Prisma.StringNullableFilter<"SkillEffect"> | string | null
+  level?: Prisma.IntNullableFilter<"SkillEffect"> | number | null
+  effectDefinitionId?: Prisma.StringNullableFilter<"SkillEffect"> | string | null
+  sortOrder?: Prisma.IntFilter<"SkillEffect"> | number
+  createdAt?: Prisma.DateTimeFilter<"SkillEffect"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"SkillEffect"> | Date | string
 }
 
 export type SkillEffectCreateWithoutSkillInput = {
@@ -590,6 +723,7 @@ export type SkillEffectCreateWithoutSkillInput = {
   sortOrder?: number
   createdAt?: Date | string
   updatedAt?: Date | string
+  effectDefinition?: Prisma.EffectDefinitionCreateNestedOneWithoutSkillEffectsInput
 }
 
 export type SkillEffectUncheckedCreateWithoutSkillInput = {
@@ -601,6 +735,7 @@ export type SkillEffectUncheckedCreateWithoutSkillInput = {
   condition?: string | null
   description?: string | null
   level?: number | null
+  effectDefinitionId?: string | null
   sortOrder?: number
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -632,22 +767,64 @@ export type SkillEffectUpdateManyWithWhereWithoutSkillInput = {
   data: Prisma.XOR<Prisma.SkillEffectUpdateManyMutationInput, Prisma.SkillEffectUncheckedUpdateManyWithoutSkillInput>
 }
 
-export type SkillEffectScalarWhereInput = {
-  AND?: Prisma.SkillEffectScalarWhereInput | Prisma.SkillEffectScalarWhereInput[]
-  OR?: Prisma.SkillEffectScalarWhereInput[]
-  NOT?: Prisma.SkillEffectScalarWhereInput | Prisma.SkillEffectScalarWhereInput[]
-  id?: Prisma.StringFilter<"SkillEffect"> | string
-  skillId?: Prisma.StringFilter<"SkillEffect"> | string
-  effectType?: Prisma.StringFilter<"SkillEffect"> | string
-  target?: Prisma.StringNullableFilter<"SkillEffect"> | string | null
-  value?: Prisma.StringFilter<"SkillEffect"> | string
-  unit?: Prisma.StringNullableFilter<"SkillEffect"> | string | null
-  condition?: Prisma.StringNullableFilter<"SkillEffect"> | string | null
-  description?: Prisma.StringNullableFilter<"SkillEffect"> | string | null
-  level?: Prisma.IntNullableFilter<"SkillEffect"> | number | null
-  sortOrder?: Prisma.IntFilter<"SkillEffect"> | number
-  createdAt?: Prisma.DateTimeFilter<"SkillEffect"> | Date | string
-  updatedAt?: Prisma.DateTimeFilter<"SkillEffect"> | Date | string
+export type SkillEffectCreateManyEffectDefinitionInput = {
+  id?: string
+  skillId: string
+  effectType: string
+  target?: string | null
+  value: string
+  unit?: string | null
+  condition?: string | null
+  description?: string | null
+  level?: number | null
+  sortOrder?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type SkillEffectUpdateWithoutEffectDefinitionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  effectType?: Prisma.StringFieldUpdateOperationsInput | string
+  target?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  value?: Prisma.StringFieldUpdateOperationsInput | string
+  unit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  condition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  level?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  skill?: Prisma.SkillUpdateOneRequiredWithoutEffectsNestedInput
+}
+
+export type SkillEffectUncheckedUpdateWithoutEffectDefinitionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  skillId?: Prisma.StringFieldUpdateOperationsInput | string
+  effectType?: Prisma.StringFieldUpdateOperationsInput | string
+  target?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  value?: Prisma.StringFieldUpdateOperationsInput | string
+  unit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  condition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  level?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type SkillEffectUncheckedUpdateManyWithoutEffectDefinitionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  skillId?: Prisma.StringFieldUpdateOperationsInput | string
+  effectType?: Prisma.StringFieldUpdateOperationsInput | string
+  target?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  value?: Prisma.StringFieldUpdateOperationsInput | string
+  unit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  condition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  level?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type SkillEffectCreateManySkillInput = {
@@ -659,6 +836,7 @@ export type SkillEffectCreateManySkillInput = {
   condition?: string | null
   description?: string | null
   level?: number | null
+  effectDefinitionId?: string | null
   sortOrder?: number
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -676,6 +854,7 @@ export type SkillEffectUpdateWithoutSkillInput = {
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  effectDefinition?: Prisma.EffectDefinitionUpdateOneWithoutSkillEffectsNestedInput
 }
 
 export type SkillEffectUncheckedUpdateWithoutSkillInput = {
@@ -687,6 +866,7 @@ export type SkillEffectUncheckedUpdateWithoutSkillInput = {
   condition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   level?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  effectDefinitionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -701,6 +881,7 @@ export type SkillEffectUncheckedUpdateManyWithoutSkillInput = {
   condition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   level?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  effectDefinitionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -718,10 +899,12 @@ export type SkillEffectSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   condition?: boolean
   description?: boolean
   level?: boolean
+  effectDefinitionId?: boolean
   sortOrder?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   skill?: boolean | Prisma.SkillDefaultArgs<ExtArgs>
+  effectDefinition?: boolean | Prisma.SkillEffect$effectDefinitionArgs<ExtArgs>
 }, ExtArgs["result"]["skillEffect"]>
 
 
@@ -736,20 +919,23 @@ export type SkillEffectSelectScalar = {
   condition?: boolean
   description?: boolean
   level?: boolean
+  effectDefinitionId?: boolean
   sortOrder?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type SkillEffectOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "skillId" | "effectType" | "target" | "value" | "unit" | "condition" | "description" | "level" | "sortOrder" | "createdAt" | "updatedAt", ExtArgs["result"]["skillEffect"]>
+export type SkillEffectOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "skillId" | "effectType" | "target" | "value" | "unit" | "condition" | "description" | "level" | "effectDefinitionId" | "sortOrder" | "createdAt" | "updatedAt", ExtArgs["result"]["skillEffect"]>
 export type SkillEffectInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   skill?: boolean | Prisma.SkillDefaultArgs<ExtArgs>
+  effectDefinition?: boolean | Prisma.SkillEffect$effectDefinitionArgs<ExtArgs>
 }
 
 export type $SkillEffectPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "SkillEffect"
   objects: {
     skill: Prisma.$SkillPayload<ExtArgs>
+    effectDefinition: Prisma.$EffectDefinitionPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -761,6 +947,7 @@ export type $SkillEffectPayload<ExtArgs extends runtime.Types.Extensions.Interna
     condition: string | null
     description: string | null
     level: number | null
+    effectDefinitionId: string | null
     sortOrder: number
     createdAt: Date
     updatedAt: Date
@@ -1105,6 +1292,7 @@ readonly fields: SkillEffectFieldRefs;
 export interface Prisma__SkillEffectClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   skill<T extends Prisma.SkillDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SkillDefaultArgs<ExtArgs>>): Prisma.Prisma__SkillClient<runtime.Types.Result.GetResult<Prisma.$SkillPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  effectDefinition<T extends Prisma.SkillEffect$effectDefinitionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SkillEffect$effectDefinitionArgs<ExtArgs>>): Prisma.Prisma__EffectDefinitionClient<runtime.Types.Result.GetResult<Prisma.$EffectDefinitionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1143,6 +1331,7 @@ export interface SkillEffectFieldRefs {
   readonly condition: Prisma.FieldRef<"SkillEffect", 'String'>
   readonly description: Prisma.FieldRef<"SkillEffect", 'String'>
   readonly level: Prisma.FieldRef<"SkillEffect", 'Int'>
+  readonly effectDefinitionId: Prisma.FieldRef<"SkillEffect", 'String'>
   readonly sortOrder: Prisma.FieldRef<"SkillEffect", 'Int'>
   readonly createdAt: Prisma.FieldRef<"SkillEffect", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"SkillEffect", 'DateTime'>
@@ -1491,6 +1680,25 @@ export type SkillEffectDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.I
    * Limit how many SkillEffects to delete.
    */
   limit?: number
+}
+
+/**
+ * SkillEffect.effectDefinition
+ */
+export type SkillEffect$effectDefinitionArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the EffectDefinition
+   */
+  select?: Prisma.EffectDefinitionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the EffectDefinition
+   */
+  omit?: Prisma.EffectDefinitionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EffectDefinitionInclude<ExtArgs> | null
+  where?: Prisma.EffectDefinitionWhereInput
 }
 
 /**

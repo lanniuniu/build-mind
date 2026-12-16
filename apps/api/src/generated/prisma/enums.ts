@@ -59,3 +59,12 @@ export const BuildStatus = {
 } as const
 
 export type BuildStatus = (typeof BuildStatus)[keyof typeof BuildStatus]
+
+
+export const EquipmentAffixType = {
+  innate: 'innate',
+  random: 'random',
+  fixed: 'fixed'
+} as const
+
+export type EquipmentAffixType = (typeof EquipmentAffixType)[keyof typeof EquipmentAffixType]

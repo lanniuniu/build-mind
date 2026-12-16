@@ -53,7 +53,9 @@ export const AnyNull = runtime.AnyNull
 export const ModelName = {
   Game: 'Game',
   GameVersion: 'GameVersion',
+  EffectDefinition: 'EffectDefinition',
   Equipment: 'Equipment',
+  EquipmentScaling: 'EquipmentScaling',
   EquipmentStat: 'EquipmentStat',
   EquipmentAffix: 'EquipmentAffix',
   EquipmentSet: 'EquipmentSet',
@@ -111,6 +113,22 @@ export const GameVersionScalarFieldEnum = {
 export type GameVersionScalarFieldEnum = (typeof GameVersionScalarFieldEnum)[keyof typeof GameVersionScalarFieldEnum]
 
 
+export const EffectDefinitionScalarFieldEnum = {
+  id: 'id',
+  gameVersionId: 'gameVersionId',
+  code: 'code',
+  name: 'name',
+  category: 'category',
+  description: 'description',
+  source: 'source',
+  verified: 'verified',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type EffectDefinitionScalarFieldEnum = (typeof EffectDefinitionScalarFieldEnum)[keyof typeof EffectDefinitionScalarFieldEnum]
+
+
 export const EquipmentScalarFieldEnum = {
   id: 'id',
   name: 'name',
@@ -123,12 +141,25 @@ export const EquipmentScalarFieldEnum = {
   gameVersionId: 'gameVersionId',
   source: 'source',
   verified: 'verified',
+  breakValue: 'breakValue',
+  blockValue: 'blockValue',
   setId: 'setId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type EquipmentScalarFieldEnum = (typeof EquipmentScalarFieldEnum)[keyof typeof EquipmentScalarFieldEnum]
+
+
+export const EquipmentScalingScalarFieldEnum = {
+  id: 'id',
+  equipmentId: 'equipmentId',
+  attribute: 'attribute',
+  grade: 'grade',
+  sortOrder: 'sortOrder'
+} as const
+
+export type EquipmentScalingScalarFieldEnum = (typeof EquipmentScalingScalarFieldEnum)[keyof typeof EquipmentScalingScalarFieldEnum]
 
 
 export const EquipmentStatScalarFieldEnum = {
@@ -148,6 +179,8 @@ export const EquipmentAffixScalarFieldEnum = {
   name: 'name',
   description: 'description',
   value: 'value',
+  type: 'type',
+  effectDefinitionId: 'effectDefinitionId',
   sortOrder: 'sortOrder'
 } as const
 
@@ -171,7 +204,8 @@ export const EquipmentSetBonusScalarFieldEnum = {
   setId: 'setId',
   requiredCount: 'requiredCount',
   name: 'name',
-  description: 'description'
+  description: 'description',
+  effectDefinitionId: 'effectDefinitionId'
 } as const
 
 export type EquipmentSetBonusScalarFieldEnum = (typeof EquipmentSetBonusScalarFieldEnum)[keyof typeof EquipmentSetBonusScalarFieldEnum]
@@ -206,6 +240,7 @@ export const SkillEffectScalarFieldEnum = {
   condition: 'condition',
   description: 'description',
   level: 'level',
+  effectDefinitionId: 'effectDefinitionId',
   sortOrder: 'sortOrder',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -323,6 +358,19 @@ export const GameVersionOrderByRelevanceFieldEnum = {
 export type GameVersionOrderByRelevanceFieldEnum = (typeof GameVersionOrderByRelevanceFieldEnum)[keyof typeof GameVersionOrderByRelevanceFieldEnum]
 
 
+export const EffectDefinitionOrderByRelevanceFieldEnum = {
+  id: 'id',
+  gameVersionId: 'gameVersionId',
+  code: 'code',
+  name: 'name',
+  category: 'category',
+  description: 'description',
+  source: 'source'
+} as const
+
+export type EffectDefinitionOrderByRelevanceFieldEnum = (typeof EffectDefinitionOrderByRelevanceFieldEnum)[keyof typeof EffectDefinitionOrderByRelevanceFieldEnum]
+
+
 export const EquipmentOrderByRelevanceFieldEnum = {
   id: 'id',
   name: 'name',
@@ -334,6 +382,16 @@ export const EquipmentOrderByRelevanceFieldEnum = {
 } as const
 
 export type EquipmentOrderByRelevanceFieldEnum = (typeof EquipmentOrderByRelevanceFieldEnum)[keyof typeof EquipmentOrderByRelevanceFieldEnum]
+
+
+export const EquipmentScalingOrderByRelevanceFieldEnum = {
+  id: 'id',
+  equipmentId: 'equipmentId',
+  attribute: 'attribute',
+  grade: 'grade'
+} as const
+
+export type EquipmentScalingOrderByRelevanceFieldEnum = (typeof EquipmentScalingOrderByRelevanceFieldEnum)[keyof typeof EquipmentScalingOrderByRelevanceFieldEnum]
 
 
 export const EquipmentStatOrderByRelevanceFieldEnum = {
@@ -351,7 +409,8 @@ export const EquipmentAffixOrderByRelevanceFieldEnum = {
   equipmentId: 'equipmentId',
   name: 'name',
   description: 'description',
-  value: 'value'
+  value: 'value',
+  effectDefinitionId: 'effectDefinitionId'
 } as const
 
 export type EquipmentAffixOrderByRelevanceFieldEnum = (typeof EquipmentAffixOrderByRelevanceFieldEnum)[keyof typeof EquipmentAffixOrderByRelevanceFieldEnum]
@@ -371,7 +430,8 @@ export const EquipmentSetBonusOrderByRelevanceFieldEnum = {
   id: 'id',
   setId: 'setId',
   name: 'name',
-  description: 'description'
+  description: 'description',
+  effectDefinitionId: 'effectDefinitionId'
 } as const
 
 export type EquipmentSetBonusOrderByRelevanceFieldEnum = (typeof EquipmentSetBonusOrderByRelevanceFieldEnum)[keyof typeof EquipmentSetBonusOrderByRelevanceFieldEnum]
@@ -400,7 +460,8 @@ export const SkillEffectOrderByRelevanceFieldEnum = {
   value: 'value',
   unit: 'unit',
   condition: 'condition',
-  description: 'description'
+  description: 'description',
+  effectDefinitionId: 'effectDefinitionId'
 } as const
 
 export type SkillEffectOrderByRelevanceFieldEnum = (typeof SkillEffectOrderByRelevanceFieldEnum)[keyof typeof SkillEffectOrderByRelevanceFieldEnum]

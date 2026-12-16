@@ -40,6 +40,7 @@ export type EquipmentSetBonusMinAggregateOutputType = {
   requiredCount: number | null
   name: string | null
   description: string | null
+  effectDefinitionId: string | null
 }
 
 export type EquipmentSetBonusMaxAggregateOutputType = {
@@ -48,6 +49,7 @@ export type EquipmentSetBonusMaxAggregateOutputType = {
   requiredCount: number | null
   name: string | null
   description: string | null
+  effectDefinitionId: string | null
 }
 
 export type EquipmentSetBonusCountAggregateOutputType = {
@@ -56,6 +58,7 @@ export type EquipmentSetBonusCountAggregateOutputType = {
   requiredCount: number
   name: number
   description: number
+  effectDefinitionId: number
   _all: number
 }
 
@@ -74,6 +77,7 @@ export type EquipmentSetBonusMinAggregateInputType = {
   requiredCount?: true
   name?: true
   description?: true
+  effectDefinitionId?: true
 }
 
 export type EquipmentSetBonusMaxAggregateInputType = {
@@ -82,6 +86,7 @@ export type EquipmentSetBonusMaxAggregateInputType = {
   requiredCount?: true
   name?: true
   description?: true
+  effectDefinitionId?: true
 }
 
 export type EquipmentSetBonusCountAggregateInputType = {
@@ -90,6 +95,7 @@ export type EquipmentSetBonusCountAggregateInputType = {
   requiredCount?: true
   name?: true
   description?: true
+  effectDefinitionId?: true
   _all?: true
 }
 
@@ -185,6 +191,7 @@ export type EquipmentSetBonusGroupByOutputType = {
   requiredCount: number
   name: string
   description: string
+  effectDefinitionId: string | null
   _count: EquipmentSetBonusCountAggregateOutputType | null
   _avg: EquipmentSetBonusAvgAggregateOutputType | null
   _sum: EquipmentSetBonusSumAggregateOutputType | null
@@ -216,6 +223,8 @@ export type EquipmentSetBonusWhereInput = {
   requiredCount?: Prisma.IntFilter<"EquipmentSetBonus"> | number
   name?: Prisma.StringFilter<"EquipmentSetBonus"> | string
   description?: Prisma.StringFilter<"EquipmentSetBonus"> | string
+  effectDefinitionId?: Prisma.StringNullableFilter<"EquipmentSetBonus"> | string | null
+  effectDefinition?: Prisma.XOR<Prisma.EffectDefinitionNullableScalarRelationFilter, Prisma.EffectDefinitionWhereInput> | null
   set?: Prisma.XOR<Prisma.EquipmentSetScalarRelationFilter, Prisma.EquipmentSetWhereInput>
 }
 
@@ -225,12 +234,15 @@ export type EquipmentSetBonusOrderByWithRelationInput = {
   requiredCount?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  effectDefinitionId?: Prisma.SortOrderInput | Prisma.SortOrder
+  effectDefinition?: Prisma.EffectDefinitionOrderByWithRelationInput
   set?: Prisma.EquipmentSetOrderByWithRelationInput
   _relevance?: Prisma.EquipmentSetBonusOrderByRelevanceInput
 }
 
 export type EquipmentSetBonusWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  setId_requiredCount?: Prisma.EquipmentSetBonusSetIdRequiredCountCompoundUniqueInput
   AND?: Prisma.EquipmentSetBonusWhereInput | Prisma.EquipmentSetBonusWhereInput[]
   OR?: Prisma.EquipmentSetBonusWhereInput[]
   NOT?: Prisma.EquipmentSetBonusWhereInput | Prisma.EquipmentSetBonusWhereInput[]
@@ -238,8 +250,10 @@ export type EquipmentSetBonusWhereUniqueInput = Prisma.AtLeast<{
   requiredCount?: Prisma.IntFilter<"EquipmentSetBonus"> | number
   name?: Prisma.StringFilter<"EquipmentSetBonus"> | string
   description?: Prisma.StringFilter<"EquipmentSetBonus"> | string
+  effectDefinitionId?: Prisma.StringNullableFilter<"EquipmentSetBonus"> | string | null
+  effectDefinition?: Prisma.XOR<Prisma.EffectDefinitionNullableScalarRelationFilter, Prisma.EffectDefinitionWhereInput> | null
   set?: Prisma.XOR<Prisma.EquipmentSetScalarRelationFilter, Prisma.EquipmentSetWhereInput>
-}, "id">
+}, "id" | "setId_requiredCount">
 
 export type EquipmentSetBonusOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -247,6 +261,7 @@ export type EquipmentSetBonusOrderByWithAggregationInput = {
   requiredCount?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  effectDefinitionId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.EquipmentSetBonusCountOrderByAggregateInput
   _avg?: Prisma.EquipmentSetBonusAvgOrderByAggregateInput
   _max?: Prisma.EquipmentSetBonusMaxOrderByAggregateInput
@@ -263,6 +278,7 @@ export type EquipmentSetBonusScalarWhereWithAggregatesInput = {
   requiredCount?: Prisma.IntWithAggregatesFilter<"EquipmentSetBonus"> | number
   name?: Prisma.StringWithAggregatesFilter<"EquipmentSetBonus"> | string
   description?: Prisma.StringWithAggregatesFilter<"EquipmentSetBonus"> | string
+  effectDefinitionId?: Prisma.StringNullableWithAggregatesFilter<"EquipmentSetBonus"> | string | null
 }
 
 export type EquipmentSetBonusCreateInput = {
@@ -270,6 +286,7 @@ export type EquipmentSetBonusCreateInput = {
   requiredCount: number
   name: string
   description: string
+  effectDefinition?: Prisma.EffectDefinitionCreateNestedOneWithoutSetBonusesInput
   set: Prisma.EquipmentSetCreateNestedOneWithoutBonusesInput
 }
 
@@ -279,6 +296,7 @@ export type EquipmentSetBonusUncheckedCreateInput = {
   requiredCount: number
   name: string
   description: string
+  effectDefinitionId?: string | null
 }
 
 export type EquipmentSetBonusUpdateInput = {
@@ -286,6 +304,7 @@ export type EquipmentSetBonusUpdateInput = {
   requiredCount?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
+  effectDefinition?: Prisma.EffectDefinitionUpdateOneWithoutSetBonusesNestedInput
   set?: Prisma.EquipmentSetUpdateOneRequiredWithoutBonusesNestedInput
 }
 
@@ -295,6 +314,7 @@ export type EquipmentSetBonusUncheckedUpdateInput = {
   requiredCount?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
+  effectDefinitionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type EquipmentSetBonusCreateManyInput = {
@@ -303,6 +323,7 @@ export type EquipmentSetBonusCreateManyInput = {
   requiredCount: number
   name: string
   description: string
+  effectDefinitionId?: string | null
 }
 
 export type EquipmentSetBonusUpdateManyMutationInput = {
@@ -318,6 +339,7 @@ export type EquipmentSetBonusUncheckedUpdateManyInput = {
   requiredCount?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
+  effectDefinitionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type EquipmentSetBonusListRelationFilter = {
@@ -336,12 +358,18 @@ export type EquipmentSetBonusOrderByRelevanceInput = {
   search: string
 }
 
+export type EquipmentSetBonusSetIdRequiredCountCompoundUniqueInput = {
+  setId: string
+  requiredCount: number
+}
+
 export type EquipmentSetBonusCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   setId?: Prisma.SortOrder
   requiredCount?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  effectDefinitionId?: Prisma.SortOrder
 }
 
 export type EquipmentSetBonusAvgOrderByAggregateInput = {
@@ -354,6 +382,7 @@ export type EquipmentSetBonusMaxOrderByAggregateInput = {
   requiredCount?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  effectDefinitionId?: Prisma.SortOrder
 }
 
 export type EquipmentSetBonusMinOrderByAggregateInput = {
@@ -362,10 +391,53 @@ export type EquipmentSetBonusMinOrderByAggregateInput = {
   requiredCount?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  effectDefinitionId?: Prisma.SortOrder
 }
 
 export type EquipmentSetBonusSumOrderByAggregateInput = {
   requiredCount?: Prisma.SortOrder
+}
+
+export type EquipmentSetBonusCreateNestedManyWithoutEffectDefinitionInput = {
+  create?: Prisma.XOR<Prisma.EquipmentSetBonusCreateWithoutEffectDefinitionInput, Prisma.EquipmentSetBonusUncheckedCreateWithoutEffectDefinitionInput> | Prisma.EquipmentSetBonusCreateWithoutEffectDefinitionInput[] | Prisma.EquipmentSetBonusUncheckedCreateWithoutEffectDefinitionInput[]
+  connectOrCreate?: Prisma.EquipmentSetBonusCreateOrConnectWithoutEffectDefinitionInput | Prisma.EquipmentSetBonusCreateOrConnectWithoutEffectDefinitionInput[]
+  createMany?: Prisma.EquipmentSetBonusCreateManyEffectDefinitionInputEnvelope
+  connect?: Prisma.EquipmentSetBonusWhereUniqueInput | Prisma.EquipmentSetBonusWhereUniqueInput[]
+}
+
+export type EquipmentSetBonusUncheckedCreateNestedManyWithoutEffectDefinitionInput = {
+  create?: Prisma.XOR<Prisma.EquipmentSetBonusCreateWithoutEffectDefinitionInput, Prisma.EquipmentSetBonusUncheckedCreateWithoutEffectDefinitionInput> | Prisma.EquipmentSetBonusCreateWithoutEffectDefinitionInput[] | Prisma.EquipmentSetBonusUncheckedCreateWithoutEffectDefinitionInput[]
+  connectOrCreate?: Prisma.EquipmentSetBonusCreateOrConnectWithoutEffectDefinitionInput | Prisma.EquipmentSetBonusCreateOrConnectWithoutEffectDefinitionInput[]
+  createMany?: Prisma.EquipmentSetBonusCreateManyEffectDefinitionInputEnvelope
+  connect?: Prisma.EquipmentSetBonusWhereUniqueInput | Prisma.EquipmentSetBonusWhereUniqueInput[]
+}
+
+export type EquipmentSetBonusUpdateManyWithoutEffectDefinitionNestedInput = {
+  create?: Prisma.XOR<Prisma.EquipmentSetBonusCreateWithoutEffectDefinitionInput, Prisma.EquipmentSetBonusUncheckedCreateWithoutEffectDefinitionInput> | Prisma.EquipmentSetBonusCreateWithoutEffectDefinitionInput[] | Prisma.EquipmentSetBonusUncheckedCreateWithoutEffectDefinitionInput[]
+  connectOrCreate?: Prisma.EquipmentSetBonusCreateOrConnectWithoutEffectDefinitionInput | Prisma.EquipmentSetBonusCreateOrConnectWithoutEffectDefinitionInput[]
+  upsert?: Prisma.EquipmentSetBonusUpsertWithWhereUniqueWithoutEffectDefinitionInput | Prisma.EquipmentSetBonusUpsertWithWhereUniqueWithoutEffectDefinitionInput[]
+  createMany?: Prisma.EquipmentSetBonusCreateManyEffectDefinitionInputEnvelope
+  set?: Prisma.EquipmentSetBonusWhereUniqueInput | Prisma.EquipmentSetBonusWhereUniqueInput[]
+  disconnect?: Prisma.EquipmentSetBonusWhereUniqueInput | Prisma.EquipmentSetBonusWhereUniqueInput[]
+  delete?: Prisma.EquipmentSetBonusWhereUniqueInput | Prisma.EquipmentSetBonusWhereUniqueInput[]
+  connect?: Prisma.EquipmentSetBonusWhereUniqueInput | Prisma.EquipmentSetBonusWhereUniqueInput[]
+  update?: Prisma.EquipmentSetBonusUpdateWithWhereUniqueWithoutEffectDefinitionInput | Prisma.EquipmentSetBonusUpdateWithWhereUniqueWithoutEffectDefinitionInput[]
+  updateMany?: Prisma.EquipmentSetBonusUpdateManyWithWhereWithoutEffectDefinitionInput | Prisma.EquipmentSetBonusUpdateManyWithWhereWithoutEffectDefinitionInput[]
+  deleteMany?: Prisma.EquipmentSetBonusScalarWhereInput | Prisma.EquipmentSetBonusScalarWhereInput[]
+}
+
+export type EquipmentSetBonusUncheckedUpdateManyWithoutEffectDefinitionNestedInput = {
+  create?: Prisma.XOR<Prisma.EquipmentSetBonusCreateWithoutEffectDefinitionInput, Prisma.EquipmentSetBonusUncheckedCreateWithoutEffectDefinitionInput> | Prisma.EquipmentSetBonusCreateWithoutEffectDefinitionInput[] | Prisma.EquipmentSetBonusUncheckedCreateWithoutEffectDefinitionInput[]
+  connectOrCreate?: Prisma.EquipmentSetBonusCreateOrConnectWithoutEffectDefinitionInput | Prisma.EquipmentSetBonusCreateOrConnectWithoutEffectDefinitionInput[]
+  upsert?: Prisma.EquipmentSetBonusUpsertWithWhereUniqueWithoutEffectDefinitionInput | Prisma.EquipmentSetBonusUpsertWithWhereUniqueWithoutEffectDefinitionInput[]
+  createMany?: Prisma.EquipmentSetBonusCreateManyEffectDefinitionInputEnvelope
+  set?: Prisma.EquipmentSetBonusWhereUniqueInput | Prisma.EquipmentSetBonusWhereUniqueInput[]
+  disconnect?: Prisma.EquipmentSetBonusWhereUniqueInput | Prisma.EquipmentSetBonusWhereUniqueInput[]
+  delete?: Prisma.EquipmentSetBonusWhereUniqueInput | Prisma.EquipmentSetBonusWhereUniqueInput[]
+  connect?: Prisma.EquipmentSetBonusWhereUniqueInput | Prisma.EquipmentSetBonusWhereUniqueInput[]
+  update?: Prisma.EquipmentSetBonusUpdateWithWhereUniqueWithoutEffectDefinitionInput | Prisma.EquipmentSetBonusUpdateWithWhereUniqueWithoutEffectDefinitionInput[]
+  updateMany?: Prisma.EquipmentSetBonusUpdateManyWithWhereWithoutEffectDefinitionInput | Prisma.EquipmentSetBonusUpdateManyWithWhereWithoutEffectDefinitionInput[]
+  deleteMany?: Prisma.EquipmentSetBonusScalarWhereInput | Prisma.EquipmentSetBonusScalarWhereInput[]
 }
 
 export type EquipmentSetBonusCreateNestedManyWithoutSetInput = {
@@ -410,11 +482,66 @@ export type EquipmentSetBonusUncheckedUpdateManyWithoutSetNestedInput = {
   deleteMany?: Prisma.EquipmentSetBonusScalarWhereInput | Prisma.EquipmentSetBonusScalarWhereInput[]
 }
 
+export type EquipmentSetBonusCreateWithoutEffectDefinitionInput = {
+  id?: string
+  requiredCount: number
+  name: string
+  description: string
+  set: Prisma.EquipmentSetCreateNestedOneWithoutBonusesInput
+}
+
+export type EquipmentSetBonusUncheckedCreateWithoutEffectDefinitionInput = {
+  id?: string
+  setId: string
+  requiredCount: number
+  name: string
+  description: string
+}
+
+export type EquipmentSetBonusCreateOrConnectWithoutEffectDefinitionInput = {
+  where: Prisma.EquipmentSetBonusWhereUniqueInput
+  create: Prisma.XOR<Prisma.EquipmentSetBonusCreateWithoutEffectDefinitionInput, Prisma.EquipmentSetBonusUncheckedCreateWithoutEffectDefinitionInput>
+}
+
+export type EquipmentSetBonusCreateManyEffectDefinitionInputEnvelope = {
+  data: Prisma.EquipmentSetBonusCreateManyEffectDefinitionInput | Prisma.EquipmentSetBonusCreateManyEffectDefinitionInput[]
+  skipDuplicates?: boolean
+}
+
+export type EquipmentSetBonusUpsertWithWhereUniqueWithoutEffectDefinitionInput = {
+  where: Prisma.EquipmentSetBonusWhereUniqueInput
+  update: Prisma.XOR<Prisma.EquipmentSetBonusUpdateWithoutEffectDefinitionInput, Prisma.EquipmentSetBonusUncheckedUpdateWithoutEffectDefinitionInput>
+  create: Prisma.XOR<Prisma.EquipmentSetBonusCreateWithoutEffectDefinitionInput, Prisma.EquipmentSetBonusUncheckedCreateWithoutEffectDefinitionInput>
+}
+
+export type EquipmentSetBonusUpdateWithWhereUniqueWithoutEffectDefinitionInput = {
+  where: Prisma.EquipmentSetBonusWhereUniqueInput
+  data: Prisma.XOR<Prisma.EquipmentSetBonusUpdateWithoutEffectDefinitionInput, Prisma.EquipmentSetBonusUncheckedUpdateWithoutEffectDefinitionInput>
+}
+
+export type EquipmentSetBonusUpdateManyWithWhereWithoutEffectDefinitionInput = {
+  where: Prisma.EquipmentSetBonusScalarWhereInput
+  data: Prisma.XOR<Prisma.EquipmentSetBonusUpdateManyMutationInput, Prisma.EquipmentSetBonusUncheckedUpdateManyWithoutEffectDefinitionInput>
+}
+
+export type EquipmentSetBonusScalarWhereInput = {
+  AND?: Prisma.EquipmentSetBonusScalarWhereInput | Prisma.EquipmentSetBonusScalarWhereInput[]
+  OR?: Prisma.EquipmentSetBonusScalarWhereInput[]
+  NOT?: Prisma.EquipmentSetBonusScalarWhereInput | Prisma.EquipmentSetBonusScalarWhereInput[]
+  id?: Prisma.StringFilter<"EquipmentSetBonus"> | string
+  setId?: Prisma.StringFilter<"EquipmentSetBonus"> | string
+  requiredCount?: Prisma.IntFilter<"EquipmentSetBonus"> | number
+  name?: Prisma.StringFilter<"EquipmentSetBonus"> | string
+  description?: Prisma.StringFilter<"EquipmentSetBonus"> | string
+  effectDefinitionId?: Prisma.StringNullableFilter<"EquipmentSetBonus"> | string | null
+}
+
 export type EquipmentSetBonusCreateWithoutSetInput = {
   id?: string
   requiredCount: number
   name: string
   description: string
+  effectDefinition?: Prisma.EffectDefinitionCreateNestedOneWithoutSetBonusesInput
 }
 
 export type EquipmentSetBonusUncheckedCreateWithoutSetInput = {
@@ -422,6 +549,7 @@ export type EquipmentSetBonusUncheckedCreateWithoutSetInput = {
   requiredCount: number
   name: string
   description: string
+  effectDefinitionId?: string | null
 }
 
 export type EquipmentSetBonusCreateOrConnectWithoutSetInput = {
@@ -450,15 +578,36 @@ export type EquipmentSetBonusUpdateManyWithWhereWithoutSetInput = {
   data: Prisma.XOR<Prisma.EquipmentSetBonusUpdateManyMutationInput, Prisma.EquipmentSetBonusUncheckedUpdateManyWithoutSetInput>
 }
 
-export type EquipmentSetBonusScalarWhereInput = {
-  AND?: Prisma.EquipmentSetBonusScalarWhereInput | Prisma.EquipmentSetBonusScalarWhereInput[]
-  OR?: Prisma.EquipmentSetBonusScalarWhereInput[]
-  NOT?: Prisma.EquipmentSetBonusScalarWhereInput | Prisma.EquipmentSetBonusScalarWhereInput[]
-  id?: Prisma.StringFilter<"EquipmentSetBonus"> | string
-  setId?: Prisma.StringFilter<"EquipmentSetBonus"> | string
-  requiredCount?: Prisma.IntFilter<"EquipmentSetBonus"> | number
-  name?: Prisma.StringFilter<"EquipmentSetBonus"> | string
-  description?: Prisma.StringFilter<"EquipmentSetBonus"> | string
+export type EquipmentSetBonusCreateManyEffectDefinitionInput = {
+  id?: string
+  setId: string
+  requiredCount: number
+  name: string
+  description: string
+}
+
+export type EquipmentSetBonusUpdateWithoutEffectDefinitionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  requiredCount?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  set?: Prisma.EquipmentSetUpdateOneRequiredWithoutBonusesNestedInput
+}
+
+export type EquipmentSetBonusUncheckedUpdateWithoutEffectDefinitionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  setId?: Prisma.StringFieldUpdateOperationsInput | string
+  requiredCount?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+}
+
+export type EquipmentSetBonusUncheckedUpdateManyWithoutEffectDefinitionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  setId?: Prisma.StringFieldUpdateOperationsInput | string
+  requiredCount?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type EquipmentSetBonusCreateManySetInput = {
@@ -466,6 +615,7 @@ export type EquipmentSetBonusCreateManySetInput = {
   requiredCount: number
   name: string
   description: string
+  effectDefinitionId?: string | null
 }
 
 export type EquipmentSetBonusUpdateWithoutSetInput = {
@@ -473,6 +623,7 @@ export type EquipmentSetBonusUpdateWithoutSetInput = {
   requiredCount?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
+  effectDefinition?: Prisma.EffectDefinitionUpdateOneWithoutSetBonusesNestedInput
 }
 
 export type EquipmentSetBonusUncheckedUpdateWithoutSetInput = {
@@ -480,6 +631,7 @@ export type EquipmentSetBonusUncheckedUpdateWithoutSetInput = {
   requiredCount?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
+  effectDefinitionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type EquipmentSetBonusUncheckedUpdateManyWithoutSetInput = {
@@ -487,6 +639,7 @@ export type EquipmentSetBonusUncheckedUpdateManyWithoutSetInput = {
   requiredCount?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
+  effectDefinitionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 
@@ -497,6 +650,8 @@ export type EquipmentSetBonusSelect<ExtArgs extends runtime.Types.Extensions.Int
   requiredCount?: boolean
   name?: boolean
   description?: boolean
+  effectDefinitionId?: boolean
+  effectDefinition?: boolean | Prisma.EquipmentSetBonus$effectDefinitionArgs<ExtArgs>
   set?: boolean | Prisma.EquipmentSetDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["equipmentSetBonus"]>
 
@@ -508,16 +663,19 @@ export type EquipmentSetBonusSelectScalar = {
   requiredCount?: boolean
   name?: boolean
   description?: boolean
+  effectDefinitionId?: boolean
 }
 
-export type EquipmentSetBonusOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "setId" | "requiredCount" | "name" | "description", ExtArgs["result"]["equipmentSetBonus"]>
+export type EquipmentSetBonusOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "setId" | "requiredCount" | "name" | "description" | "effectDefinitionId", ExtArgs["result"]["equipmentSetBonus"]>
 export type EquipmentSetBonusInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  effectDefinition?: boolean | Prisma.EquipmentSetBonus$effectDefinitionArgs<ExtArgs>
   set?: boolean | Prisma.EquipmentSetDefaultArgs<ExtArgs>
 }
 
 export type $EquipmentSetBonusPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "EquipmentSetBonus"
   objects: {
+    effectDefinition: Prisma.$EffectDefinitionPayload<ExtArgs> | null
     set: Prisma.$EquipmentSetPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -526,6 +684,7 @@ export type $EquipmentSetBonusPayload<ExtArgs extends runtime.Types.Extensions.I
     requiredCount: number
     name: string
     description: string
+    effectDefinitionId: string | null
   }, ExtArgs["result"]["equipmentSetBonus"]>
   composites: {}
 }
@@ -866,6 +1025,7 @@ readonly fields: EquipmentSetBonusFieldRefs;
  */
 export interface Prisma__EquipmentSetBonusClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  effectDefinition<T extends Prisma.EquipmentSetBonus$effectDefinitionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.EquipmentSetBonus$effectDefinitionArgs<ExtArgs>>): Prisma.Prisma__EffectDefinitionClient<runtime.Types.Result.GetResult<Prisma.$EffectDefinitionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   set<T extends Prisma.EquipmentSetDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.EquipmentSetDefaultArgs<ExtArgs>>): Prisma.Prisma__EquipmentSetClient<runtime.Types.Result.GetResult<Prisma.$EquipmentSetPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -901,6 +1061,7 @@ export interface EquipmentSetBonusFieldRefs {
   readonly requiredCount: Prisma.FieldRef<"EquipmentSetBonus", 'Int'>
   readonly name: Prisma.FieldRef<"EquipmentSetBonus", 'String'>
   readonly description: Prisma.FieldRef<"EquipmentSetBonus", 'String'>
+  readonly effectDefinitionId: Prisma.FieldRef<"EquipmentSetBonus", 'String'>
 }
     
 
@@ -1246,6 +1407,25 @@ export type EquipmentSetBonusDeleteManyArgs<ExtArgs extends runtime.Types.Extens
    * Limit how many EquipmentSetBonuses to delete.
    */
   limit?: number
+}
+
+/**
+ * EquipmentSetBonus.effectDefinition
+ */
+export type EquipmentSetBonus$effectDefinitionArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the EffectDefinition
+   */
+  select?: Prisma.EffectDefinitionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the EffectDefinition
+   */
+  omit?: Prisma.EffectDefinitionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EffectDefinitionInclude<ExtArgs> | null
+  where?: Prisma.EffectDefinitionWhereInput
 }
 
 /**

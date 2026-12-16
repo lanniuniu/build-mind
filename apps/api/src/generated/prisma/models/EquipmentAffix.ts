@@ -40,6 +40,8 @@ export type EquipmentAffixMinAggregateOutputType = {
   name: string | null
   description: string | null
   value: string | null
+  type: $Enums.EquipmentAffixType | null
+  effectDefinitionId: string | null
   sortOrder: number | null
 }
 
@@ -49,6 +51,8 @@ export type EquipmentAffixMaxAggregateOutputType = {
   name: string | null
   description: string | null
   value: string | null
+  type: $Enums.EquipmentAffixType | null
+  effectDefinitionId: string | null
   sortOrder: number | null
 }
 
@@ -58,6 +62,8 @@ export type EquipmentAffixCountAggregateOutputType = {
   name: number
   description: number
   value: number
+  type: number
+  effectDefinitionId: number
   sortOrder: number
   _all: number
 }
@@ -77,6 +83,8 @@ export type EquipmentAffixMinAggregateInputType = {
   name?: true
   description?: true
   value?: true
+  type?: true
+  effectDefinitionId?: true
   sortOrder?: true
 }
 
@@ -86,6 +94,8 @@ export type EquipmentAffixMaxAggregateInputType = {
   name?: true
   description?: true
   value?: true
+  type?: true
+  effectDefinitionId?: true
   sortOrder?: true
 }
 
@@ -95,6 +105,8 @@ export type EquipmentAffixCountAggregateInputType = {
   name?: true
   description?: true
   value?: true
+  type?: true
+  effectDefinitionId?: true
   sortOrder?: true
   _all?: true
 }
@@ -189,8 +201,10 @@ export type EquipmentAffixGroupByOutputType = {
   id: string
   equipmentId: string
   name: string
-  description: string
+  description: string | null
   value: string | null
+  type: $Enums.EquipmentAffixType
+  effectDefinitionId: string | null
   sortOrder: number
   _count: EquipmentAffixCountAggregateOutputType | null
   _avg: EquipmentAffixAvgAggregateOutputType | null
@@ -221,9 +235,12 @@ export type EquipmentAffixWhereInput = {
   id?: Prisma.StringFilter<"EquipmentAffix"> | string
   equipmentId?: Prisma.StringFilter<"EquipmentAffix"> | string
   name?: Prisma.StringFilter<"EquipmentAffix"> | string
-  description?: Prisma.StringFilter<"EquipmentAffix"> | string
+  description?: Prisma.StringNullableFilter<"EquipmentAffix"> | string | null
   value?: Prisma.StringNullableFilter<"EquipmentAffix"> | string | null
+  type?: Prisma.EnumEquipmentAffixTypeFilter<"EquipmentAffix"> | $Enums.EquipmentAffixType
+  effectDefinitionId?: Prisma.StringNullableFilter<"EquipmentAffix"> | string | null
   sortOrder?: Prisma.IntFilter<"EquipmentAffix"> | number
+  effectDefinition?: Prisma.XOR<Prisma.EffectDefinitionNullableScalarRelationFilter, Prisma.EffectDefinitionWhereInput> | null
   equipment?: Prisma.XOR<Prisma.EquipmentScalarRelationFilter, Prisma.EquipmentWhereInput>
 }
 
@@ -231,9 +248,12 @@ export type EquipmentAffixOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   equipmentId?: Prisma.SortOrder
   name?: Prisma.SortOrder
-  description?: Prisma.SortOrder
+  description?: Prisma.SortOrderInput | Prisma.SortOrder
   value?: Prisma.SortOrderInput | Prisma.SortOrder
+  type?: Prisma.SortOrder
+  effectDefinitionId?: Prisma.SortOrderInput | Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
+  effectDefinition?: Prisma.EffectDefinitionOrderByWithRelationInput
   equipment?: Prisma.EquipmentOrderByWithRelationInput
   _relevance?: Prisma.EquipmentAffixOrderByRelevanceInput
 }
@@ -245,9 +265,12 @@ export type EquipmentAffixWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.EquipmentAffixWhereInput | Prisma.EquipmentAffixWhereInput[]
   equipmentId?: Prisma.StringFilter<"EquipmentAffix"> | string
   name?: Prisma.StringFilter<"EquipmentAffix"> | string
-  description?: Prisma.StringFilter<"EquipmentAffix"> | string
+  description?: Prisma.StringNullableFilter<"EquipmentAffix"> | string | null
   value?: Prisma.StringNullableFilter<"EquipmentAffix"> | string | null
+  type?: Prisma.EnumEquipmentAffixTypeFilter<"EquipmentAffix"> | $Enums.EquipmentAffixType
+  effectDefinitionId?: Prisma.StringNullableFilter<"EquipmentAffix"> | string | null
   sortOrder?: Prisma.IntFilter<"EquipmentAffix"> | number
+  effectDefinition?: Prisma.XOR<Prisma.EffectDefinitionNullableScalarRelationFilter, Prisma.EffectDefinitionWhereInput> | null
   equipment?: Prisma.XOR<Prisma.EquipmentScalarRelationFilter, Prisma.EquipmentWhereInput>
 }, "id">
 
@@ -255,8 +278,10 @@ export type EquipmentAffixOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   equipmentId?: Prisma.SortOrder
   name?: Prisma.SortOrder
-  description?: Prisma.SortOrder
+  description?: Prisma.SortOrderInput | Prisma.SortOrder
   value?: Prisma.SortOrderInput | Prisma.SortOrder
+  type?: Prisma.SortOrder
+  effectDefinitionId?: Prisma.SortOrderInput | Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
   _count?: Prisma.EquipmentAffixCountOrderByAggregateInput
   _avg?: Prisma.EquipmentAffixAvgOrderByAggregateInput
@@ -272,17 +297,21 @@ export type EquipmentAffixScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"EquipmentAffix"> | string
   equipmentId?: Prisma.StringWithAggregatesFilter<"EquipmentAffix"> | string
   name?: Prisma.StringWithAggregatesFilter<"EquipmentAffix"> | string
-  description?: Prisma.StringWithAggregatesFilter<"EquipmentAffix"> | string
+  description?: Prisma.StringNullableWithAggregatesFilter<"EquipmentAffix"> | string | null
   value?: Prisma.StringNullableWithAggregatesFilter<"EquipmentAffix"> | string | null
+  type?: Prisma.EnumEquipmentAffixTypeWithAggregatesFilter<"EquipmentAffix"> | $Enums.EquipmentAffixType
+  effectDefinitionId?: Prisma.StringNullableWithAggregatesFilter<"EquipmentAffix"> | string | null
   sortOrder?: Prisma.IntWithAggregatesFilter<"EquipmentAffix"> | number
 }
 
 export type EquipmentAffixCreateInput = {
   id?: string
   name: string
-  description: string
+  description?: string | null
   value?: string | null
+  type?: $Enums.EquipmentAffixType
   sortOrder?: number
+  effectDefinition?: Prisma.EffectDefinitionCreateNestedOneWithoutEquipmentAffixesInput
   equipment: Prisma.EquipmentCreateNestedOneWithoutAffixesInput
 }
 
@@ -290,17 +319,21 @@ export type EquipmentAffixUncheckedCreateInput = {
   id?: string
   equipmentId: string
   name: string
-  description: string
+  description?: string | null
   value?: string | null
+  type?: $Enums.EquipmentAffixType
+  effectDefinitionId?: string | null
   sortOrder?: number
 }
 
 export type EquipmentAffixUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   value?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.EnumEquipmentAffixTypeFieldUpdateOperationsInput | $Enums.EquipmentAffixType
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  effectDefinition?: Prisma.EffectDefinitionUpdateOneWithoutEquipmentAffixesNestedInput
   equipment?: Prisma.EquipmentUpdateOneRequiredWithoutAffixesNestedInput
 }
 
@@ -308,8 +341,10 @@ export type EquipmentAffixUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   equipmentId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   value?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.EnumEquipmentAffixTypeFieldUpdateOperationsInput | $Enums.EquipmentAffixType
+  effectDefinitionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
@@ -317,16 +352,19 @@ export type EquipmentAffixCreateManyInput = {
   id?: string
   equipmentId: string
   name: string
-  description: string
+  description?: string | null
   value?: string | null
+  type?: $Enums.EquipmentAffixType
+  effectDefinitionId?: string | null
   sortOrder?: number
 }
 
 export type EquipmentAffixUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   value?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.EnumEquipmentAffixTypeFieldUpdateOperationsInput | $Enums.EquipmentAffixType
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
@@ -334,8 +372,10 @@ export type EquipmentAffixUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   equipmentId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   value?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.EnumEquipmentAffixTypeFieldUpdateOperationsInput | $Enums.EquipmentAffixType
+  effectDefinitionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
@@ -361,6 +401,8 @@ export type EquipmentAffixCountOrderByAggregateInput = {
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
   value?: Prisma.SortOrder
+  type?: Prisma.SortOrder
+  effectDefinitionId?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
 }
 
@@ -374,6 +416,8 @@ export type EquipmentAffixMaxOrderByAggregateInput = {
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
   value?: Prisma.SortOrder
+  type?: Prisma.SortOrder
+  effectDefinitionId?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
 }
 
@@ -383,11 +427,55 @@ export type EquipmentAffixMinOrderByAggregateInput = {
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
   value?: Prisma.SortOrder
+  type?: Prisma.SortOrder
+  effectDefinitionId?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
 }
 
 export type EquipmentAffixSumOrderByAggregateInput = {
   sortOrder?: Prisma.SortOrder
+}
+
+export type EquipmentAffixCreateNestedManyWithoutEffectDefinitionInput = {
+  create?: Prisma.XOR<Prisma.EquipmentAffixCreateWithoutEffectDefinitionInput, Prisma.EquipmentAffixUncheckedCreateWithoutEffectDefinitionInput> | Prisma.EquipmentAffixCreateWithoutEffectDefinitionInput[] | Prisma.EquipmentAffixUncheckedCreateWithoutEffectDefinitionInput[]
+  connectOrCreate?: Prisma.EquipmentAffixCreateOrConnectWithoutEffectDefinitionInput | Prisma.EquipmentAffixCreateOrConnectWithoutEffectDefinitionInput[]
+  createMany?: Prisma.EquipmentAffixCreateManyEffectDefinitionInputEnvelope
+  connect?: Prisma.EquipmentAffixWhereUniqueInput | Prisma.EquipmentAffixWhereUniqueInput[]
+}
+
+export type EquipmentAffixUncheckedCreateNestedManyWithoutEffectDefinitionInput = {
+  create?: Prisma.XOR<Prisma.EquipmentAffixCreateWithoutEffectDefinitionInput, Prisma.EquipmentAffixUncheckedCreateWithoutEffectDefinitionInput> | Prisma.EquipmentAffixCreateWithoutEffectDefinitionInput[] | Prisma.EquipmentAffixUncheckedCreateWithoutEffectDefinitionInput[]
+  connectOrCreate?: Prisma.EquipmentAffixCreateOrConnectWithoutEffectDefinitionInput | Prisma.EquipmentAffixCreateOrConnectWithoutEffectDefinitionInput[]
+  createMany?: Prisma.EquipmentAffixCreateManyEffectDefinitionInputEnvelope
+  connect?: Prisma.EquipmentAffixWhereUniqueInput | Prisma.EquipmentAffixWhereUniqueInput[]
+}
+
+export type EquipmentAffixUpdateManyWithoutEffectDefinitionNestedInput = {
+  create?: Prisma.XOR<Prisma.EquipmentAffixCreateWithoutEffectDefinitionInput, Prisma.EquipmentAffixUncheckedCreateWithoutEffectDefinitionInput> | Prisma.EquipmentAffixCreateWithoutEffectDefinitionInput[] | Prisma.EquipmentAffixUncheckedCreateWithoutEffectDefinitionInput[]
+  connectOrCreate?: Prisma.EquipmentAffixCreateOrConnectWithoutEffectDefinitionInput | Prisma.EquipmentAffixCreateOrConnectWithoutEffectDefinitionInput[]
+  upsert?: Prisma.EquipmentAffixUpsertWithWhereUniqueWithoutEffectDefinitionInput | Prisma.EquipmentAffixUpsertWithWhereUniqueWithoutEffectDefinitionInput[]
+  createMany?: Prisma.EquipmentAffixCreateManyEffectDefinitionInputEnvelope
+  set?: Prisma.EquipmentAffixWhereUniqueInput | Prisma.EquipmentAffixWhereUniqueInput[]
+  disconnect?: Prisma.EquipmentAffixWhereUniqueInput | Prisma.EquipmentAffixWhereUniqueInput[]
+  delete?: Prisma.EquipmentAffixWhereUniqueInput | Prisma.EquipmentAffixWhereUniqueInput[]
+  connect?: Prisma.EquipmentAffixWhereUniqueInput | Prisma.EquipmentAffixWhereUniqueInput[]
+  update?: Prisma.EquipmentAffixUpdateWithWhereUniqueWithoutEffectDefinitionInput | Prisma.EquipmentAffixUpdateWithWhereUniqueWithoutEffectDefinitionInput[]
+  updateMany?: Prisma.EquipmentAffixUpdateManyWithWhereWithoutEffectDefinitionInput | Prisma.EquipmentAffixUpdateManyWithWhereWithoutEffectDefinitionInput[]
+  deleteMany?: Prisma.EquipmentAffixScalarWhereInput | Prisma.EquipmentAffixScalarWhereInput[]
+}
+
+export type EquipmentAffixUncheckedUpdateManyWithoutEffectDefinitionNestedInput = {
+  create?: Prisma.XOR<Prisma.EquipmentAffixCreateWithoutEffectDefinitionInput, Prisma.EquipmentAffixUncheckedCreateWithoutEffectDefinitionInput> | Prisma.EquipmentAffixCreateWithoutEffectDefinitionInput[] | Prisma.EquipmentAffixUncheckedCreateWithoutEffectDefinitionInput[]
+  connectOrCreate?: Prisma.EquipmentAffixCreateOrConnectWithoutEffectDefinitionInput | Prisma.EquipmentAffixCreateOrConnectWithoutEffectDefinitionInput[]
+  upsert?: Prisma.EquipmentAffixUpsertWithWhereUniqueWithoutEffectDefinitionInput | Prisma.EquipmentAffixUpsertWithWhereUniqueWithoutEffectDefinitionInput[]
+  createMany?: Prisma.EquipmentAffixCreateManyEffectDefinitionInputEnvelope
+  set?: Prisma.EquipmentAffixWhereUniqueInput | Prisma.EquipmentAffixWhereUniqueInput[]
+  disconnect?: Prisma.EquipmentAffixWhereUniqueInput | Prisma.EquipmentAffixWhereUniqueInput[]
+  delete?: Prisma.EquipmentAffixWhereUniqueInput | Prisma.EquipmentAffixWhereUniqueInput[]
+  connect?: Prisma.EquipmentAffixWhereUniqueInput | Prisma.EquipmentAffixWhereUniqueInput[]
+  update?: Prisma.EquipmentAffixUpdateWithWhereUniqueWithoutEffectDefinitionInput | Prisma.EquipmentAffixUpdateWithWhereUniqueWithoutEffectDefinitionInput[]
+  updateMany?: Prisma.EquipmentAffixUpdateManyWithWhereWithoutEffectDefinitionInput | Prisma.EquipmentAffixUpdateManyWithWhereWithoutEffectDefinitionInput[]
+  deleteMany?: Prisma.EquipmentAffixScalarWhereInput | Prisma.EquipmentAffixScalarWhereInput[]
 }
 
 export type EquipmentAffixCreateNestedManyWithoutEquipmentInput = {
@@ -432,19 +520,87 @@ export type EquipmentAffixUncheckedUpdateManyWithoutEquipmentNestedInput = {
   deleteMany?: Prisma.EquipmentAffixScalarWhereInput | Prisma.EquipmentAffixScalarWhereInput[]
 }
 
+export type EnumEquipmentAffixTypeFieldUpdateOperationsInput = {
+  set?: $Enums.EquipmentAffixType
+}
+
+export type EquipmentAffixCreateWithoutEffectDefinitionInput = {
+  id?: string
+  name: string
+  description?: string | null
+  value?: string | null
+  type?: $Enums.EquipmentAffixType
+  sortOrder?: number
+  equipment: Prisma.EquipmentCreateNestedOneWithoutAffixesInput
+}
+
+export type EquipmentAffixUncheckedCreateWithoutEffectDefinitionInput = {
+  id?: string
+  equipmentId: string
+  name: string
+  description?: string | null
+  value?: string | null
+  type?: $Enums.EquipmentAffixType
+  sortOrder?: number
+}
+
+export type EquipmentAffixCreateOrConnectWithoutEffectDefinitionInput = {
+  where: Prisma.EquipmentAffixWhereUniqueInput
+  create: Prisma.XOR<Prisma.EquipmentAffixCreateWithoutEffectDefinitionInput, Prisma.EquipmentAffixUncheckedCreateWithoutEffectDefinitionInput>
+}
+
+export type EquipmentAffixCreateManyEffectDefinitionInputEnvelope = {
+  data: Prisma.EquipmentAffixCreateManyEffectDefinitionInput | Prisma.EquipmentAffixCreateManyEffectDefinitionInput[]
+  skipDuplicates?: boolean
+}
+
+export type EquipmentAffixUpsertWithWhereUniqueWithoutEffectDefinitionInput = {
+  where: Prisma.EquipmentAffixWhereUniqueInput
+  update: Prisma.XOR<Prisma.EquipmentAffixUpdateWithoutEffectDefinitionInput, Prisma.EquipmentAffixUncheckedUpdateWithoutEffectDefinitionInput>
+  create: Prisma.XOR<Prisma.EquipmentAffixCreateWithoutEffectDefinitionInput, Prisma.EquipmentAffixUncheckedCreateWithoutEffectDefinitionInput>
+}
+
+export type EquipmentAffixUpdateWithWhereUniqueWithoutEffectDefinitionInput = {
+  where: Prisma.EquipmentAffixWhereUniqueInput
+  data: Prisma.XOR<Prisma.EquipmentAffixUpdateWithoutEffectDefinitionInput, Prisma.EquipmentAffixUncheckedUpdateWithoutEffectDefinitionInput>
+}
+
+export type EquipmentAffixUpdateManyWithWhereWithoutEffectDefinitionInput = {
+  where: Prisma.EquipmentAffixScalarWhereInput
+  data: Prisma.XOR<Prisma.EquipmentAffixUpdateManyMutationInput, Prisma.EquipmentAffixUncheckedUpdateManyWithoutEffectDefinitionInput>
+}
+
+export type EquipmentAffixScalarWhereInput = {
+  AND?: Prisma.EquipmentAffixScalarWhereInput | Prisma.EquipmentAffixScalarWhereInput[]
+  OR?: Prisma.EquipmentAffixScalarWhereInput[]
+  NOT?: Prisma.EquipmentAffixScalarWhereInput | Prisma.EquipmentAffixScalarWhereInput[]
+  id?: Prisma.StringFilter<"EquipmentAffix"> | string
+  equipmentId?: Prisma.StringFilter<"EquipmentAffix"> | string
+  name?: Prisma.StringFilter<"EquipmentAffix"> | string
+  description?: Prisma.StringNullableFilter<"EquipmentAffix"> | string | null
+  value?: Prisma.StringNullableFilter<"EquipmentAffix"> | string | null
+  type?: Prisma.EnumEquipmentAffixTypeFilter<"EquipmentAffix"> | $Enums.EquipmentAffixType
+  effectDefinitionId?: Prisma.StringNullableFilter<"EquipmentAffix"> | string | null
+  sortOrder?: Prisma.IntFilter<"EquipmentAffix"> | number
+}
+
 export type EquipmentAffixCreateWithoutEquipmentInput = {
   id?: string
   name: string
-  description: string
+  description?: string | null
   value?: string | null
+  type?: $Enums.EquipmentAffixType
   sortOrder?: number
+  effectDefinition?: Prisma.EffectDefinitionCreateNestedOneWithoutEquipmentAffixesInput
 }
 
 export type EquipmentAffixUncheckedCreateWithoutEquipmentInput = {
   id?: string
   name: string
-  description: string
+  description?: string | null
   value?: string | null
+  type?: $Enums.EquipmentAffixType
+  effectDefinitionId?: string | null
   sortOrder?: number
 }
 
@@ -474,47 +630,83 @@ export type EquipmentAffixUpdateManyWithWhereWithoutEquipmentInput = {
   data: Prisma.XOR<Prisma.EquipmentAffixUpdateManyMutationInput, Prisma.EquipmentAffixUncheckedUpdateManyWithoutEquipmentInput>
 }
 
-export type EquipmentAffixScalarWhereInput = {
-  AND?: Prisma.EquipmentAffixScalarWhereInput | Prisma.EquipmentAffixScalarWhereInput[]
-  OR?: Prisma.EquipmentAffixScalarWhereInput[]
-  NOT?: Prisma.EquipmentAffixScalarWhereInput | Prisma.EquipmentAffixScalarWhereInput[]
-  id?: Prisma.StringFilter<"EquipmentAffix"> | string
-  equipmentId?: Prisma.StringFilter<"EquipmentAffix"> | string
-  name?: Prisma.StringFilter<"EquipmentAffix"> | string
-  description?: Prisma.StringFilter<"EquipmentAffix"> | string
-  value?: Prisma.StringNullableFilter<"EquipmentAffix"> | string | null
-  sortOrder?: Prisma.IntFilter<"EquipmentAffix"> | number
+export type EquipmentAffixCreateManyEffectDefinitionInput = {
+  id?: string
+  equipmentId: string
+  name: string
+  description?: string | null
+  value?: string | null
+  type?: $Enums.EquipmentAffixType
+  sortOrder?: number
+}
+
+export type EquipmentAffixUpdateWithoutEffectDefinitionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  value?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.EnumEquipmentAffixTypeFieldUpdateOperationsInput | $Enums.EquipmentAffixType
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  equipment?: Prisma.EquipmentUpdateOneRequiredWithoutAffixesNestedInput
+}
+
+export type EquipmentAffixUncheckedUpdateWithoutEffectDefinitionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  equipmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  value?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.EnumEquipmentAffixTypeFieldUpdateOperationsInput | $Enums.EquipmentAffixType
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
+}
+
+export type EquipmentAffixUncheckedUpdateManyWithoutEffectDefinitionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  equipmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  value?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.EnumEquipmentAffixTypeFieldUpdateOperationsInput | $Enums.EquipmentAffixType
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type EquipmentAffixCreateManyEquipmentInput = {
   id?: string
   name: string
-  description: string
+  description?: string | null
   value?: string | null
+  type?: $Enums.EquipmentAffixType
+  effectDefinitionId?: string | null
   sortOrder?: number
 }
 
 export type EquipmentAffixUpdateWithoutEquipmentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   value?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.EnumEquipmentAffixTypeFieldUpdateOperationsInput | $Enums.EquipmentAffixType
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  effectDefinition?: Prisma.EffectDefinitionUpdateOneWithoutEquipmentAffixesNestedInput
 }
 
 export type EquipmentAffixUncheckedUpdateWithoutEquipmentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   value?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.EnumEquipmentAffixTypeFieldUpdateOperationsInput | $Enums.EquipmentAffixType
+  effectDefinitionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type EquipmentAffixUncheckedUpdateManyWithoutEquipmentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   value?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.EnumEquipmentAffixTypeFieldUpdateOperationsInput | $Enums.EquipmentAffixType
+  effectDefinitionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
@@ -526,7 +718,10 @@ export type EquipmentAffixSelect<ExtArgs extends runtime.Types.Extensions.Intern
   name?: boolean
   description?: boolean
   value?: boolean
+  type?: boolean
+  effectDefinitionId?: boolean
   sortOrder?: boolean
+  effectDefinition?: boolean | Prisma.EquipmentAffix$effectDefinitionArgs<ExtArgs>
   equipment?: boolean | Prisma.EquipmentDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["equipmentAffix"]>
 
@@ -538,25 +733,31 @@ export type EquipmentAffixSelectScalar = {
   name?: boolean
   description?: boolean
   value?: boolean
+  type?: boolean
+  effectDefinitionId?: boolean
   sortOrder?: boolean
 }
 
-export type EquipmentAffixOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "equipmentId" | "name" | "description" | "value" | "sortOrder", ExtArgs["result"]["equipmentAffix"]>
+export type EquipmentAffixOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "equipmentId" | "name" | "description" | "value" | "type" | "effectDefinitionId" | "sortOrder", ExtArgs["result"]["equipmentAffix"]>
 export type EquipmentAffixInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  effectDefinition?: boolean | Prisma.EquipmentAffix$effectDefinitionArgs<ExtArgs>
   equipment?: boolean | Prisma.EquipmentDefaultArgs<ExtArgs>
 }
 
 export type $EquipmentAffixPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "EquipmentAffix"
   objects: {
+    effectDefinition: Prisma.$EffectDefinitionPayload<ExtArgs> | null
     equipment: Prisma.$EquipmentPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     equipmentId: string
     name: string
-    description: string
+    description: string | null
     value: string | null
+    type: $Enums.EquipmentAffixType
+    effectDefinitionId: string | null
     sortOrder: number
   }, ExtArgs["result"]["equipmentAffix"]>
   composites: {}
@@ -898,6 +1099,7 @@ readonly fields: EquipmentAffixFieldRefs;
  */
 export interface Prisma__EquipmentAffixClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  effectDefinition<T extends Prisma.EquipmentAffix$effectDefinitionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.EquipmentAffix$effectDefinitionArgs<ExtArgs>>): Prisma.Prisma__EffectDefinitionClient<runtime.Types.Result.GetResult<Prisma.$EffectDefinitionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   equipment<T extends Prisma.EquipmentDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.EquipmentDefaultArgs<ExtArgs>>): Prisma.Prisma__EquipmentClient<runtime.Types.Result.GetResult<Prisma.$EquipmentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -933,6 +1135,8 @@ export interface EquipmentAffixFieldRefs {
   readonly name: Prisma.FieldRef<"EquipmentAffix", 'String'>
   readonly description: Prisma.FieldRef<"EquipmentAffix", 'String'>
   readonly value: Prisma.FieldRef<"EquipmentAffix", 'String'>
+  readonly type: Prisma.FieldRef<"EquipmentAffix", 'EquipmentAffixType'>
+  readonly effectDefinitionId: Prisma.FieldRef<"EquipmentAffix", 'String'>
   readonly sortOrder: Prisma.FieldRef<"EquipmentAffix", 'Int'>
 }
     
@@ -1279,6 +1483,25 @@ export type EquipmentAffixDeleteManyArgs<ExtArgs extends runtime.Types.Extension
    * Limit how many EquipmentAffixes to delete.
    */
   limit?: number
+}
+
+/**
+ * EquipmentAffix.effectDefinition
+ */
+export type EquipmentAffix$effectDefinitionArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the EffectDefinition
+   */
+  select?: Prisma.EffectDefinitionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the EffectDefinition
+   */
+  omit?: Prisma.EffectDefinitionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EffectDefinitionInclude<ExtArgs> | null
+  where?: Prisma.EffectDefinitionWhereInput
 }
 
 /**

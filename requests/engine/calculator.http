@@ -1,3 +1,6 @@
+@baseUrl = http://localhost:4000/api/v1
+@buildId = cmxlaoaxa0000iomxa12ojxrq
+
 ### Calculate Build
 POST http://localhost:4100/internal/v1/calculate
 Content-Type: application/json
@@ -29,3 +32,6 @@ Content-Type: application/json
     }
   ]
 }
+
+### Build 计算
+POST {{baseUrl}}/builds/{{buildId}}/calculate

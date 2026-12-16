@@ -226,6 +226,7 @@ export type GameVersionWhereInput = {
   equipments?: Prisma.EquipmentListRelationFilter
   equipmentSets?: Prisma.EquipmentSetListRelationFilter
   skills?: Prisma.SkillListRelationFilter
+  effectDefinitions?: Prisma.EffectDefinitionListRelationFilter
   builds?: Prisma.BuildListRelationFilter
 }
 
@@ -244,6 +245,7 @@ export type GameVersionOrderByWithRelationInput = {
   equipments?: Prisma.EquipmentOrderByRelationAggregateInput
   equipmentSets?: Prisma.EquipmentSetOrderByRelationAggregateInput
   skills?: Prisma.SkillOrderByRelationAggregateInput
+  effectDefinitions?: Prisma.EffectDefinitionOrderByRelationAggregateInput
   builds?: Prisma.BuildOrderByRelationAggregateInput
   _relevance?: Prisma.GameVersionOrderByRelevanceInput
 }
@@ -267,6 +269,7 @@ export type GameVersionWhereUniqueInput = Prisma.AtLeast<{
   equipments?: Prisma.EquipmentListRelationFilter
   equipmentSets?: Prisma.EquipmentSetListRelationFilter
   skills?: Prisma.SkillListRelationFilter
+  effectDefinitions?: Prisma.EffectDefinitionListRelationFilter
   builds?: Prisma.BuildListRelationFilter
 }, "id" | "gameId_version">
 
@@ -316,6 +319,7 @@ export type GameVersionCreateInput = {
   equipments?: Prisma.EquipmentCreateNestedManyWithoutVersionInput
   equipmentSets?: Prisma.EquipmentSetCreateNestedManyWithoutVersionInput
   skills?: Prisma.SkillCreateNestedManyWithoutVersionInput
+  effectDefinitions?: Prisma.EffectDefinitionCreateNestedManyWithoutVersionInput
   builds?: Prisma.BuildCreateNestedManyWithoutVersionInput
 }
 
@@ -333,6 +337,7 @@ export type GameVersionUncheckedCreateInput = {
   equipments?: Prisma.EquipmentUncheckedCreateNestedManyWithoutVersionInput
   equipmentSets?: Prisma.EquipmentSetUncheckedCreateNestedManyWithoutVersionInput
   skills?: Prisma.SkillUncheckedCreateNestedManyWithoutVersionInput
+  effectDefinitions?: Prisma.EffectDefinitionUncheckedCreateNestedManyWithoutVersionInput
   builds?: Prisma.BuildUncheckedCreateNestedManyWithoutVersionInput
 }
 
@@ -350,6 +355,7 @@ export type GameVersionUpdateInput = {
   equipments?: Prisma.EquipmentUpdateManyWithoutVersionNestedInput
   equipmentSets?: Prisma.EquipmentSetUpdateManyWithoutVersionNestedInput
   skills?: Prisma.SkillUpdateManyWithoutVersionNestedInput
+  effectDefinitions?: Prisma.EffectDefinitionUpdateManyWithoutVersionNestedInput
   builds?: Prisma.BuildUpdateManyWithoutVersionNestedInput
 }
 
@@ -367,6 +373,7 @@ export type GameVersionUncheckedUpdateInput = {
   equipments?: Prisma.EquipmentUncheckedUpdateManyWithoutVersionNestedInput
   equipmentSets?: Prisma.EquipmentSetUncheckedUpdateManyWithoutVersionNestedInput
   skills?: Prisma.SkillUncheckedUpdateManyWithoutVersionNestedInput
+  effectDefinitions?: Prisma.EffectDefinitionUncheckedUpdateManyWithoutVersionNestedInput
   builds?: Prisma.BuildUncheckedUpdateManyWithoutVersionNestedInput
 }
 
@@ -527,6 +534,20 @@ export type NullableDateTimeFieldUpdateOperationsInput = {
   set?: Date | string | null
 }
 
+export type GameVersionCreateNestedOneWithoutEffectDefinitionsInput = {
+  create?: Prisma.XOR<Prisma.GameVersionCreateWithoutEffectDefinitionsInput, Prisma.GameVersionUncheckedCreateWithoutEffectDefinitionsInput>
+  connectOrCreate?: Prisma.GameVersionCreateOrConnectWithoutEffectDefinitionsInput
+  connect?: Prisma.GameVersionWhereUniqueInput
+}
+
+export type GameVersionUpdateOneRequiredWithoutEffectDefinitionsNestedInput = {
+  create?: Prisma.XOR<Prisma.GameVersionCreateWithoutEffectDefinitionsInput, Prisma.GameVersionUncheckedCreateWithoutEffectDefinitionsInput>
+  connectOrCreate?: Prisma.GameVersionCreateOrConnectWithoutEffectDefinitionsInput
+  upsert?: Prisma.GameVersionUpsertWithoutEffectDefinitionsInput
+  connect?: Prisma.GameVersionWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.GameVersionUpdateToOneWithWhereWithoutEffectDefinitionsInput, Prisma.GameVersionUpdateWithoutEffectDefinitionsInput>, Prisma.GameVersionUncheckedUpdateWithoutEffectDefinitionsInput>
+}
+
 export type GameVersionCreateNestedOneWithoutEquipmentsInput = {
   create?: Prisma.XOR<Prisma.GameVersionCreateWithoutEquipmentsInput, Prisma.GameVersionUncheckedCreateWithoutEquipmentsInput>
   connectOrCreate?: Prisma.GameVersionCreateOrConnectWithoutEquipmentsInput
@@ -596,6 +617,7 @@ export type GameVersionCreateWithoutGameInput = {
   equipments?: Prisma.EquipmentCreateNestedManyWithoutVersionInput
   equipmentSets?: Prisma.EquipmentSetCreateNestedManyWithoutVersionInput
   skills?: Prisma.SkillCreateNestedManyWithoutVersionInput
+  effectDefinitions?: Prisma.EffectDefinitionCreateNestedManyWithoutVersionInput
   builds?: Prisma.BuildCreateNestedManyWithoutVersionInput
 }
 
@@ -612,6 +634,7 @@ export type GameVersionUncheckedCreateWithoutGameInput = {
   equipments?: Prisma.EquipmentUncheckedCreateNestedManyWithoutVersionInput
   equipmentSets?: Prisma.EquipmentSetUncheckedCreateNestedManyWithoutVersionInput
   skills?: Prisma.SkillUncheckedCreateNestedManyWithoutVersionInput
+  effectDefinitions?: Prisma.EffectDefinitionUncheckedCreateNestedManyWithoutVersionInput
   builds?: Prisma.BuildUncheckedCreateNestedManyWithoutVersionInput
 }
 
@@ -657,6 +680,90 @@ export type GameVersionScalarWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"GameVersion"> | Date | string
 }
 
+export type GameVersionCreateWithoutEffectDefinitionsInput = {
+  id?: string
+  version: string
+  name?: string | null
+  description?: string | null
+  isCurrent?: boolean
+  status?: $Enums.GameVersionStatus
+  releasedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  game: Prisma.GameCreateNestedOneWithoutVersionsInput
+  equipments?: Prisma.EquipmentCreateNestedManyWithoutVersionInput
+  equipmentSets?: Prisma.EquipmentSetCreateNestedManyWithoutVersionInput
+  skills?: Prisma.SkillCreateNestedManyWithoutVersionInput
+  builds?: Prisma.BuildCreateNestedManyWithoutVersionInput
+}
+
+export type GameVersionUncheckedCreateWithoutEffectDefinitionsInput = {
+  id?: string
+  gameId: string
+  version: string
+  name?: string | null
+  description?: string | null
+  isCurrent?: boolean
+  status?: $Enums.GameVersionStatus
+  releasedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  equipments?: Prisma.EquipmentUncheckedCreateNestedManyWithoutVersionInput
+  equipmentSets?: Prisma.EquipmentSetUncheckedCreateNestedManyWithoutVersionInput
+  skills?: Prisma.SkillUncheckedCreateNestedManyWithoutVersionInput
+  builds?: Prisma.BuildUncheckedCreateNestedManyWithoutVersionInput
+}
+
+export type GameVersionCreateOrConnectWithoutEffectDefinitionsInput = {
+  where: Prisma.GameVersionWhereUniqueInput
+  create: Prisma.XOR<Prisma.GameVersionCreateWithoutEffectDefinitionsInput, Prisma.GameVersionUncheckedCreateWithoutEffectDefinitionsInput>
+}
+
+export type GameVersionUpsertWithoutEffectDefinitionsInput = {
+  update: Prisma.XOR<Prisma.GameVersionUpdateWithoutEffectDefinitionsInput, Prisma.GameVersionUncheckedUpdateWithoutEffectDefinitionsInput>
+  create: Prisma.XOR<Prisma.GameVersionCreateWithoutEffectDefinitionsInput, Prisma.GameVersionUncheckedCreateWithoutEffectDefinitionsInput>
+  where?: Prisma.GameVersionWhereInput
+}
+
+export type GameVersionUpdateToOneWithWhereWithoutEffectDefinitionsInput = {
+  where?: Prisma.GameVersionWhereInput
+  data: Prisma.XOR<Prisma.GameVersionUpdateWithoutEffectDefinitionsInput, Prisma.GameVersionUncheckedUpdateWithoutEffectDefinitionsInput>
+}
+
+export type GameVersionUpdateWithoutEffectDefinitionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  version?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isCurrent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumGameVersionStatusFieldUpdateOperationsInput | $Enums.GameVersionStatus
+  releasedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  game?: Prisma.GameUpdateOneRequiredWithoutVersionsNestedInput
+  equipments?: Prisma.EquipmentUpdateManyWithoutVersionNestedInput
+  equipmentSets?: Prisma.EquipmentSetUpdateManyWithoutVersionNestedInput
+  skills?: Prisma.SkillUpdateManyWithoutVersionNestedInput
+  builds?: Prisma.BuildUpdateManyWithoutVersionNestedInput
+}
+
+export type GameVersionUncheckedUpdateWithoutEffectDefinitionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  gameId?: Prisma.StringFieldUpdateOperationsInput | string
+  version?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isCurrent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumGameVersionStatusFieldUpdateOperationsInput | $Enums.GameVersionStatus
+  releasedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  equipments?: Prisma.EquipmentUncheckedUpdateManyWithoutVersionNestedInput
+  equipmentSets?: Prisma.EquipmentSetUncheckedUpdateManyWithoutVersionNestedInput
+  skills?: Prisma.SkillUncheckedUpdateManyWithoutVersionNestedInput
+  builds?: Prisma.BuildUncheckedUpdateManyWithoutVersionNestedInput
+}
+
 export type GameVersionCreateWithoutEquipmentsInput = {
   id?: string
   version: string
@@ -670,6 +777,7 @@ export type GameVersionCreateWithoutEquipmentsInput = {
   game: Prisma.GameCreateNestedOneWithoutVersionsInput
   equipmentSets?: Prisma.EquipmentSetCreateNestedManyWithoutVersionInput
   skills?: Prisma.SkillCreateNestedManyWithoutVersionInput
+  effectDefinitions?: Prisma.EffectDefinitionCreateNestedManyWithoutVersionInput
   builds?: Prisma.BuildCreateNestedManyWithoutVersionInput
 }
 
@@ -686,6 +794,7 @@ export type GameVersionUncheckedCreateWithoutEquipmentsInput = {
   updatedAt?: Date | string
   equipmentSets?: Prisma.EquipmentSetUncheckedCreateNestedManyWithoutVersionInput
   skills?: Prisma.SkillUncheckedCreateNestedManyWithoutVersionInput
+  effectDefinitions?: Prisma.EffectDefinitionUncheckedCreateNestedManyWithoutVersionInput
   builds?: Prisma.BuildUncheckedCreateNestedManyWithoutVersionInput
 }
 
@@ -718,6 +827,7 @@ export type GameVersionUpdateWithoutEquipmentsInput = {
   game?: Prisma.GameUpdateOneRequiredWithoutVersionsNestedInput
   equipmentSets?: Prisma.EquipmentSetUpdateManyWithoutVersionNestedInput
   skills?: Prisma.SkillUpdateManyWithoutVersionNestedInput
+  effectDefinitions?: Prisma.EffectDefinitionUpdateManyWithoutVersionNestedInput
   builds?: Prisma.BuildUpdateManyWithoutVersionNestedInput
 }
 
@@ -734,6 +844,7 @@ export type GameVersionUncheckedUpdateWithoutEquipmentsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   equipmentSets?: Prisma.EquipmentSetUncheckedUpdateManyWithoutVersionNestedInput
   skills?: Prisma.SkillUncheckedUpdateManyWithoutVersionNestedInput
+  effectDefinitions?: Prisma.EffectDefinitionUncheckedUpdateManyWithoutVersionNestedInput
   builds?: Prisma.BuildUncheckedUpdateManyWithoutVersionNestedInput
 }
 
@@ -750,6 +861,7 @@ export type GameVersionCreateWithoutEquipmentSetsInput = {
   game: Prisma.GameCreateNestedOneWithoutVersionsInput
   equipments?: Prisma.EquipmentCreateNestedManyWithoutVersionInput
   skills?: Prisma.SkillCreateNestedManyWithoutVersionInput
+  effectDefinitions?: Prisma.EffectDefinitionCreateNestedManyWithoutVersionInput
   builds?: Prisma.BuildCreateNestedManyWithoutVersionInput
 }
 
@@ -766,6 +878,7 @@ export type GameVersionUncheckedCreateWithoutEquipmentSetsInput = {
   updatedAt?: Date | string
   equipments?: Prisma.EquipmentUncheckedCreateNestedManyWithoutVersionInput
   skills?: Prisma.SkillUncheckedCreateNestedManyWithoutVersionInput
+  effectDefinitions?: Prisma.EffectDefinitionUncheckedCreateNestedManyWithoutVersionInput
   builds?: Prisma.BuildUncheckedCreateNestedManyWithoutVersionInput
 }
 
@@ -798,6 +911,7 @@ export type GameVersionUpdateWithoutEquipmentSetsInput = {
   game?: Prisma.GameUpdateOneRequiredWithoutVersionsNestedInput
   equipments?: Prisma.EquipmentUpdateManyWithoutVersionNestedInput
   skills?: Prisma.SkillUpdateManyWithoutVersionNestedInput
+  effectDefinitions?: Prisma.EffectDefinitionUpdateManyWithoutVersionNestedInput
   builds?: Prisma.BuildUpdateManyWithoutVersionNestedInput
 }
 
@@ -814,6 +928,7 @@ export type GameVersionUncheckedUpdateWithoutEquipmentSetsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   equipments?: Prisma.EquipmentUncheckedUpdateManyWithoutVersionNestedInput
   skills?: Prisma.SkillUncheckedUpdateManyWithoutVersionNestedInput
+  effectDefinitions?: Prisma.EffectDefinitionUncheckedUpdateManyWithoutVersionNestedInput
   builds?: Prisma.BuildUncheckedUpdateManyWithoutVersionNestedInput
 }
 
@@ -830,6 +945,7 @@ export type GameVersionCreateWithoutSkillsInput = {
   game: Prisma.GameCreateNestedOneWithoutVersionsInput
   equipments?: Prisma.EquipmentCreateNestedManyWithoutVersionInput
   equipmentSets?: Prisma.EquipmentSetCreateNestedManyWithoutVersionInput
+  effectDefinitions?: Prisma.EffectDefinitionCreateNestedManyWithoutVersionInput
   builds?: Prisma.BuildCreateNestedManyWithoutVersionInput
 }
 
@@ -846,6 +962,7 @@ export type GameVersionUncheckedCreateWithoutSkillsInput = {
   updatedAt?: Date | string
   equipments?: Prisma.EquipmentUncheckedCreateNestedManyWithoutVersionInput
   equipmentSets?: Prisma.EquipmentSetUncheckedCreateNestedManyWithoutVersionInput
+  effectDefinitions?: Prisma.EffectDefinitionUncheckedCreateNestedManyWithoutVersionInput
   builds?: Prisma.BuildUncheckedCreateNestedManyWithoutVersionInput
 }
 
@@ -878,6 +995,7 @@ export type GameVersionUpdateWithoutSkillsInput = {
   game?: Prisma.GameUpdateOneRequiredWithoutVersionsNestedInput
   equipments?: Prisma.EquipmentUpdateManyWithoutVersionNestedInput
   equipmentSets?: Prisma.EquipmentSetUpdateManyWithoutVersionNestedInput
+  effectDefinitions?: Prisma.EffectDefinitionUpdateManyWithoutVersionNestedInput
   builds?: Prisma.BuildUpdateManyWithoutVersionNestedInput
 }
 
@@ -894,6 +1012,7 @@ export type GameVersionUncheckedUpdateWithoutSkillsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   equipments?: Prisma.EquipmentUncheckedUpdateManyWithoutVersionNestedInput
   equipmentSets?: Prisma.EquipmentSetUncheckedUpdateManyWithoutVersionNestedInput
+  effectDefinitions?: Prisma.EffectDefinitionUncheckedUpdateManyWithoutVersionNestedInput
   builds?: Prisma.BuildUncheckedUpdateManyWithoutVersionNestedInput
 }
 
@@ -911,6 +1030,7 @@ export type GameVersionCreateWithoutBuildsInput = {
   equipments?: Prisma.EquipmentCreateNestedManyWithoutVersionInput
   equipmentSets?: Prisma.EquipmentSetCreateNestedManyWithoutVersionInput
   skills?: Prisma.SkillCreateNestedManyWithoutVersionInput
+  effectDefinitions?: Prisma.EffectDefinitionCreateNestedManyWithoutVersionInput
 }
 
 export type GameVersionUncheckedCreateWithoutBuildsInput = {
@@ -927,6 +1047,7 @@ export type GameVersionUncheckedCreateWithoutBuildsInput = {
   equipments?: Prisma.EquipmentUncheckedCreateNestedManyWithoutVersionInput
   equipmentSets?: Prisma.EquipmentSetUncheckedCreateNestedManyWithoutVersionInput
   skills?: Prisma.SkillUncheckedCreateNestedManyWithoutVersionInput
+  effectDefinitions?: Prisma.EffectDefinitionUncheckedCreateNestedManyWithoutVersionInput
 }
 
 export type GameVersionCreateOrConnectWithoutBuildsInput = {
@@ -959,6 +1080,7 @@ export type GameVersionUpdateWithoutBuildsInput = {
   equipments?: Prisma.EquipmentUpdateManyWithoutVersionNestedInput
   equipmentSets?: Prisma.EquipmentSetUpdateManyWithoutVersionNestedInput
   skills?: Prisma.SkillUpdateManyWithoutVersionNestedInput
+  effectDefinitions?: Prisma.EffectDefinitionUpdateManyWithoutVersionNestedInput
 }
 
 export type GameVersionUncheckedUpdateWithoutBuildsInput = {
@@ -975,6 +1097,7 @@ export type GameVersionUncheckedUpdateWithoutBuildsInput = {
   equipments?: Prisma.EquipmentUncheckedUpdateManyWithoutVersionNestedInput
   equipmentSets?: Prisma.EquipmentSetUncheckedUpdateManyWithoutVersionNestedInput
   skills?: Prisma.SkillUncheckedUpdateManyWithoutVersionNestedInput
+  effectDefinitions?: Prisma.EffectDefinitionUncheckedUpdateManyWithoutVersionNestedInput
 }
 
 export type GameVersionCreateManyGameInput = {
@@ -1002,6 +1125,7 @@ export type GameVersionUpdateWithoutGameInput = {
   equipments?: Prisma.EquipmentUpdateManyWithoutVersionNestedInput
   equipmentSets?: Prisma.EquipmentSetUpdateManyWithoutVersionNestedInput
   skills?: Prisma.SkillUpdateManyWithoutVersionNestedInput
+  effectDefinitions?: Prisma.EffectDefinitionUpdateManyWithoutVersionNestedInput
   builds?: Prisma.BuildUpdateManyWithoutVersionNestedInput
 }
 
@@ -1018,6 +1142,7 @@ export type GameVersionUncheckedUpdateWithoutGameInput = {
   equipments?: Prisma.EquipmentUncheckedUpdateManyWithoutVersionNestedInput
   equipmentSets?: Prisma.EquipmentSetUncheckedUpdateManyWithoutVersionNestedInput
   skills?: Prisma.SkillUncheckedUpdateManyWithoutVersionNestedInput
+  effectDefinitions?: Prisma.EffectDefinitionUncheckedUpdateManyWithoutVersionNestedInput
   builds?: Prisma.BuildUncheckedUpdateManyWithoutVersionNestedInput
 }
 
@@ -1042,6 +1167,7 @@ export type GameVersionCountOutputType = {
   equipments: number
   equipmentSets: number
   skills: number
+  effectDefinitions: number
   builds: number
 }
 
@@ -1049,6 +1175,7 @@ export type GameVersionCountOutputTypeSelect<ExtArgs extends runtime.Types.Exten
   equipments?: boolean | GameVersionCountOutputTypeCountEquipmentsArgs
   equipmentSets?: boolean | GameVersionCountOutputTypeCountEquipmentSetsArgs
   skills?: boolean | GameVersionCountOutputTypeCountSkillsArgs
+  effectDefinitions?: boolean | GameVersionCountOutputTypeCountEffectDefinitionsArgs
   builds?: boolean | GameVersionCountOutputTypeCountBuildsArgs
 }
 
@@ -1086,6 +1213,13 @@ export type GameVersionCountOutputTypeCountSkillsArgs<ExtArgs extends runtime.Ty
 /**
  * GameVersionCountOutputType without action
  */
+export type GameVersionCountOutputTypeCountEffectDefinitionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.EffectDefinitionWhereInput
+}
+
+/**
+ * GameVersionCountOutputType without action
+ */
 export type GameVersionCountOutputTypeCountBuildsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.BuildWhereInput
 }
@@ -1106,6 +1240,7 @@ export type GameVersionSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   equipments?: boolean | Prisma.GameVersion$equipmentsArgs<ExtArgs>
   equipmentSets?: boolean | Prisma.GameVersion$equipmentSetsArgs<ExtArgs>
   skills?: boolean | Prisma.GameVersion$skillsArgs<ExtArgs>
+  effectDefinitions?: boolean | Prisma.GameVersion$effectDefinitionsArgs<ExtArgs>
   builds?: boolean | Prisma.GameVersion$buildsArgs<ExtArgs>
   _count?: boolean | Prisma.GameVersionCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["gameVersion"]>
@@ -1131,6 +1266,7 @@ export type GameVersionInclude<ExtArgs extends runtime.Types.Extensions.Internal
   equipments?: boolean | Prisma.GameVersion$equipmentsArgs<ExtArgs>
   equipmentSets?: boolean | Prisma.GameVersion$equipmentSetsArgs<ExtArgs>
   skills?: boolean | Prisma.GameVersion$skillsArgs<ExtArgs>
+  effectDefinitions?: boolean | Prisma.GameVersion$effectDefinitionsArgs<ExtArgs>
   builds?: boolean | Prisma.GameVersion$buildsArgs<ExtArgs>
   _count?: boolean | Prisma.GameVersionCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -1142,6 +1278,7 @@ export type $GameVersionPayload<ExtArgs extends runtime.Types.Extensions.Interna
     equipments: Prisma.$EquipmentPayload<ExtArgs>[]
     equipmentSets: Prisma.$EquipmentSetPayload<ExtArgs>[]
     skills: Prisma.$SkillPayload<ExtArgs>[]
+    effectDefinitions: Prisma.$EffectDefinitionPayload<ExtArgs>[]
     builds: Prisma.$BuildPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -1499,6 +1636,7 @@ export interface Prisma__GameVersionClient<T, Null = never, ExtArgs extends runt
   equipments<T extends Prisma.GameVersion$equipmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.GameVersion$equipmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EquipmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   equipmentSets<T extends Prisma.GameVersion$equipmentSetsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.GameVersion$equipmentSetsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EquipmentSetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   skills<T extends Prisma.GameVersion$skillsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.GameVersion$skillsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SkillPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  effectDefinitions<T extends Prisma.GameVersion$effectDefinitionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.GameVersion$effectDefinitionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EffectDefinitionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   builds<T extends Prisma.GameVersion$buildsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.GameVersion$buildsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BuildPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1956,6 +2094,30 @@ export type GameVersion$skillsArgs<ExtArgs extends runtime.Types.Extensions.Inte
   take?: number
   skip?: number
   distinct?: Prisma.SkillScalarFieldEnum | Prisma.SkillScalarFieldEnum[]
+}
+
+/**
+ * GameVersion.effectDefinitions
+ */
+export type GameVersion$effectDefinitionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the EffectDefinition
+   */
+  select?: Prisma.EffectDefinitionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the EffectDefinition
+   */
+  omit?: Prisma.EffectDefinitionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EffectDefinitionInclude<ExtArgs> | null
+  where?: Prisma.EffectDefinitionWhereInput
+  orderBy?: Prisma.EffectDefinitionOrderByWithRelationInput | Prisma.EffectDefinitionOrderByWithRelationInput[]
+  cursor?: Prisma.EffectDefinitionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.EffectDefinitionScalarFieldEnum | Prisma.EffectDefinitionScalarFieldEnum[]
 }
 
 /**

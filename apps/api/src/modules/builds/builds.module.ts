@@ -7,6 +7,7 @@ import { BuildRevisionService } from './build-revision.service.js';
 import { BuildCompareService } from './build-compare.service.js';
 import { EngineModule } from '../engine/engine.module.js';
 import { BuildCalculationService } from './build-calculation.service.js';
+import { BuildDataAdapter } from './adapters/build-data.adapter.js';
 
 @Module({
   imports: [EngineModule],
@@ -17,6 +18,7 @@ import { BuildCalculationService } from './build-calculation.service.js';
     BuildRevisionService,
     BuildCompareService,
     BuildCalculationService,
+    BuildDataAdapter,
   ],
 })
 export class BuildsModule {}

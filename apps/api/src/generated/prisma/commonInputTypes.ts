@@ -197,6 +197,17 @@ export type IntFilter<$PrismaModel = never> = {
   not?: Prisma.NestedIntFilter<$PrismaModel> | number
 }
 
+export type IntNullableFilter<$PrismaModel = never> = {
+  equals?: number | Prisma.IntFieldRefInput<$PrismaModel> | null
+  in?: number[] | null
+  notIn?: number[] | null
+  lt?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  lte?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  gt?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  gte?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedIntNullableFilter<$PrismaModel> | number | null
+}
+
 export type EnumEquipmentCategoryWithAggregatesFilter<$PrismaModel = never> = {
   equals?: $Enums.EquipmentCategory | Prisma.EnumEquipmentCategoryFieldRefInput<$PrismaModel>
   in?: $Enums.EquipmentCategory[]
@@ -243,17 +254,6 @@ export type IntWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedIntFilter<$PrismaModel>
 }
 
-export type IntNullableFilter<$PrismaModel = never> = {
-  equals?: number | Prisma.IntFieldRefInput<$PrismaModel> | null
-  in?: number[] | null
-  notIn?: number[] | null
-  lt?: number | Prisma.IntFieldRefInput<$PrismaModel>
-  lte?: number | Prisma.IntFieldRefInput<$PrismaModel>
-  gt?: number | Prisma.IntFieldRefInput<$PrismaModel>
-  gte?: number | Prisma.IntFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedIntNullableFilter<$PrismaModel> | number | null
-}
-
 export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
   equals?: number | Prisma.IntFieldRefInput<$PrismaModel> | null
   in?: number[] | null
@@ -268,6 +268,23 @@ export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
   _sum?: Prisma.NestedIntNullableFilter<$PrismaModel>
   _min?: Prisma.NestedIntNullableFilter<$PrismaModel>
   _max?: Prisma.NestedIntNullableFilter<$PrismaModel>
+}
+
+export type EnumEquipmentAffixTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.EquipmentAffixType | Prisma.EnumEquipmentAffixTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.EquipmentAffixType[]
+  notIn?: $Enums.EquipmentAffixType[]
+  not?: Prisma.NestedEnumEquipmentAffixTypeFilter<$PrismaModel> | $Enums.EquipmentAffixType
+}
+
+export type EnumEquipmentAffixTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.EquipmentAffixType | Prisma.EnumEquipmentAffixTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.EquipmentAffixType[]
+  notIn?: $Enums.EquipmentAffixType[]
+  not?: Prisma.NestedEnumEquipmentAffixTypeWithAggregatesFilter<$PrismaModel> | $Enums.EquipmentAffixType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumEquipmentAffixTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumEquipmentAffixTypeFilter<$PrismaModel>
 }
 
 export type EnumBuildStatusFilter<$PrismaModel = never> = {
@@ -609,6 +626,23 @@ export type NestedFloatNullableFilter<$PrismaModel = never> = {
   gt?: number | Prisma.FloatFieldRefInput<$PrismaModel>
   gte?: number | Prisma.FloatFieldRefInput<$PrismaModel>
   not?: Prisma.NestedFloatNullableFilter<$PrismaModel> | number | null
+}
+
+export type NestedEnumEquipmentAffixTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.EquipmentAffixType | Prisma.EnumEquipmentAffixTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.EquipmentAffixType[]
+  notIn?: $Enums.EquipmentAffixType[]
+  not?: Prisma.NestedEnumEquipmentAffixTypeFilter<$PrismaModel> | $Enums.EquipmentAffixType
+}
+
+export type NestedEnumEquipmentAffixTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.EquipmentAffixType | Prisma.EnumEquipmentAffixTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.EquipmentAffixType[]
+  notIn?: $Enums.EquipmentAffixType[]
+  not?: Prisma.NestedEnumEquipmentAffixTypeWithAggregatesFilter<$PrismaModel> | $Enums.EquipmentAffixType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumEquipmentAffixTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumEquipmentAffixTypeFilter<$PrismaModel>
 }
 
 export type NestedEnumBuildStatusFilter<$PrismaModel = never> = {

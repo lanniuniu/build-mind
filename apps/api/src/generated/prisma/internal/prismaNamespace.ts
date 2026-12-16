@@ -399,7 +399,9 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 export const ModelName = {
   Game: 'Game',
   GameVersion: 'GameVersion',
+  EffectDefinition: 'EffectDefinition',
   Equipment: 'Equipment',
+  EquipmentScaling: 'EquipmentScaling',
   EquipmentStat: 'EquipmentStat',
   EquipmentAffix: 'EquipmentAffix',
   EquipmentSet: 'EquipmentSet',
@@ -426,7 +428,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "game" | "gameVersion" | "equipment" | "equipmentStat" | "equipmentAffix" | "equipmentSet" | "equipmentSetBonus" | "skill" | "skillEffect" | "skillPrerequisite" | "build" | "buildEquipment" | "buildSkill" | "buildRevision"
+    modelProps: "game" | "gameVersion" | "effectDefinition" | "equipment" | "equipmentScaling" | "equipmentStat" | "equipmentAffix" | "equipmentSet" | "equipmentSetBonus" | "skill" | "skillEffect" | "skillPrerequisite" | "build" | "buildEquipment" | "buildSkill" | "buildRevision"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -562,6 +564,72 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    EffectDefinition: {
+      payload: Prisma.$EffectDefinitionPayload<ExtArgs>
+      fields: Prisma.EffectDefinitionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.EffectDefinitionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EffectDefinitionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.EffectDefinitionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EffectDefinitionPayload>
+        }
+        findFirst: {
+          args: Prisma.EffectDefinitionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EffectDefinitionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.EffectDefinitionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EffectDefinitionPayload>
+        }
+        findMany: {
+          args: Prisma.EffectDefinitionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EffectDefinitionPayload>[]
+        }
+        create: {
+          args: Prisma.EffectDefinitionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EffectDefinitionPayload>
+        }
+        createMany: {
+          args: Prisma.EffectDefinitionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.EffectDefinitionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EffectDefinitionPayload>
+        }
+        update: {
+          args: Prisma.EffectDefinitionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EffectDefinitionPayload>
+        }
+        deleteMany: {
+          args: Prisma.EffectDefinitionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.EffectDefinitionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.EffectDefinitionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EffectDefinitionPayload>
+        }
+        aggregate: {
+          args: Prisma.EffectDefinitionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateEffectDefinition>
+        }
+        groupBy: {
+          args: Prisma.EffectDefinitionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.EffectDefinitionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.EffectDefinitionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.EffectDefinitionCountAggregateOutputType> | number
+        }
+      }
+    }
     Equipment: {
       payload: Prisma.$EquipmentPayload<ExtArgs>
       fields: Prisma.EquipmentFieldRefs
@@ -625,6 +693,72 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.EquipmentCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.EquipmentCountAggregateOutputType> | number
+        }
+      }
+    }
+    EquipmentScaling: {
+      payload: Prisma.$EquipmentScalingPayload<ExtArgs>
+      fields: Prisma.EquipmentScalingFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.EquipmentScalingFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EquipmentScalingPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.EquipmentScalingFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EquipmentScalingPayload>
+        }
+        findFirst: {
+          args: Prisma.EquipmentScalingFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EquipmentScalingPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.EquipmentScalingFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EquipmentScalingPayload>
+        }
+        findMany: {
+          args: Prisma.EquipmentScalingFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EquipmentScalingPayload>[]
+        }
+        create: {
+          args: Prisma.EquipmentScalingCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EquipmentScalingPayload>
+        }
+        createMany: {
+          args: Prisma.EquipmentScalingCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.EquipmentScalingDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EquipmentScalingPayload>
+        }
+        update: {
+          args: Prisma.EquipmentScalingUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EquipmentScalingPayload>
+        }
+        deleteMany: {
+          args: Prisma.EquipmentScalingDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.EquipmentScalingUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.EquipmentScalingUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EquipmentScalingPayload>
+        }
+        aggregate: {
+          args: Prisma.EquipmentScalingAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateEquipmentScaling>
+        }
+        groupBy: {
+          args: Prisma.EquipmentScalingGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.EquipmentScalingGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.EquipmentScalingCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.EquipmentScalingCountAggregateOutputType> | number
         }
       }
     }
@@ -1421,6 +1555,22 @@ export const GameVersionScalarFieldEnum = {
 export type GameVersionScalarFieldEnum = (typeof GameVersionScalarFieldEnum)[keyof typeof GameVersionScalarFieldEnum]
 
 
+export const EffectDefinitionScalarFieldEnum = {
+  id: 'id',
+  gameVersionId: 'gameVersionId',
+  code: 'code',
+  name: 'name',
+  category: 'category',
+  description: 'description',
+  source: 'source',
+  verified: 'verified',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type EffectDefinitionScalarFieldEnum = (typeof EffectDefinitionScalarFieldEnum)[keyof typeof EffectDefinitionScalarFieldEnum]
+
+
 export const EquipmentScalarFieldEnum = {
   id: 'id',
   name: 'name',
@@ -1433,12 +1583,25 @@ export const EquipmentScalarFieldEnum = {
   gameVersionId: 'gameVersionId',
   source: 'source',
   verified: 'verified',
+  breakValue: 'breakValue',
+  blockValue: 'blockValue',
   setId: 'setId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type EquipmentScalarFieldEnum = (typeof EquipmentScalarFieldEnum)[keyof typeof EquipmentScalarFieldEnum]
+
+
+export const EquipmentScalingScalarFieldEnum = {
+  id: 'id',
+  equipmentId: 'equipmentId',
+  attribute: 'attribute',
+  grade: 'grade',
+  sortOrder: 'sortOrder'
+} as const
+
+export type EquipmentScalingScalarFieldEnum = (typeof EquipmentScalingScalarFieldEnum)[keyof typeof EquipmentScalingScalarFieldEnum]
 
 
 export const EquipmentStatScalarFieldEnum = {
@@ -1458,6 +1621,8 @@ export const EquipmentAffixScalarFieldEnum = {
   name: 'name',
   description: 'description',
   value: 'value',
+  type: 'type',
+  effectDefinitionId: 'effectDefinitionId',
   sortOrder: 'sortOrder'
 } as const
 
@@ -1481,7 +1646,8 @@ export const EquipmentSetBonusScalarFieldEnum = {
   setId: 'setId',
   requiredCount: 'requiredCount',
   name: 'name',
-  description: 'description'
+  description: 'description',
+  effectDefinitionId: 'effectDefinitionId'
 } as const
 
 export type EquipmentSetBonusScalarFieldEnum = (typeof EquipmentSetBonusScalarFieldEnum)[keyof typeof EquipmentSetBonusScalarFieldEnum]
@@ -1516,6 +1682,7 @@ export const SkillEffectScalarFieldEnum = {
   condition: 'condition',
   description: 'description',
   level: 'level',
+  effectDefinitionId: 'effectDefinitionId',
   sortOrder: 'sortOrder',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -1633,6 +1800,19 @@ export const GameVersionOrderByRelevanceFieldEnum = {
 export type GameVersionOrderByRelevanceFieldEnum = (typeof GameVersionOrderByRelevanceFieldEnum)[keyof typeof GameVersionOrderByRelevanceFieldEnum]
 
 
+export const EffectDefinitionOrderByRelevanceFieldEnum = {
+  id: 'id',
+  gameVersionId: 'gameVersionId',
+  code: 'code',
+  name: 'name',
+  category: 'category',
+  description: 'description',
+  source: 'source'
+} as const
+
+export type EffectDefinitionOrderByRelevanceFieldEnum = (typeof EffectDefinitionOrderByRelevanceFieldEnum)[keyof typeof EffectDefinitionOrderByRelevanceFieldEnum]
+
+
 export const EquipmentOrderByRelevanceFieldEnum = {
   id: 'id',
   name: 'name',
@@ -1644,6 +1824,16 @@ export const EquipmentOrderByRelevanceFieldEnum = {
 } as const
 
 export type EquipmentOrderByRelevanceFieldEnum = (typeof EquipmentOrderByRelevanceFieldEnum)[keyof typeof EquipmentOrderByRelevanceFieldEnum]
+
+
+export const EquipmentScalingOrderByRelevanceFieldEnum = {
+  id: 'id',
+  equipmentId: 'equipmentId',
+  attribute: 'attribute',
+  grade: 'grade'
+} as const
+
+export type EquipmentScalingOrderByRelevanceFieldEnum = (typeof EquipmentScalingOrderByRelevanceFieldEnum)[keyof typeof EquipmentScalingOrderByRelevanceFieldEnum]
 
 
 export const EquipmentStatOrderByRelevanceFieldEnum = {
@@ -1661,7 +1851,8 @@ export const EquipmentAffixOrderByRelevanceFieldEnum = {
   equipmentId: 'equipmentId',
   name: 'name',
   description: 'description',
-  value: 'value'
+  value: 'value',
+  effectDefinitionId: 'effectDefinitionId'
 } as const
 
 export type EquipmentAffixOrderByRelevanceFieldEnum = (typeof EquipmentAffixOrderByRelevanceFieldEnum)[keyof typeof EquipmentAffixOrderByRelevanceFieldEnum]
@@ -1681,7 +1872,8 @@ export const EquipmentSetBonusOrderByRelevanceFieldEnum = {
   id: 'id',
   setId: 'setId',
   name: 'name',
-  description: 'description'
+  description: 'description',
+  effectDefinitionId: 'effectDefinitionId'
 } as const
 
 export type EquipmentSetBonusOrderByRelevanceFieldEnum = (typeof EquipmentSetBonusOrderByRelevanceFieldEnum)[keyof typeof EquipmentSetBonusOrderByRelevanceFieldEnum]
@@ -1710,7 +1902,8 @@ export const SkillEffectOrderByRelevanceFieldEnum = {
   value: 'value',
   unit: 'unit',
   condition: 'condition',
-  description: 'description'
+  description: 'description',
+  effectDefinitionId: 'effectDefinitionId'
 } as const
 
 export type SkillEffectOrderByRelevanceFieldEnum = (typeof SkillEffectOrderByRelevanceFieldEnum)[keyof typeof SkillEffectOrderByRelevanceFieldEnum]
@@ -1841,6 +2034,13 @@ export type EnumEquipmentRarityFieldRefInput<$PrismaModel> = FieldRefInputType<$
  * Reference to a field of type 'Int'
  */
 export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
+    
+
+
+/**
+ * Reference to a field of type 'EquipmentAffixType'
+ */
+export type EnumEquipmentAffixTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EquipmentAffixType'>
     
 
 
@@ -2024,7 +2224,9 @@ export type PrismaClientOptions = PrismaClientOptionsWithAccelerateUrl | PrismaC
 export type GlobalOmitConfig = {
   game?: Prisma.GameOmit
   gameVersion?: Prisma.GameVersionOmit
+  effectDefinition?: Prisma.EffectDefinitionOmit
   equipment?: Prisma.EquipmentOmit
+  equipmentScaling?: Prisma.EquipmentScalingOmit
   equipmentStat?: Prisma.EquipmentStatOmit
   equipmentAffix?: Prisma.EquipmentAffixOmit
   equipmentSet?: Prisma.EquipmentSetOmit

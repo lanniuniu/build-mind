@@ -28,10 +28,20 @@ export type Game = Prisma.GameModel
  */
 export type GameVersion = Prisma.GameVersionModel
 /**
+ * Model EffectDefinition
+ * 
+ */
+export type EffectDefinition = Prisma.EffectDefinitionModel
+/**
  * Model Equipment
  * 
  */
 export type Equipment = Prisma.EquipmentModel
+/**
+ * Model EquipmentScaling
+ * 
+ */
+export type EquipmentScaling = Prisma.EquipmentScalingModel
 /**
  * Model EquipmentStat
  * 
