@@ -1,0 +1,89 @@
+
+@baseUrl = http://localhost:4000/api/v1
+@gameId = game-nioh-3
+@versionId = cmxid13ei0000efmxqlhd70q2
+
+### 创建套装：太平先驱
+POST {{baseUrl}}/games/{{gameId}}/versions/{{versionId}}/equipment-sets
+Content-Type: application/json
+
+{
+  "name": "太平先驱",
+  "description": "楚叶矢之剑对应的套装效果",
+  "bonuses": [
+    {
+      "requiredCount": 2,
+      "name": "获得武功",
+      "description": "获得武功 +4.2%"
+    },
+    {
+      "requiredCount": 3,
+      "name": "承受伤害增加灵力",
+      "description": "承受伤害增加灵力 C-"
+    },
+    {
+      "requiredCount": 4,
+      "name": "防御反映（心）",
+      "description": "防御反映（心）C"
+    },
+    {
+      "requiredCount": 5,
+      "name": "双灵庇佑",
+      "description": "允许同时获得两种风格守护灵特殊效果"
+    },
+    {
+      "requiredCount": 6,
+      "name": "反映变化（忍者）",
+      "description": "使用忍者风格装备近战武器的参考能力值，变更为武士风格装备参考能力值"
+    }
+  ]
+}
+
+### 查询套装列表
+GET {{baseUrl}}/games/{{gameId}}/versions/{{versionId}}/equipment-sets
+
+### 按名称查询
+GET {{baseUrl}}/games/{{gameId}}/versions/{{versionId}}/equipment-sets?keyword=太平
+
+### 查询套装详情
+@setId = cmxpy6icp0000ukmxauf4ecyw
+
+GET {{baseUrl}}/games/{{gameId}}/versions/{{versionId}}/equipment-sets/{{setId}}
+
+### 修改套装名称
+PATCH {{baseUrl}}/games/{{gameId}}/versions/{{versionId}}/equipment-sets/{{setId}}
+Content-Type: application/json
+
+{
+  "name": "太平先驱·测试"
+}
+
+### 替换套装效果
+PATCH {{baseUrl}}/games/{{gameId}}/versions/{{versionId}}/equipment-sets/{{setId}}
+Content-Type: application/json
+
+{
+  "bonuses": [
+    {
+      "requiredCount": 2,
+      "name": "获得武功",
+      "description": "获得武功 +4.2%"
+    },
+    {
+      "requiredCount": 3,
+      "name": "承受伤害增加灵力",
+      "description": "承受伤害增加灵力 C-"
+    }
+  ]
+}
+
+### 清空套装效果
+PATCH {{baseUrl}}/games/{{gameId}}/versions/{{versionId}}/equipment-sets/{{setId}}
+Content-Type: application/json
+
+{
+  "bonuses": []
+}
+
+### 删除套装
+DELETE {{baseUrl}}/games/{{gameId}}/versions/{{versionId}}/equipment-sets/{{setId}}

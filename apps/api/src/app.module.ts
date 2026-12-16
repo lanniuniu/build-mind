@@ -9,6 +9,8 @@ import { GameVersionModule } from './modules/game-version/game-version.module.js
 import { SkillsModule } from './modules/skill/skill.module.js';
 import { BuildsModule } from './modules/builds/builds.module.js';
 import { EffectDefinitionsModule } from './modules/effect-definitions/effect-definitions.module.js';
+import { EquipmentSetsModule } from './modules/equipment-sets/equipment-sets.module.js';
+import { GameDataImportModule } from './modules/game-data-import/game-data-import.module.js';
 
 @Module({
   imports: [
@@ -22,6 +24,8 @@ import { EffectDefinitionsModule } from './modules/effect-definitions/effect-def
     SkillsModule,
     BuildsModule,
     EffectDefinitionsModule,
+    EquipmentSetsModule,
+    GameDataImportModule,
   ],
   controllers: [AppController],
   providers: [AppService],

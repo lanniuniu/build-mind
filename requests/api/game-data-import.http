@@ -1,0 +1,188 @@
+
+@baseUrl = http://localhost:4000/api/v1
+@gameId = game-nioh-3
+@versionId = cmxid13ei0000efmxqlhd70q2
+
+### ==========================================
+### 1. Preview：预览批量导入
+### ==========================================
+
+POST {{baseUrl}}/games/{{gameId}}/versions/{{versionId}}/imports/equipment/preview
+Content-Type: application/json
+
+{
+  "source": "BuildMind 本地测试数据",
+  "sets": [
+    {
+      "name": "BuildMind 测试套装",
+      "description": "用于测试批量导入功能",
+      "bonuses": [
+        {
+          "requiredCount": 2,
+          "name": "测试效果",
+          "description": "装备两件时触发的测试效果",
+          "effectDefinitionCode": "close_range_damage"
+        },
+        {
+          "requiredCount": 3,
+          "name": "测试效果二",
+          "description": "装备三件时触发的测试效果"
+        }
+      ]
+    }
+  ],
+  "equipments": [
+    {
+      "name": "BuildMind 测试太刀",
+      "category": "weapon",
+      "slot": "sword",
+      "rarity": "legendary",
+      "level": 1,
+      "description": "用于测试批量导入",
+      "breakValue": 69,
+      "blockValue": 38,
+      "setName": "BuildMind 测试套装",
+      "verified": false,
+      "stats": [
+        {
+          "name": "攻击力",
+          "value": "250"
+        }
+      ],
+      "scalings": [
+        {
+          "attribute": "心",
+          "grade": "A"
+        },
+        {
+          "attribute": "武",
+          "grade": "B+"
+        }
+      ],
+      "affixes": [
+        {
+          "name": "近距离伤害",
+          "value": "+4.2%",
+          "type": "innate",
+          "effectDefinitionCode": "close_range_damage"
+        }
+      ]
+    },
+    {
+      "name": "BuildMind 测试头盔",
+      "category": "armor",
+      "slot": "helmet",
+      "rarity": "legendary",
+      "level": 1,
+      "setName": "BuildMind 测试套装",
+      "verified": false,
+      "stats": [],
+      "scalings": [],
+      "affixes": []
+    }
+  ]
+}
+
+### ==========================================
+### 2. Import：正式批量导入
+### ==========================================
+
+POST {{baseUrl}}/games/{{gameId}}/versions/{{versionId}}/imports/equipment
+Content-Type: application/json
+
+{
+  "source": "BuildMind 本地测试数据",
+  "sets": [
+    {
+      "name": "BuildMind 测试套装",
+      "description": "用于测试批量导入功能",
+      "bonuses": [
+        {
+          "requiredCount": 2,
+          "name": "测试效果",
+          "description": "装备两件时触发的测试效果",
+          "effectDefinitionCode": "close_range_damage"
+        },
+        {
+          "requiredCount": 3,
+          "name": "测试效果二",
+          "description": "装备三件时触发的测试效果"
+        }
+      ]
+    }
+  ],
+  "equipments": [
+    {
+      "name": "BuildMind 测试太刀",
+      "category": "weapon",
+      "slot": "sword",
+      "rarity": "legendary",
+      "level": 1,
+      "description": "用于测试批量导入",
+      "breakValue": 69,
+      "blockValue": 38,
+      "setName": "BuildMind 测试套装",
+      "verified": false,
+      "stats": [
+        {
+          "name": "攻击力",
+          "value": "250"
+        }
+      ],
+      "scalings": [
+        {
+          "attribute": "心",
+          "grade": "A"
+        },
+        {
+          "attribute": "武",
+          "grade": "B+"
+        }
+      ],
+      "affixes": [
+        {
+          "name": "近距离伤害",
+          "value": "+4.2%",
+          "type": "innate",
+          "effectDefinitionCode": "close_range_damage"
+        }
+      ]
+    },
+    {
+      "name": "BuildMind 测试头盔",
+      "category": "armor",
+      "slot": "helmet",
+      "rarity": "legendary",
+      "level": 1,
+      "setName": "BuildMind 测试套装",
+      "verified": false,
+      "stats": [],
+      "scalings": [],
+      "affixes": []
+    }
+  ]
+}
+
+### ==========================================
+### 3. Import Again：重复导入测试
+### ==========================================
+
+POST {{baseUrl}}/games/{{gameId}}/versions/{{versionId}}/imports/equipment
+Content-Type: application/json
+
+{
+  "sets": [
+    {
+      "name": "BuildMind 测试套装",
+      "description": "重复导入测试"
+    }
+  ],
+  "equipments": [
+    {
+      "name": "BuildMind 测试太刀",
+      "category": "weapon",
+      "slot": "sword",
+      "rarity": "legendary"
+    }
+  ]
+}
