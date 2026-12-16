@@ -214,7 +214,7 @@ model EquipmentAffix {
   type EquipmentAffixType @default(innate)
 
   // 关联统一效果定义
-  effectDefinitionId String? @db.VarChar(30)
+  effectDefinitionId String?           @db.VarChar(30)
   effectDefinition   EffectDefinition? @relation(fields: [effectDefinitionId], references: [id], onDelete: SetNull)
 
   sortOrder Int @default(0)
@@ -250,7 +250,7 @@ model EquipmentSetBonus {
   requiredCount      Int
   name               String            @db.VarChar(100)
   description        String            @db.Text
-  effectDefinitionId String? @db.VarChar(30)
+  effectDefinitionId String?           @db.VarChar(30)
   effectDefinition   EffectDefinition? @relation(fields: [effectDefinitionId], references: [id], onDelete: SetNull)
   set                EquipmentSet      @relation(fields: [setId], references: [id], onDelete: Cascade)
 
@@ -325,7 +325,7 @@ model SkillEffect {
   // 对应技能等级，为 null 表示所有等级适用
   level Int?
 
-  effectDefinitionId String? @db.VarChar(30)
+  effectDefinitionId String?           @db.VarChar(30)
   effectDefinition   EffectDefinition? @relation(fields: [effectDefinitionId], references: [id], onDelete: SetNull)
 
   sortOrder Int @default(0)

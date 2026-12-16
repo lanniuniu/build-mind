@@ -1,0 +1,108 @@
+
+@baseUrl = http://localhost:4000/api/v1
+@gameId = game-nioh-3
+@versionId = cmxid13ei0000efmxqlhd70q2
+
+### 创建武器：试作太刀
+POST {{baseUrl}}/games/{{gameId}}/versions/{{versionId}}/equipment
+Content-Type: application/json
+
+{
+  "name": "试作太刀",
+  "category": "weapon",
+  "slot": "sword",
+  "rarity": "legendary",
+  "level": 1,
+  "breakValue": 50,
+  "blockValue": 28,
+  "source": "仁王3游戏数据",
+  "verified": false,
+  "scalings": [
+    {
+      "attribute": "心",
+      "grade": "B+",
+      "sortOrder": 0
+    },
+    {
+      "attribute": "武",
+      "grade": "C",
+      "sortOrder": 1
+    },
+    {
+      "attribute": "智",
+      "grade": "D+",
+      "sortOrder": 2
+    }
+  ],
+  "stats": [
+    {
+      "name": "攻击力",
+      "value": "250",
+      "sortOrder": 0
+    }
+  ],
+  "affixes": [
+    {
+      "name": "近距离伤害",
+      "value": "10%",
+      "type": "innate",
+      "sortOrder": 0
+    },
+    {
+      "name": "武技伤害",
+      "value": "15%",
+      "type": "innate",
+      "sortOrder": 1
+    }
+  ]
+}
+
+### 查询装备列表
+GET {{baseUrl}}/games/{{gameId}}/versions/{{versionId}}/equipment
+
+### 查询装备详情
+@equipmentId = cmxpxu9oy0000ammxn79oyq97
+
+GET {{baseUrl}}/games/{{gameId}}/versions/{{versionId}}/equipment/{{equipmentId}}
+
+### 修改装备基础信息
+PATCH {{baseUrl}}/games/{{gameId}}/versions/{{versionId}}/equipment/{{equipmentId}}
+Content-Type: application/json
+
+{
+  "name": "试作太刀·改",
+  "breakValue": 55,
+  "verified": true
+}
+
+### 替换装备词条
+PATCH {{baseUrl}}/games/{{gameId}}/versions/{{versionId}}/equipment/{{equipmentId}}
+Content-Type: application/json
+
+{
+  "affixes": [
+    {
+      "name": "近距离攻击伤害",
+      "value": "10%",
+      "type": "innate",
+      "sortOrder": 0
+    },
+    {
+      "name": "武技伤害",
+      "value": "15%",
+      "type": "fixed",
+      "sortOrder": 1
+    }
+  ]
+}
+
+### 清空装备词条
+PATCH {{baseUrl}}/games/{{gameId}}/versions/{{versionId}}/equipment/{{equipmentId}}
+Content-Type: application/json
+
+{
+  "affixes": []
+}
+
+### 删除装备
+DELETE {{baseUrl}}/games/{{gameId}}/versions/{{versionId}}/equipment/{{equipmentId}}

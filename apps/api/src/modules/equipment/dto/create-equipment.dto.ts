@@ -1,8 +1,13 @@
+import {
+  EquipmentCategory,
+  EquipmentRarity,
+  EquipmentSlot,
+} from '@/src/generated/prisma/client.js';
 import { Type } from 'class-transformer';
 import {
-  ArrayMaxSize,
   IsArray,
-  IsIn,
+  IsBoolean,
+  IsEnum,
   IsInt,
   IsOptional,
   IsString,
@@ -11,59 +16,23 @@ import {
   ValidateNested,
 } from 'class-validator';
 
-import {
-  EQUIPMENT_CATEGORIES,
-  EQUIPMENT_RARITIES,
-  EQUIPMENT_SLOTS,
-} from './query-equipment.dto.js';
-
-export class CreateEquipmentStatDto {
-  @IsString()
-  @MaxLength(100)
-  name!: string;
-
-  @IsString()
-  @MaxLength(100)
-  value!: string;
-
-  @IsOptional()
-  @IsInt()
-  @Min(0)
-  sortOrder?: number;
-}
-
-export class CreateEquipmentAffixDto {
-  @IsString()
-  @MaxLength(100)
-  name!: string;
-
-  @IsString()
-  description!: string;
-
-  @IsOptional()
-  @IsString()
-  @MaxLength(100)
-  value?: string;
-
-  @IsOptional()
-  @IsInt()
-  @Min(0)
-  sortOrder?: number;
-}
+import { EquipmentStatDto } from './nested/equipment-stat.dto.js';
+import { EquipmentScalingDto } from './nested/equipment-scaling.dto.js';
+import { EquipmentAffixDto } from './nested/equipment-affix.dto.js';
 
 export class CreateEquipmentDto {
   @IsString()
   @MaxLength(100)
-  name!: string;
+  name: string;
 
-  @IsIn(EQUIPMENT_CATEGORIES)
-  category!: (typeof EQUIPMENT_CATEGORIES)[number];
+  @IsEnum(EquipmentCategory)
+  category: EquipmentCategory;
 
-  @IsIn(EQUIPMENT_SLOTS)
-  slot!: (typeof EQUIPMENT_SLOTS)[number];
+  @IsEnum(EquipmentSlot)
+  slot: EquipmentSlot;
 
-  @IsIn(EQUIPMENT_RARITIES)
-  rarity!: (typeof EQUIPMENT_RARITIES)[number];
+  @IsEnum(EquipmentRarity)
+  rarity: EquipmentRarity;
 
   @IsOptional()
   @IsInt()
@@ -85,16 +54,38 @@ export class CreateEquipmentDto {
   source?: string;
 
   @IsOptional()
-  @IsArray()
-  @ArrayMaxSize(50)
-  @ValidateNested({ each: true })
-  @Type(() => CreateEquipmentStatDto)
-  stats?: CreateEquipmentStatDto[];
+  @IsBoolean()
+  verified?: boolean;
+
+  @IsOptional()
+  @IsInt()
+  @Min(0)
+  breakValue?: number;
+
+  @IsOptional()
+  @IsInt()
+  @Min(0)
+  blockValue?: number;
+
+  @IsOptional()
+  @IsString()
+  setId?: string;
 
   @IsOptional()
   @IsArray()
-  @ArrayMaxSize(50)
   @ValidateNested({ each: true })
-  @Type(() => CreateEquipmentAffixDto)
-  affixes?: CreateEquipmentAffixDto[];
+  @Type(() => EquipmentStatDto)
+  stats?: EquipmentStatDto[];
+
+  @IsOptional()
+  @IsArray()
+  @ValidateNested({ each: true })
+  @Type(() => EquipmentScalingDto)
+  scalings?: EquipmentScalingDto[];
+
+  @IsOptional()
+  @IsArray()
+  @ValidateNested({ each: true })
+  @Type(() => EquipmentAffixDto)
+  affixes?: EquipmentAffixDto[];
 }

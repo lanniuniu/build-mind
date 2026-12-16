@@ -1,0 +1,72 @@
+@baseUrl = http://localhost:4000/api/v1
+@gameId = game-nioh-3
+@versionId = cmxid13ei0000efmxqlhd70q2
+
+### 创建：近距离攻击伤害
+POST {{baseUrl}}/games/{{gameId}}/versions/{{versionId}}/effect-definitions
+Content-Type: application/json
+
+{
+  "code": "close_range_damage",
+  "name": "近距离攻击伤害",
+  "category": "damage_bonus",
+  "description": "提高近距离攻击造成的伤害",
+  "source": "仁王3游戏数据",
+  "verified": true
+}
+
+### 创建：武技伤害
+POST {{baseUrl}}/games/{{gameId}}/versions/{{versionId}}/effect-definitions
+Content-Type: application/json
+
+{
+  "code": "weapon_skill_damage",
+  "name": "武技伤害",
+  "category": "damage_bonus",
+  "description": "提高武技造成的伤害",
+  "source": "仁王3游戏数据",
+  "verified": true
+}
+
+### 创建：精力恢复速度
+POST {{baseUrl}}/games/{{gameId}}/versions/{{versionId}}/effect-definitions
+Content-Type: application/json
+
+{
+  "code": "stamina_recovery_speed",
+  "name": "精力恢复速度",
+  "category": "stamina",
+  "source": "仁王3游戏数据",
+  "verified": true
+}
+
+### 查询全部
+GET {{baseUrl}}/games/{{gameId}}/versions/{{versionId}}/effect-definitions
+
+### 按关键词查询
+GET {{baseUrl}}/games/{{gameId}}/versions/{{versionId}}/effect-definitions?keyword=伤害
+
+### 按分类查询
+GET {{baseUrl}}/games/{{gameId}}/versions/{{versionId}}/effect-definitions?category=damage_bonus
+
+### 查询已验证数据
+GET {{baseUrl}}/games/{{gameId}}/versions/{{versionId}}/effect-definitions?verified=true
+
+### 分页查询
+GET {{baseUrl}}/games/{{gameId}}/versions/{{versionId}}/effect-definitions?page=1&pageSize=10
+
+### 查询单条
+@effectDefinitionId = cmxpx54of0000kamx19e9u3o3
+
+GET {{baseUrl}}/games/{{gameId}}/versions/{{versionId}}/effect-definitions/{{effectDefinitionId}}
+
+### 修改
+PATCH {{baseUrl}}/games/{{gameId}}/versions/{{versionId}}/effect-definitions/{{effectDefinitionId}}
+Content-Type: application/json
+
+{
+  "description": "更新后的效果描述"
+}
+
+### 删除
+DELETE {{baseUrl}}/games/{{gameId}}/versions/{{versionId}}/effect-definitions/{{effectDefinitionId}}

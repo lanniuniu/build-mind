@@ -1,9 +1,10 @@
-
 import {
   Body,
   Controller,
+  Delete,
   Get,
   Param,
+  Patch,
   Post,
   Query,
 } from '@nestjs/common';
@@ -11,23 +12,11 @@ import {
 import { EquipmentService } from './equipment.service.js';
 import { QueryEquipmentDto } from './dto/query-equipment.dto.js';
 import { CreateEquipmentDto } from './dto/create-equipment.dto.js';
+import { UpdateEquipmentDto } from './dto/update-equipment.dto.js';
 
 @Controller('games/:gameId/versions/:versionId/equipment')
 export class EquipmentController {
   constructor(private readonly equipmentService: EquipmentService) {}
-
-  /**
-   * POST /games/:gameId/versions/:versionId/equipment
-   * 创建装备
-   */
-  @Post()
-  create(
-    @Param('gameId') gameId: string,
-    @Param('versionId') versionId: string,
-    @Body() dto: CreateEquipmentDto,
-  ) {
-    return this.equipmentService.create(gameId, versionId, dto);
-  }
 
   /**
    * GET /games/:gameId/versions/:versionId/equipment
@@ -53,5 +42,33 @@ export class EquipmentController {
     @Param('id') id: string,
   ) {
     return this.equipmentService.findOne(gameId, versionId, id);
+  }
+
+  @Post()
+  create(
+    @Param('gameId') gameId: string,
+    @Param('versionId') versionId: string,
+    @Body() dto: CreateEquipmentDto,
+  ) {
+    return this.equipmentService.create(gameId, versionId, dto);
+  }
+
+  @Patch(':id')
+  update(
+    @Param('gameId') gameId: string,
+    @Param('versionId') versionId: string,
+    @Param('id') id: string,
+    @Body() dto: UpdateEquipmentDto,
+  ) {
+    return this.equipmentService.update(gameId, versionId, id, dto);
+  }
+
+  @Delete(':id')
+  remove(
+    @Param('gameId') gameId: string,
+    @Param('versionId') versionId: string,
+    @Param('id') id: string,
+  ) {
+    return this.equipmentService.remove(gameId, versionId, id);
   }
 }

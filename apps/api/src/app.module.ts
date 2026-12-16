@@ -1,13 +1,14 @@
 import { Module } from '@nestjs/common';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
-import { ConfigModule } from "@nestjs/config";
-import { PrismaModule } from "./prisma/prisma.module.js";
-import { EquipmentModule } from "./modules/equipment/equipment.module.js";
+import { ConfigModule } from '@nestjs/config';
+import { PrismaModule } from './prisma/prisma.module.js';
+import { EquipmentModule } from './modules/equipment/equipment.module.js';
 import { GameModule } from './modules/game/game.module.js';
 import { GameVersionModule } from './modules/game-version/game-version.module.js';
 import { SkillsModule } from './modules/skill/skill.module.js';
 import { BuildsModule } from './modules/builds/builds.module.js';
+import { EffectDefinitionsModule } from './modules/effect-definitions/effect-definitions.module.js';
 
 @Module({
   imports: [
@@ -20,6 +21,7 @@ import { BuildsModule } from './modules/builds/builds.module.js';
     GameVersionModule,
     SkillsModule,
     BuildsModule,
+    EffectDefinitionsModule,
   ],
   controllers: [AppController],
   providers: [AppService],
