@@ -1,5 +1,5 @@
 
-import { Type } from "class-transformer";
+import { Type } from 'class-transformer';
 import {
   IsIn,
   IsInt,
@@ -8,31 +8,42 @@ import {
   Max,
   MaxLength,
   Min,
-} from "class-validator";
+} from 'class-validator';
 
 export const EQUIPMENT_CATEGORIES = [
-  "weapon",
-  "armor",
-  "accessory",
+  'weapon',
+  'armor',
+  'accessory',
 ] as const;
 
 export const EQUIPMENT_SLOTS = [
-  "sword",
-  "dual_swords",
-  "spear",
-  "helmet",
-  "chest",
-  "gloves",
-  "legs",
-  "boots",
-  "accessory",
+  'sword',
+  'dual_swords',
+  'spear',
+  'helmet',
+  'chest',
+  'gloves',
+  'legs',
+  'boots',
+  'accessory',
 ] as const;
 
 export const EQUIPMENT_RARITIES = [
-  "common",
-  "rare",
-  "epic",
-  "legendary",
+  'common',
+  'rare',
+  'epic',
+  'legendary',
+] as const;
+
+export const EQUIPMENT_STYLES = [
+  'samurai',
+  'ninja',
+] as const;
+
+export const EQUIPMENT_ARMOR_TYPES = [
+  'light',
+  'medium',
+  'heavy',
 ] as const;
 
 export class QueryEquipmentDto {
@@ -52,6 +63,14 @@ export class QueryEquipmentDto {
   @IsOptional()
   @IsIn(EQUIPMENT_RARITIES)
   rarity?: (typeof EQUIPMENT_RARITIES)[number];
+
+  @IsOptional()
+  @IsIn(EQUIPMENT_STYLES)
+  style?: (typeof EQUIPMENT_STYLES)[number];
+
+  @IsOptional()
+  @IsIn(EQUIPMENT_ARMOR_TYPES)
+  armorType?: (typeof EQUIPMENT_ARMOR_TYPES)[number];
 
   @IsOptional()
   @Type(() => Number)

@@ -106,3 +106,59 @@ Content-Type: application/json
 
 ### 删除装备
 DELETE {{baseUrl}}/games/{{gameId}}/versions/{{versionId}}/equipment/{{equipmentId}}
+
+
+### 创建武士中甲
+POST {{baseUrl}}/games/{{gameId}}/versions/{{versionId}}/equipment
+Content-Type: application/json
+
+{
+  "name": "DTO测试-不请自来者之铠",
+  "category": "armor",
+  "slot": "chest",
+  "rarity": null,
+  "style": "samurai",
+  "armorType": "medium",
+  "weight": 3.0,
+  "toughness": 18,
+  "requirements": [
+    {
+      "attribute": "体",
+      "value": 5
+    },
+    {
+      "attribute": "技",
+      "value": 6
+    }
+  ],
+  "source": "DTO测试",
+  "verified": false
+}
+
+### 查询武士中甲
+GET {{baseUrl}}/games/{{gameId}}/versions/{{versionId}}/equipment?style=samurai&armorType=medium
+
+### 更新属性需求
+# 将下面的 equipmentId 替换为创建接口返回的 id
+@equipmentId = cmxr4j0qq0000g5mx603hfl5c
+
+PATCH {{baseUrl}}/games/{{gameId}}/versions/{{versionId}}/equipment/{{equipmentId}}
+Content-Type: application/json
+
+{
+  "weight": 3.2,
+  "requirements": [
+    {
+      "attribute": "体",
+      "value": 7
+    },
+    {
+      "attribute": "技",
+      "value": 8
+    }
+  ]
+}
+
+### 查询装备详情
+GET {{baseUrl}}/games/{{gameId}}/versions/{{versionId}}/equipment/{{equipmentId}}
+

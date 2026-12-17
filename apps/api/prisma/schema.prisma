@@ -51,6 +51,17 @@ enum EquipmentAffixType {
   fixed
 }
 
+enum EquipmentStyle {
+  samurai
+  ninja
+}
+
+enum EquipmentArmorType {
+  light
+  medium
+  heavy
+}
+
 model Game {
   id          String  @id @default(cuid()) @db.VarChar(30)
   name        String  @db.VarChar(100)
@@ -135,7 +146,19 @@ model Equipment {
   name     String            @db.VarChar(100)
   category EquipmentCategory
   slot     EquipmentSlot
-  rarity   EquipmentRarity
+  rarity   EquipmentRarity?
+
+  // 武器或防具所属战斗风格
+  style EquipmentStyle?
+
+  // 防具专用：轻甲、中甲、重甲
+  armorType EquipmentArmorType?
+
+  // 防具专用：单件重量
+  weight Decimal? @db.Decimal(6, 2)
+
+  // 防具专用：单件坚忍度
+  toughness Int?
 
   level       Int     @default(1)
   description String? @db.Text
@@ -151,9 +174,10 @@ model Equipment {
   // 接招
   blockValue Int?
 
-  stats    EquipmentStat[]
-  affixes  EquipmentAffix[]
-  scalings EquipmentScaling[]
+  stats        EquipmentStat[]
+  affixes      EquipmentAffix[]
+  scalings     EquipmentScaling[]
+  requirements EquipmentRequirement[]
 
   setId String?       @db.VarChar(30)
   set   EquipmentSet? @relation(fields: [setId], references: [id], onDelete: SetNull)
@@ -186,6 +210,25 @@ model EquipmentScaling {
 
   // 同一装备不能重复记录同一种能力属性
   @@unique([equipmentId, attribute])
+  @@index([equipmentId])
+}
+
+model EquipmentRequirement {
+  id          String @id @default(cuid()) @db.VarChar(30)
+  equipmentId String @db.VarChar(30)
+
+  // 需求类型，例如 standard
+  requirementType String @default("standard") @db.VarChar(30)
+
+  // 能力属性，例如体、技、刚、武
+  attribute String @db.VarChar(50)
+
+  // 所需能力等级
+  value Int
+
+  equipment Equipment @relation(fields: [equipmentId], references: [id], onDelete: Cascade)
+
+  @@unique([equipmentId, requirementType, attribute])
   @@index([equipmentId])
 }
 

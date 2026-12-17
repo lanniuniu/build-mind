@@ -27,12 +27,16 @@ export type AggregateEquipment = {
 }
 
 export type EquipmentAvgAggregateOutputType = {
+  weight: runtime.Decimal | null
+  toughness: number | null
   level: number | null
   breakValue: number | null
   blockValue: number | null
 }
 
 export type EquipmentSumAggregateOutputType = {
+  weight: runtime.Decimal | null
+  toughness: number | null
   level: number | null
   breakValue: number | null
   blockValue: number | null
@@ -44,6 +48,10 @@ export type EquipmentMinAggregateOutputType = {
   category: $Enums.EquipmentCategory | null
   slot: $Enums.EquipmentSlot | null
   rarity: $Enums.EquipmentRarity | null
+  style: $Enums.EquipmentStyle | null
+  armorType: $Enums.EquipmentArmorType | null
+  weight: runtime.Decimal | null
+  toughness: number | null
   level: number | null
   description: string | null
   icon: string | null
@@ -63,6 +71,10 @@ export type EquipmentMaxAggregateOutputType = {
   category: $Enums.EquipmentCategory | null
   slot: $Enums.EquipmentSlot | null
   rarity: $Enums.EquipmentRarity | null
+  style: $Enums.EquipmentStyle | null
+  armorType: $Enums.EquipmentArmorType | null
+  weight: runtime.Decimal | null
+  toughness: number | null
   level: number | null
   description: string | null
   icon: string | null
@@ -82,6 +94,10 @@ export type EquipmentCountAggregateOutputType = {
   category: number
   slot: number
   rarity: number
+  style: number
+  armorType: number
+  weight: number
+  toughness: number
   level: number
   description: number
   icon: number
@@ -98,12 +114,16 @@ export type EquipmentCountAggregateOutputType = {
 
 
 export type EquipmentAvgAggregateInputType = {
+  weight?: true
+  toughness?: true
   level?: true
   breakValue?: true
   blockValue?: true
 }
 
 export type EquipmentSumAggregateInputType = {
+  weight?: true
+  toughness?: true
   level?: true
   breakValue?: true
   blockValue?: true
@@ -115,6 +135,10 @@ export type EquipmentMinAggregateInputType = {
   category?: true
   slot?: true
   rarity?: true
+  style?: true
+  armorType?: true
+  weight?: true
+  toughness?: true
   level?: true
   description?: true
   icon?: true
@@ -134,6 +158,10 @@ export type EquipmentMaxAggregateInputType = {
   category?: true
   slot?: true
   rarity?: true
+  style?: true
+  armorType?: true
+  weight?: true
+  toughness?: true
   level?: true
   description?: true
   icon?: true
@@ -153,6 +181,10 @@ export type EquipmentCountAggregateInputType = {
   category?: true
   slot?: true
   rarity?: true
+  style?: true
+  armorType?: true
+  weight?: true
+  toughness?: true
   level?: true
   description?: true
   icon?: true
@@ -258,7 +290,11 @@ export type EquipmentGroupByOutputType = {
   name: string
   category: $Enums.EquipmentCategory
   slot: $Enums.EquipmentSlot
-  rarity: $Enums.EquipmentRarity
+  rarity: $Enums.EquipmentRarity | null
+  style: $Enums.EquipmentStyle | null
+  armorType: $Enums.EquipmentArmorType | null
+  weight: runtime.Decimal | null
+  toughness: number | null
   level: number
   description: string | null
   icon: string | null
@@ -300,7 +336,11 @@ export type EquipmentWhereInput = {
   name?: Prisma.StringFilter<"Equipment"> | string
   category?: Prisma.EnumEquipmentCategoryFilter<"Equipment"> | $Enums.EquipmentCategory
   slot?: Prisma.EnumEquipmentSlotFilter<"Equipment"> | $Enums.EquipmentSlot
-  rarity?: Prisma.EnumEquipmentRarityFilter<"Equipment"> | $Enums.EquipmentRarity
+  rarity?: Prisma.EnumEquipmentRarityNullableFilter<"Equipment"> | $Enums.EquipmentRarity | null
+  style?: Prisma.EnumEquipmentStyleNullableFilter<"Equipment"> | $Enums.EquipmentStyle | null
+  armorType?: Prisma.EnumEquipmentArmorTypeNullableFilter<"Equipment"> | $Enums.EquipmentArmorType | null
+  weight?: Prisma.DecimalNullableFilter<"Equipment"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  toughness?: Prisma.IntNullableFilter<"Equipment"> | number | null
   level?: Prisma.IntFilter<"Equipment"> | number
   description?: Prisma.StringNullableFilter<"Equipment"> | string | null
   icon?: Prisma.StringNullableFilter<"Equipment"> | string | null
@@ -316,6 +356,7 @@ export type EquipmentWhereInput = {
   stats?: Prisma.EquipmentStatListRelationFilter
   affixes?: Prisma.EquipmentAffixListRelationFilter
   scalings?: Prisma.EquipmentScalingListRelationFilter
+  requirements?: Prisma.EquipmentRequirementListRelationFilter
   set?: Prisma.XOR<Prisma.EquipmentSetNullableScalarRelationFilter, Prisma.EquipmentSetWhereInput> | null
   buildEquipments?: Prisma.BuildEquipmentListRelationFilter
 }
@@ -325,7 +366,11 @@ export type EquipmentOrderByWithRelationInput = {
   name?: Prisma.SortOrder
   category?: Prisma.SortOrder
   slot?: Prisma.SortOrder
-  rarity?: Prisma.SortOrder
+  rarity?: Prisma.SortOrderInput | Prisma.SortOrder
+  style?: Prisma.SortOrderInput | Prisma.SortOrder
+  armorType?: Prisma.SortOrderInput | Prisma.SortOrder
+  weight?: Prisma.SortOrderInput | Prisma.SortOrder
+  toughness?: Prisma.SortOrderInput | Prisma.SortOrder
   level?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   icon?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -341,6 +386,7 @@ export type EquipmentOrderByWithRelationInput = {
   stats?: Prisma.EquipmentStatOrderByRelationAggregateInput
   affixes?: Prisma.EquipmentAffixOrderByRelationAggregateInput
   scalings?: Prisma.EquipmentScalingOrderByRelationAggregateInput
+  requirements?: Prisma.EquipmentRequirementOrderByRelationAggregateInput
   set?: Prisma.EquipmentSetOrderByWithRelationInput
   buildEquipments?: Prisma.BuildEquipmentOrderByRelationAggregateInput
   _relevance?: Prisma.EquipmentOrderByRelevanceInput
@@ -354,7 +400,11 @@ export type EquipmentWhereUniqueInput = Prisma.AtLeast<{
   name?: Prisma.StringFilter<"Equipment"> | string
   category?: Prisma.EnumEquipmentCategoryFilter<"Equipment"> | $Enums.EquipmentCategory
   slot?: Prisma.EnumEquipmentSlotFilter<"Equipment"> | $Enums.EquipmentSlot
-  rarity?: Prisma.EnumEquipmentRarityFilter<"Equipment"> | $Enums.EquipmentRarity
+  rarity?: Prisma.EnumEquipmentRarityNullableFilter<"Equipment"> | $Enums.EquipmentRarity | null
+  style?: Prisma.EnumEquipmentStyleNullableFilter<"Equipment"> | $Enums.EquipmentStyle | null
+  armorType?: Prisma.EnumEquipmentArmorTypeNullableFilter<"Equipment"> | $Enums.EquipmentArmorType | null
+  weight?: Prisma.DecimalNullableFilter<"Equipment"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  toughness?: Prisma.IntNullableFilter<"Equipment"> | number | null
   level?: Prisma.IntFilter<"Equipment"> | number
   description?: Prisma.StringNullableFilter<"Equipment"> | string | null
   icon?: Prisma.StringNullableFilter<"Equipment"> | string | null
@@ -370,6 +420,7 @@ export type EquipmentWhereUniqueInput = Prisma.AtLeast<{
   stats?: Prisma.EquipmentStatListRelationFilter
   affixes?: Prisma.EquipmentAffixListRelationFilter
   scalings?: Prisma.EquipmentScalingListRelationFilter
+  requirements?: Prisma.EquipmentRequirementListRelationFilter
   set?: Prisma.XOR<Prisma.EquipmentSetNullableScalarRelationFilter, Prisma.EquipmentSetWhereInput> | null
   buildEquipments?: Prisma.BuildEquipmentListRelationFilter
 }, "id">
@@ -379,7 +430,11 @@ export type EquipmentOrderByWithAggregationInput = {
   name?: Prisma.SortOrder
   category?: Prisma.SortOrder
   slot?: Prisma.SortOrder
-  rarity?: Prisma.SortOrder
+  rarity?: Prisma.SortOrderInput | Prisma.SortOrder
+  style?: Prisma.SortOrderInput | Prisma.SortOrder
+  armorType?: Prisma.SortOrderInput | Prisma.SortOrder
+  weight?: Prisma.SortOrderInput | Prisma.SortOrder
+  toughness?: Prisma.SortOrderInput | Prisma.SortOrder
   level?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   icon?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -406,7 +461,11 @@ export type EquipmentScalarWhereWithAggregatesInput = {
   name?: Prisma.StringWithAggregatesFilter<"Equipment"> | string
   category?: Prisma.EnumEquipmentCategoryWithAggregatesFilter<"Equipment"> | $Enums.EquipmentCategory
   slot?: Prisma.EnumEquipmentSlotWithAggregatesFilter<"Equipment"> | $Enums.EquipmentSlot
-  rarity?: Prisma.EnumEquipmentRarityWithAggregatesFilter<"Equipment"> | $Enums.EquipmentRarity
+  rarity?: Prisma.EnumEquipmentRarityNullableWithAggregatesFilter<"Equipment"> | $Enums.EquipmentRarity | null
+  style?: Prisma.EnumEquipmentStyleNullableWithAggregatesFilter<"Equipment"> | $Enums.EquipmentStyle | null
+  armorType?: Prisma.EnumEquipmentArmorTypeNullableWithAggregatesFilter<"Equipment"> | $Enums.EquipmentArmorType | null
+  weight?: Prisma.DecimalNullableWithAggregatesFilter<"Equipment"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  toughness?: Prisma.IntNullableWithAggregatesFilter<"Equipment"> | number | null
   level?: Prisma.IntWithAggregatesFilter<"Equipment"> | number
   description?: Prisma.StringNullableWithAggregatesFilter<"Equipment"> | string | null
   icon?: Prisma.StringNullableWithAggregatesFilter<"Equipment"> | string | null
@@ -425,7 +484,11 @@ export type EquipmentCreateInput = {
   name: string
   category: $Enums.EquipmentCategory
   slot: $Enums.EquipmentSlot
-  rarity: $Enums.EquipmentRarity
+  rarity?: $Enums.EquipmentRarity | null
+  style?: $Enums.EquipmentStyle | null
+  armorType?: $Enums.EquipmentArmorType | null
+  weight?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  toughness?: number | null
   level?: number
   description?: string | null
   icon?: string | null
@@ -439,6 +502,7 @@ export type EquipmentCreateInput = {
   stats?: Prisma.EquipmentStatCreateNestedManyWithoutEquipmentInput
   affixes?: Prisma.EquipmentAffixCreateNestedManyWithoutEquipmentInput
   scalings?: Prisma.EquipmentScalingCreateNestedManyWithoutEquipmentInput
+  requirements?: Prisma.EquipmentRequirementCreateNestedManyWithoutEquipmentInput
   set?: Prisma.EquipmentSetCreateNestedOneWithoutEquipmentInput
   buildEquipments?: Prisma.BuildEquipmentCreateNestedManyWithoutEquipmentInput
 }
@@ -448,7 +512,11 @@ export type EquipmentUncheckedCreateInput = {
   name: string
   category: $Enums.EquipmentCategory
   slot: $Enums.EquipmentSlot
-  rarity: $Enums.EquipmentRarity
+  rarity?: $Enums.EquipmentRarity | null
+  style?: $Enums.EquipmentStyle | null
+  armorType?: $Enums.EquipmentArmorType | null
+  weight?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  toughness?: number | null
   level?: number
   description?: string | null
   icon?: string | null
@@ -463,6 +531,7 @@ export type EquipmentUncheckedCreateInput = {
   stats?: Prisma.EquipmentStatUncheckedCreateNestedManyWithoutEquipmentInput
   affixes?: Prisma.EquipmentAffixUncheckedCreateNestedManyWithoutEquipmentInput
   scalings?: Prisma.EquipmentScalingUncheckedCreateNestedManyWithoutEquipmentInput
+  requirements?: Prisma.EquipmentRequirementUncheckedCreateNestedManyWithoutEquipmentInput
   buildEquipments?: Prisma.BuildEquipmentUncheckedCreateNestedManyWithoutEquipmentInput
 }
 
@@ -471,7 +540,11 @@ export type EquipmentUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.EnumEquipmentCategoryFieldUpdateOperationsInput | $Enums.EquipmentCategory
   slot?: Prisma.EnumEquipmentSlotFieldUpdateOperationsInput | $Enums.EquipmentSlot
-  rarity?: Prisma.EnumEquipmentRarityFieldUpdateOperationsInput | $Enums.EquipmentRarity
+  rarity?: Prisma.NullableEnumEquipmentRarityFieldUpdateOperationsInput | $Enums.EquipmentRarity | null
+  style?: Prisma.NullableEnumEquipmentStyleFieldUpdateOperationsInput | $Enums.EquipmentStyle | null
+  armorType?: Prisma.NullableEnumEquipmentArmorTypeFieldUpdateOperationsInput | $Enums.EquipmentArmorType | null
+  weight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  toughness?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   level?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -485,6 +558,7 @@ export type EquipmentUpdateInput = {
   stats?: Prisma.EquipmentStatUpdateManyWithoutEquipmentNestedInput
   affixes?: Prisma.EquipmentAffixUpdateManyWithoutEquipmentNestedInput
   scalings?: Prisma.EquipmentScalingUpdateManyWithoutEquipmentNestedInput
+  requirements?: Prisma.EquipmentRequirementUpdateManyWithoutEquipmentNestedInput
   set?: Prisma.EquipmentSetUpdateOneWithoutEquipmentNestedInput
   buildEquipments?: Prisma.BuildEquipmentUpdateManyWithoutEquipmentNestedInput
 }
@@ -494,7 +568,11 @@ export type EquipmentUncheckedUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.EnumEquipmentCategoryFieldUpdateOperationsInput | $Enums.EquipmentCategory
   slot?: Prisma.EnumEquipmentSlotFieldUpdateOperationsInput | $Enums.EquipmentSlot
-  rarity?: Prisma.EnumEquipmentRarityFieldUpdateOperationsInput | $Enums.EquipmentRarity
+  rarity?: Prisma.NullableEnumEquipmentRarityFieldUpdateOperationsInput | $Enums.EquipmentRarity | null
+  style?: Prisma.NullableEnumEquipmentStyleFieldUpdateOperationsInput | $Enums.EquipmentStyle | null
+  armorType?: Prisma.NullableEnumEquipmentArmorTypeFieldUpdateOperationsInput | $Enums.EquipmentArmorType | null
+  weight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  toughness?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   level?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -509,6 +587,7 @@ export type EquipmentUncheckedUpdateInput = {
   stats?: Prisma.EquipmentStatUncheckedUpdateManyWithoutEquipmentNestedInput
   affixes?: Prisma.EquipmentAffixUncheckedUpdateManyWithoutEquipmentNestedInput
   scalings?: Prisma.EquipmentScalingUncheckedUpdateManyWithoutEquipmentNestedInput
+  requirements?: Prisma.EquipmentRequirementUncheckedUpdateManyWithoutEquipmentNestedInput
   buildEquipments?: Prisma.BuildEquipmentUncheckedUpdateManyWithoutEquipmentNestedInput
 }
 
@@ -517,7 +596,11 @@ export type EquipmentCreateManyInput = {
   name: string
   category: $Enums.EquipmentCategory
   slot: $Enums.EquipmentSlot
-  rarity: $Enums.EquipmentRarity
+  rarity?: $Enums.EquipmentRarity | null
+  style?: $Enums.EquipmentStyle | null
+  armorType?: $Enums.EquipmentArmorType | null
+  weight?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  toughness?: number | null
   level?: number
   description?: string | null
   icon?: string | null
@@ -536,7 +619,11 @@ export type EquipmentUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.EnumEquipmentCategoryFieldUpdateOperationsInput | $Enums.EquipmentCategory
   slot?: Prisma.EnumEquipmentSlotFieldUpdateOperationsInput | $Enums.EquipmentSlot
-  rarity?: Prisma.EnumEquipmentRarityFieldUpdateOperationsInput | $Enums.EquipmentRarity
+  rarity?: Prisma.NullableEnumEquipmentRarityFieldUpdateOperationsInput | $Enums.EquipmentRarity | null
+  style?: Prisma.NullableEnumEquipmentStyleFieldUpdateOperationsInput | $Enums.EquipmentStyle | null
+  armorType?: Prisma.NullableEnumEquipmentArmorTypeFieldUpdateOperationsInput | $Enums.EquipmentArmorType | null
+  weight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  toughness?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   level?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -553,7 +640,11 @@ export type EquipmentUncheckedUpdateManyInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.EnumEquipmentCategoryFieldUpdateOperationsInput | $Enums.EquipmentCategory
   slot?: Prisma.EnumEquipmentSlotFieldUpdateOperationsInput | $Enums.EquipmentSlot
-  rarity?: Prisma.EnumEquipmentRarityFieldUpdateOperationsInput | $Enums.EquipmentRarity
+  rarity?: Prisma.NullableEnumEquipmentRarityFieldUpdateOperationsInput | $Enums.EquipmentRarity | null
+  style?: Prisma.NullableEnumEquipmentStyleFieldUpdateOperationsInput | $Enums.EquipmentStyle | null
+  armorType?: Prisma.NullableEnumEquipmentArmorTypeFieldUpdateOperationsInput | $Enums.EquipmentArmorType | null
+  weight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  toughness?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   level?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -589,6 +680,10 @@ export type EquipmentCountOrderByAggregateInput = {
   category?: Prisma.SortOrder
   slot?: Prisma.SortOrder
   rarity?: Prisma.SortOrder
+  style?: Prisma.SortOrder
+  armorType?: Prisma.SortOrder
+  weight?: Prisma.SortOrder
+  toughness?: Prisma.SortOrder
   level?: Prisma.SortOrder
   description?: Prisma.SortOrder
   icon?: Prisma.SortOrder
@@ -603,6 +698,8 @@ export type EquipmentCountOrderByAggregateInput = {
 }
 
 export type EquipmentAvgOrderByAggregateInput = {
+  weight?: Prisma.SortOrder
+  toughness?: Prisma.SortOrder
   level?: Prisma.SortOrder
   breakValue?: Prisma.SortOrder
   blockValue?: Prisma.SortOrder
@@ -614,6 +711,10 @@ export type EquipmentMaxOrderByAggregateInput = {
   category?: Prisma.SortOrder
   slot?: Prisma.SortOrder
   rarity?: Prisma.SortOrder
+  style?: Prisma.SortOrder
+  armorType?: Prisma.SortOrder
+  weight?: Prisma.SortOrder
+  toughness?: Prisma.SortOrder
   level?: Prisma.SortOrder
   description?: Prisma.SortOrder
   icon?: Prisma.SortOrder
@@ -633,6 +734,10 @@ export type EquipmentMinOrderByAggregateInput = {
   category?: Prisma.SortOrder
   slot?: Prisma.SortOrder
   rarity?: Prisma.SortOrder
+  style?: Prisma.SortOrder
+  armorType?: Prisma.SortOrder
+  weight?: Prisma.SortOrder
+  toughness?: Prisma.SortOrder
   level?: Prisma.SortOrder
   description?: Prisma.SortOrder
   icon?: Prisma.SortOrder
@@ -647,6 +752,8 @@ export type EquipmentMinOrderByAggregateInput = {
 }
 
 export type EquipmentSumOrderByAggregateInput = {
+  weight?: Prisma.SortOrder
+  toughness?: Prisma.SortOrder
   level?: Prisma.SortOrder
   breakValue?: Prisma.SortOrder
   blockValue?: Prisma.SortOrder
@@ -707,20 +814,36 @@ export type EnumEquipmentSlotFieldUpdateOperationsInput = {
   set?: $Enums.EquipmentSlot
 }
 
-export type EnumEquipmentRarityFieldUpdateOperationsInput = {
-  set?: $Enums.EquipmentRarity
+export type NullableEnumEquipmentRarityFieldUpdateOperationsInput = {
+  set?: $Enums.EquipmentRarity | null
 }
 
-export type IntFieldUpdateOperationsInput = {
-  set?: number
+export type NullableEnumEquipmentStyleFieldUpdateOperationsInput = {
+  set?: $Enums.EquipmentStyle | null
+}
+
+export type NullableEnumEquipmentArmorTypeFieldUpdateOperationsInput = {
+  set?: $Enums.EquipmentArmorType | null
+}
+
+export type NullableDecimalFieldUpdateOperationsInput = {
+  set?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  increment?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  decrement?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  multiply?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  divide?: runtime.Decimal | runtime.DecimalJsLike | number | string
+}
+
+export type NullableIntFieldUpdateOperationsInput = {
+  set?: number | null
   increment?: number
   decrement?: number
   multiply?: number
   divide?: number
 }
 
-export type NullableIntFieldUpdateOperationsInput = {
-  set?: number | null
+export type IntFieldUpdateOperationsInput = {
+  set?: number
   increment?: number
   decrement?: number
   multiply?: number
@@ -739,6 +862,20 @@ export type EquipmentUpdateOneRequiredWithoutScalingsNestedInput = {
   upsert?: Prisma.EquipmentUpsertWithoutScalingsInput
   connect?: Prisma.EquipmentWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.EquipmentUpdateToOneWithWhereWithoutScalingsInput, Prisma.EquipmentUpdateWithoutScalingsInput>, Prisma.EquipmentUncheckedUpdateWithoutScalingsInput>
+}
+
+export type EquipmentCreateNestedOneWithoutRequirementsInput = {
+  create?: Prisma.XOR<Prisma.EquipmentCreateWithoutRequirementsInput, Prisma.EquipmentUncheckedCreateWithoutRequirementsInput>
+  connectOrCreate?: Prisma.EquipmentCreateOrConnectWithoutRequirementsInput
+  connect?: Prisma.EquipmentWhereUniqueInput
+}
+
+export type EquipmentUpdateOneRequiredWithoutRequirementsNestedInput = {
+  create?: Prisma.XOR<Prisma.EquipmentCreateWithoutRequirementsInput, Prisma.EquipmentUncheckedCreateWithoutRequirementsInput>
+  connectOrCreate?: Prisma.EquipmentCreateOrConnectWithoutRequirementsInput
+  upsert?: Prisma.EquipmentUpsertWithoutRequirementsInput
+  connect?: Prisma.EquipmentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.EquipmentUpdateToOneWithWhereWithoutRequirementsInput, Prisma.EquipmentUpdateWithoutRequirementsInput>, Prisma.EquipmentUncheckedUpdateWithoutRequirementsInput>
 }
 
 export type EquipmentCreateNestedOneWithoutStatsInput = {
@@ -830,7 +967,11 @@ export type EquipmentCreateWithoutVersionInput = {
   name: string
   category: $Enums.EquipmentCategory
   slot: $Enums.EquipmentSlot
-  rarity: $Enums.EquipmentRarity
+  rarity?: $Enums.EquipmentRarity | null
+  style?: $Enums.EquipmentStyle | null
+  armorType?: $Enums.EquipmentArmorType | null
+  weight?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  toughness?: number | null
   level?: number
   description?: string | null
   icon?: string | null
@@ -843,6 +984,7 @@ export type EquipmentCreateWithoutVersionInput = {
   stats?: Prisma.EquipmentStatCreateNestedManyWithoutEquipmentInput
   affixes?: Prisma.EquipmentAffixCreateNestedManyWithoutEquipmentInput
   scalings?: Prisma.EquipmentScalingCreateNestedManyWithoutEquipmentInput
+  requirements?: Prisma.EquipmentRequirementCreateNestedManyWithoutEquipmentInput
   set?: Prisma.EquipmentSetCreateNestedOneWithoutEquipmentInput
   buildEquipments?: Prisma.BuildEquipmentCreateNestedManyWithoutEquipmentInput
 }
@@ -852,7 +994,11 @@ export type EquipmentUncheckedCreateWithoutVersionInput = {
   name: string
   category: $Enums.EquipmentCategory
   slot: $Enums.EquipmentSlot
-  rarity: $Enums.EquipmentRarity
+  rarity?: $Enums.EquipmentRarity | null
+  style?: $Enums.EquipmentStyle | null
+  armorType?: $Enums.EquipmentArmorType | null
+  weight?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  toughness?: number | null
   level?: number
   description?: string | null
   icon?: string | null
@@ -866,6 +1012,7 @@ export type EquipmentUncheckedCreateWithoutVersionInput = {
   stats?: Prisma.EquipmentStatUncheckedCreateNestedManyWithoutEquipmentInput
   affixes?: Prisma.EquipmentAffixUncheckedCreateNestedManyWithoutEquipmentInput
   scalings?: Prisma.EquipmentScalingUncheckedCreateNestedManyWithoutEquipmentInput
+  requirements?: Prisma.EquipmentRequirementUncheckedCreateNestedManyWithoutEquipmentInput
   buildEquipments?: Prisma.BuildEquipmentUncheckedCreateNestedManyWithoutEquipmentInput
 }
 
@@ -903,7 +1050,11 @@ export type EquipmentScalarWhereInput = {
   name?: Prisma.StringFilter<"Equipment"> | string
   category?: Prisma.EnumEquipmentCategoryFilter<"Equipment"> | $Enums.EquipmentCategory
   slot?: Prisma.EnumEquipmentSlotFilter<"Equipment"> | $Enums.EquipmentSlot
-  rarity?: Prisma.EnumEquipmentRarityFilter<"Equipment"> | $Enums.EquipmentRarity
+  rarity?: Prisma.EnumEquipmentRarityNullableFilter<"Equipment"> | $Enums.EquipmentRarity | null
+  style?: Prisma.EnumEquipmentStyleNullableFilter<"Equipment"> | $Enums.EquipmentStyle | null
+  armorType?: Prisma.EnumEquipmentArmorTypeNullableFilter<"Equipment"> | $Enums.EquipmentArmorType | null
+  weight?: Prisma.DecimalNullableFilter<"Equipment"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  toughness?: Prisma.IntNullableFilter<"Equipment"> | number | null
   level?: Prisma.IntFilter<"Equipment"> | number
   description?: Prisma.StringNullableFilter<"Equipment"> | string | null
   icon?: Prisma.StringNullableFilter<"Equipment"> | string | null
@@ -922,7 +1073,11 @@ export type EquipmentCreateWithoutScalingsInput = {
   name: string
   category: $Enums.EquipmentCategory
   slot: $Enums.EquipmentSlot
-  rarity: $Enums.EquipmentRarity
+  rarity?: $Enums.EquipmentRarity | null
+  style?: $Enums.EquipmentStyle | null
+  armorType?: $Enums.EquipmentArmorType | null
+  weight?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  toughness?: number | null
   level?: number
   description?: string | null
   icon?: string | null
@@ -935,6 +1090,7 @@ export type EquipmentCreateWithoutScalingsInput = {
   version: Prisma.GameVersionCreateNestedOneWithoutEquipmentsInput
   stats?: Prisma.EquipmentStatCreateNestedManyWithoutEquipmentInput
   affixes?: Prisma.EquipmentAffixCreateNestedManyWithoutEquipmentInput
+  requirements?: Prisma.EquipmentRequirementCreateNestedManyWithoutEquipmentInput
   set?: Prisma.EquipmentSetCreateNestedOneWithoutEquipmentInput
   buildEquipments?: Prisma.BuildEquipmentCreateNestedManyWithoutEquipmentInput
 }
@@ -944,7 +1100,11 @@ export type EquipmentUncheckedCreateWithoutScalingsInput = {
   name: string
   category: $Enums.EquipmentCategory
   slot: $Enums.EquipmentSlot
-  rarity: $Enums.EquipmentRarity
+  rarity?: $Enums.EquipmentRarity | null
+  style?: $Enums.EquipmentStyle | null
+  armorType?: $Enums.EquipmentArmorType | null
+  weight?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  toughness?: number | null
   level?: number
   description?: string | null
   icon?: string | null
@@ -958,6 +1118,7 @@ export type EquipmentUncheckedCreateWithoutScalingsInput = {
   updatedAt?: Date | string
   stats?: Prisma.EquipmentStatUncheckedCreateNestedManyWithoutEquipmentInput
   affixes?: Prisma.EquipmentAffixUncheckedCreateNestedManyWithoutEquipmentInput
+  requirements?: Prisma.EquipmentRequirementUncheckedCreateNestedManyWithoutEquipmentInput
   buildEquipments?: Prisma.BuildEquipmentUncheckedCreateNestedManyWithoutEquipmentInput
 }
 
@@ -982,7 +1143,11 @@ export type EquipmentUpdateWithoutScalingsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.EnumEquipmentCategoryFieldUpdateOperationsInput | $Enums.EquipmentCategory
   slot?: Prisma.EnumEquipmentSlotFieldUpdateOperationsInput | $Enums.EquipmentSlot
-  rarity?: Prisma.EnumEquipmentRarityFieldUpdateOperationsInput | $Enums.EquipmentRarity
+  rarity?: Prisma.NullableEnumEquipmentRarityFieldUpdateOperationsInput | $Enums.EquipmentRarity | null
+  style?: Prisma.NullableEnumEquipmentStyleFieldUpdateOperationsInput | $Enums.EquipmentStyle | null
+  armorType?: Prisma.NullableEnumEquipmentArmorTypeFieldUpdateOperationsInput | $Enums.EquipmentArmorType | null
+  weight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  toughness?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   level?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -995,6 +1160,7 @@ export type EquipmentUpdateWithoutScalingsInput = {
   version?: Prisma.GameVersionUpdateOneRequiredWithoutEquipmentsNestedInput
   stats?: Prisma.EquipmentStatUpdateManyWithoutEquipmentNestedInput
   affixes?: Prisma.EquipmentAffixUpdateManyWithoutEquipmentNestedInput
+  requirements?: Prisma.EquipmentRequirementUpdateManyWithoutEquipmentNestedInput
   set?: Prisma.EquipmentSetUpdateOneWithoutEquipmentNestedInput
   buildEquipments?: Prisma.BuildEquipmentUpdateManyWithoutEquipmentNestedInput
 }
@@ -1004,7 +1170,11 @@ export type EquipmentUncheckedUpdateWithoutScalingsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.EnumEquipmentCategoryFieldUpdateOperationsInput | $Enums.EquipmentCategory
   slot?: Prisma.EnumEquipmentSlotFieldUpdateOperationsInput | $Enums.EquipmentSlot
-  rarity?: Prisma.EnumEquipmentRarityFieldUpdateOperationsInput | $Enums.EquipmentRarity
+  rarity?: Prisma.NullableEnumEquipmentRarityFieldUpdateOperationsInput | $Enums.EquipmentRarity | null
+  style?: Prisma.NullableEnumEquipmentStyleFieldUpdateOperationsInput | $Enums.EquipmentStyle | null
+  armorType?: Prisma.NullableEnumEquipmentArmorTypeFieldUpdateOperationsInput | $Enums.EquipmentArmorType | null
+  weight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  toughness?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   level?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1018,6 +1188,131 @@ export type EquipmentUncheckedUpdateWithoutScalingsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   stats?: Prisma.EquipmentStatUncheckedUpdateManyWithoutEquipmentNestedInput
   affixes?: Prisma.EquipmentAffixUncheckedUpdateManyWithoutEquipmentNestedInput
+  requirements?: Prisma.EquipmentRequirementUncheckedUpdateManyWithoutEquipmentNestedInput
+  buildEquipments?: Prisma.BuildEquipmentUncheckedUpdateManyWithoutEquipmentNestedInput
+}
+
+export type EquipmentCreateWithoutRequirementsInput = {
+  id?: string
+  name: string
+  category: $Enums.EquipmentCategory
+  slot: $Enums.EquipmentSlot
+  rarity?: $Enums.EquipmentRarity | null
+  style?: $Enums.EquipmentStyle | null
+  armorType?: $Enums.EquipmentArmorType | null
+  weight?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  toughness?: number | null
+  level?: number
+  description?: string | null
+  icon?: string | null
+  source?: string | null
+  verified?: boolean
+  breakValue?: number | null
+  blockValue?: number | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  version: Prisma.GameVersionCreateNestedOneWithoutEquipmentsInput
+  stats?: Prisma.EquipmentStatCreateNestedManyWithoutEquipmentInput
+  affixes?: Prisma.EquipmentAffixCreateNestedManyWithoutEquipmentInput
+  scalings?: Prisma.EquipmentScalingCreateNestedManyWithoutEquipmentInput
+  set?: Prisma.EquipmentSetCreateNestedOneWithoutEquipmentInput
+  buildEquipments?: Prisma.BuildEquipmentCreateNestedManyWithoutEquipmentInput
+}
+
+export type EquipmentUncheckedCreateWithoutRequirementsInput = {
+  id?: string
+  name: string
+  category: $Enums.EquipmentCategory
+  slot: $Enums.EquipmentSlot
+  rarity?: $Enums.EquipmentRarity | null
+  style?: $Enums.EquipmentStyle | null
+  armorType?: $Enums.EquipmentArmorType | null
+  weight?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  toughness?: number | null
+  level?: number
+  description?: string | null
+  icon?: string | null
+  gameVersionId: string
+  source?: string | null
+  verified?: boolean
+  breakValue?: number | null
+  blockValue?: number | null
+  setId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stats?: Prisma.EquipmentStatUncheckedCreateNestedManyWithoutEquipmentInput
+  affixes?: Prisma.EquipmentAffixUncheckedCreateNestedManyWithoutEquipmentInput
+  scalings?: Prisma.EquipmentScalingUncheckedCreateNestedManyWithoutEquipmentInput
+  buildEquipments?: Prisma.BuildEquipmentUncheckedCreateNestedManyWithoutEquipmentInput
+}
+
+export type EquipmentCreateOrConnectWithoutRequirementsInput = {
+  where: Prisma.EquipmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.EquipmentCreateWithoutRequirementsInput, Prisma.EquipmentUncheckedCreateWithoutRequirementsInput>
+}
+
+export type EquipmentUpsertWithoutRequirementsInput = {
+  update: Prisma.XOR<Prisma.EquipmentUpdateWithoutRequirementsInput, Prisma.EquipmentUncheckedUpdateWithoutRequirementsInput>
+  create: Prisma.XOR<Prisma.EquipmentCreateWithoutRequirementsInput, Prisma.EquipmentUncheckedCreateWithoutRequirementsInput>
+  where?: Prisma.EquipmentWhereInput
+}
+
+export type EquipmentUpdateToOneWithWhereWithoutRequirementsInput = {
+  where?: Prisma.EquipmentWhereInput
+  data: Prisma.XOR<Prisma.EquipmentUpdateWithoutRequirementsInput, Prisma.EquipmentUncheckedUpdateWithoutRequirementsInput>
+}
+
+export type EquipmentUpdateWithoutRequirementsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.EnumEquipmentCategoryFieldUpdateOperationsInput | $Enums.EquipmentCategory
+  slot?: Prisma.EnumEquipmentSlotFieldUpdateOperationsInput | $Enums.EquipmentSlot
+  rarity?: Prisma.NullableEnumEquipmentRarityFieldUpdateOperationsInput | $Enums.EquipmentRarity | null
+  style?: Prisma.NullableEnumEquipmentStyleFieldUpdateOperationsInput | $Enums.EquipmentStyle | null
+  armorType?: Prisma.NullableEnumEquipmentArmorTypeFieldUpdateOperationsInput | $Enums.EquipmentArmorType | null
+  weight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  toughness?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  level?: Prisma.IntFieldUpdateOperationsInput | number
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  breakValue?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  blockValue?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  version?: Prisma.GameVersionUpdateOneRequiredWithoutEquipmentsNestedInput
+  stats?: Prisma.EquipmentStatUpdateManyWithoutEquipmentNestedInput
+  affixes?: Prisma.EquipmentAffixUpdateManyWithoutEquipmentNestedInput
+  scalings?: Prisma.EquipmentScalingUpdateManyWithoutEquipmentNestedInput
+  set?: Prisma.EquipmentSetUpdateOneWithoutEquipmentNestedInput
+  buildEquipments?: Prisma.BuildEquipmentUpdateManyWithoutEquipmentNestedInput
+}
+
+export type EquipmentUncheckedUpdateWithoutRequirementsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.EnumEquipmentCategoryFieldUpdateOperationsInput | $Enums.EquipmentCategory
+  slot?: Prisma.EnumEquipmentSlotFieldUpdateOperationsInput | $Enums.EquipmentSlot
+  rarity?: Prisma.NullableEnumEquipmentRarityFieldUpdateOperationsInput | $Enums.EquipmentRarity | null
+  style?: Prisma.NullableEnumEquipmentStyleFieldUpdateOperationsInput | $Enums.EquipmentStyle | null
+  armorType?: Prisma.NullableEnumEquipmentArmorTypeFieldUpdateOperationsInput | $Enums.EquipmentArmorType | null
+  weight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  toughness?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  level?: Prisma.IntFieldUpdateOperationsInput | number
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gameVersionId?: Prisma.StringFieldUpdateOperationsInput | string
+  source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  breakValue?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  blockValue?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  setId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stats?: Prisma.EquipmentStatUncheckedUpdateManyWithoutEquipmentNestedInput
+  affixes?: Prisma.EquipmentAffixUncheckedUpdateManyWithoutEquipmentNestedInput
+  scalings?: Prisma.EquipmentScalingUncheckedUpdateManyWithoutEquipmentNestedInput
   buildEquipments?: Prisma.BuildEquipmentUncheckedUpdateManyWithoutEquipmentNestedInput
 }
 
@@ -1026,7 +1321,11 @@ export type EquipmentCreateWithoutStatsInput = {
   name: string
   category: $Enums.EquipmentCategory
   slot: $Enums.EquipmentSlot
-  rarity: $Enums.EquipmentRarity
+  rarity?: $Enums.EquipmentRarity | null
+  style?: $Enums.EquipmentStyle | null
+  armorType?: $Enums.EquipmentArmorType | null
+  weight?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  toughness?: number | null
   level?: number
   description?: string | null
   icon?: string | null
@@ -1039,6 +1338,7 @@ export type EquipmentCreateWithoutStatsInput = {
   version: Prisma.GameVersionCreateNestedOneWithoutEquipmentsInput
   affixes?: Prisma.EquipmentAffixCreateNestedManyWithoutEquipmentInput
   scalings?: Prisma.EquipmentScalingCreateNestedManyWithoutEquipmentInput
+  requirements?: Prisma.EquipmentRequirementCreateNestedManyWithoutEquipmentInput
   set?: Prisma.EquipmentSetCreateNestedOneWithoutEquipmentInput
   buildEquipments?: Prisma.BuildEquipmentCreateNestedManyWithoutEquipmentInput
 }
@@ -1048,7 +1348,11 @@ export type EquipmentUncheckedCreateWithoutStatsInput = {
   name: string
   category: $Enums.EquipmentCategory
   slot: $Enums.EquipmentSlot
-  rarity: $Enums.EquipmentRarity
+  rarity?: $Enums.EquipmentRarity | null
+  style?: $Enums.EquipmentStyle | null
+  armorType?: $Enums.EquipmentArmorType | null
+  weight?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  toughness?: number | null
   level?: number
   description?: string | null
   icon?: string | null
@@ -1062,6 +1366,7 @@ export type EquipmentUncheckedCreateWithoutStatsInput = {
   updatedAt?: Date | string
   affixes?: Prisma.EquipmentAffixUncheckedCreateNestedManyWithoutEquipmentInput
   scalings?: Prisma.EquipmentScalingUncheckedCreateNestedManyWithoutEquipmentInput
+  requirements?: Prisma.EquipmentRequirementUncheckedCreateNestedManyWithoutEquipmentInput
   buildEquipments?: Prisma.BuildEquipmentUncheckedCreateNestedManyWithoutEquipmentInput
 }
 
@@ -1086,7 +1391,11 @@ export type EquipmentUpdateWithoutStatsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.EnumEquipmentCategoryFieldUpdateOperationsInput | $Enums.EquipmentCategory
   slot?: Prisma.EnumEquipmentSlotFieldUpdateOperationsInput | $Enums.EquipmentSlot
-  rarity?: Prisma.EnumEquipmentRarityFieldUpdateOperationsInput | $Enums.EquipmentRarity
+  rarity?: Prisma.NullableEnumEquipmentRarityFieldUpdateOperationsInput | $Enums.EquipmentRarity | null
+  style?: Prisma.NullableEnumEquipmentStyleFieldUpdateOperationsInput | $Enums.EquipmentStyle | null
+  armorType?: Prisma.NullableEnumEquipmentArmorTypeFieldUpdateOperationsInput | $Enums.EquipmentArmorType | null
+  weight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  toughness?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   level?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1099,6 +1408,7 @@ export type EquipmentUpdateWithoutStatsInput = {
   version?: Prisma.GameVersionUpdateOneRequiredWithoutEquipmentsNestedInput
   affixes?: Prisma.EquipmentAffixUpdateManyWithoutEquipmentNestedInput
   scalings?: Prisma.EquipmentScalingUpdateManyWithoutEquipmentNestedInput
+  requirements?: Prisma.EquipmentRequirementUpdateManyWithoutEquipmentNestedInput
   set?: Prisma.EquipmentSetUpdateOneWithoutEquipmentNestedInput
   buildEquipments?: Prisma.BuildEquipmentUpdateManyWithoutEquipmentNestedInput
 }
@@ -1108,7 +1418,11 @@ export type EquipmentUncheckedUpdateWithoutStatsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.EnumEquipmentCategoryFieldUpdateOperationsInput | $Enums.EquipmentCategory
   slot?: Prisma.EnumEquipmentSlotFieldUpdateOperationsInput | $Enums.EquipmentSlot
-  rarity?: Prisma.EnumEquipmentRarityFieldUpdateOperationsInput | $Enums.EquipmentRarity
+  rarity?: Prisma.NullableEnumEquipmentRarityFieldUpdateOperationsInput | $Enums.EquipmentRarity | null
+  style?: Prisma.NullableEnumEquipmentStyleFieldUpdateOperationsInput | $Enums.EquipmentStyle | null
+  armorType?: Prisma.NullableEnumEquipmentArmorTypeFieldUpdateOperationsInput | $Enums.EquipmentArmorType | null
+  weight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  toughness?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   level?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1122,6 +1436,7 @@ export type EquipmentUncheckedUpdateWithoutStatsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   affixes?: Prisma.EquipmentAffixUncheckedUpdateManyWithoutEquipmentNestedInput
   scalings?: Prisma.EquipmentScalingUncheckedUpdateManyWithoutEquipmentNestedInput
+  requirements?: Prisma.EquipmentRequirementUncheckedUpdateManyWithoutEquipmentNestedInput
   buildEquipments?: Prisma.BuildEquipmentUncheckedUpdateManyWithoutEquipmentNestedInput
 }
 
@@ -1130,7 +1445,11 @@ export type EquipmentCreateWithoutAffixesInput = {
   name: string
   category: $Enums.EquipmentCategory
   slot: $Enums.EquipmentSlot
-  rarity: $Enums.EquipmentRarity
+  rarity?: $Enums.EquipmentRarity | null
+  style?: $Enums.EquipmentStyle | null
+  armorType?: $Enums.EquipmentArmorType | null
+  weight?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  toughness?: number | null
   level?: number
   description?: string | null
   icon?: string | null
@@ -1143,6 +1462,7 @@ export type EquipmentCreateWithoutAffixesInput = {
   version: Prisma.GameVersionCreateNestedOneWithoutEquipmentsInput
   stats?: Prisma.EquipmentStatCreateNestedManyWithoutEquipmentInput
   scalings?: Prisma.EquipmentScalingCreateNestedManyWithoutEquipmentInput
+  requirements?: Prisma.EquipmentRequirementCreateNestedManyWithoutEquipmentInput
   set?: Prisma.EquipmentSetCreateNestedOneWithoutEquipmentInput
   buildEquipments?: Prisma.BuildEquipmentCreateNestedManyWithoutEquipmentInput
 }
@@ -1152,7 +1472,11 @@ export type EquipmentUncheckedCreateWithoutAffixesInput = {
   name: string
   category: $Enums.EquipmentCategory
   slot: $Enums.EquipmentSlot
-  rarity: $Enums.EquipmentRarity
+  rarity?: $Enums.EquipmentRarity | null
+  style?: $Enums.EquipmentStyle | null
+  armorType?: $Enums.EquipmentArmorType | null
+  weight?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  toughness?: number | null
   level?: number
   description?: string | null
   icon?: string | null
@@ -1166,6 +1490,7 @@ export type EquipmentUncheckedCreateWithoutAffixesInput = {
   updatedAt?: Date | string
   stats?: Prisma.EquipmentStatUncheckedCreateNestedManyWithoutEquipmentInput
   scalings?: Prisma.EquipmentScalingUncheckedCreateNestedManyWithoutEquipmentInput
+  requirements?: Prisma.EquipmentRequirementUncheckedCreateNestedManyWithoutEquipmentInput
   buildEquipments?: Prisma.BuildEquipmentUncheckedCreateNestedManyWithoutEquipmentInput
 }
 
@@ -1190,7 +1515,11 @@ export type EquipmentUpdateWithoutAffixesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.EnumEquipmentCategoryFieldUpdateOperationsInput | $Enums.EquipmentCategory
   slot?: Prisma.EnumEquipmentSlotFieldUpdateOperationsInput | $Enums.EquipmentSlot
-  rarity?: Prisma.EnumEquipmentRarityFieldUpdateOperationsInput | $Enums.EquipmentRarity
+  rarity?: Prisma.NullableEnumEquipmentRarityFieldUpdateOperationsInput | $Enums.EquipmentRarity | null
+  style?: Prisma.NullableEnumEquipmentStyleFieldUpdateOperationsInput | $Enums.EquipmentStyle | null
+  armorType?: Prisma.NullableEnumEquipmentArmorTypeFieldUpdateOperationsInput | $Enums.EquipmentArmorType | null
+  weight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  toughness?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   level?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1203,6 +1532,7 @@ export type EquipmentUpdateWithoutAffixesInput = {
   version?: Prisma.GameVersionUpdateOneRequiredWithoutEquipmentsNestedInput
   stats?: Prisma.EquipmentStatUpdateManyWithoutEquipmentNestedInput
   scalings?: Prisma.EquipmentScalingUpdateManyWithoutEquipmentNestedInput
+  requirements?: Prisma.EquipmentRequirementUpdateManyWithoutEquipmentNestedInput
   set?: Prisma.EquipmentSetUpdateOneWithoutEquipmentNestedInput
   buildEquipments?: Prisma.BuildEquipmentUpdateManyWithoutEquipmentNestedInput
 }
@@ -1212,7 +1542,11 @@ export type EquipmentUncheckedUpdateWithoutAffixesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.EnumEquipmentCategoryFieldUpdateOperationsInput | $Enums.EquipmentCategory
   slot?: Prisma.EnumEquipmentSlotFieldUpdateOperationsInput | $Enums.EquipmentSlot
-  rarity?: Prisma.EnumEquipmentRarityFieldUpdateOperationsInput | $Enums.EquipmentRarity
+  rarity?: Prisma.NullableEnumEquipmentRarityFieldUpdateOperationsInput | $Enums.EquipmentRarity | null
+  style?: Prisma.NullableEnumEquipmentStyleFieldUpdateOperationsInput | $Enums.EquipmentStyle | null
+  armorType?: Prisma.NullableEnumEquipmentArmorTypeFieldUpdateOperationsInput | $Enums.EquipmentArmorType | null
+  weight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  toughness?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   level?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1226,6 +1560,7 @@ export type EquipmentUncheckedUpdateWithoutAffixesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   stats?: Prisma.EquipmentStatUncheckedUpdateManyWithoutEquipmentNestedInput
   scalings?: Prisma.EquipmentScalingUncheckedUpdateManyWithoutEquipmentNestedInput
+  requirements?: Prisma.EquipmentRequirementUncheckedUpdateManyWithoutEquipmentNestedInput
   buildEquipments?: Prisma.BuildEquipmentUncheckedUpdateManyWithoutEquipmentNestedInput
 }
 
@@ -1234,7 +1569,11 @@ export type EquipmentCreateWithoutSetInput = {
   name: string
   category: $Enums.EquipmentCategory
   slot: $Enums.EquipmentSlot
-  rarity: $Enums.EquipmentRarity
+  rarity?: $Enums.EquipmentRarity | null
+  style?: $Enums.EquipmentStyle | null
+  armorType?: $Enums.EquipmentArmorType | null
+  weight?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  toughness?: number | null
   level?: number
   description?: string | null
   icon?: string | null
@@ -1248,6 +1587,7 @@ export type EquipmentCreateWithoutSetInput = {
   stats?: Prisma.EquipmentStatCreateNestedManyWithoutEquipmentInput
   affixes?: Prisma.EquipmentAffixCreateNestedManyWithoutEquipmentInput
   scalings?: Prisma.EquipmentScalingCreateNestedManyWithoutEquipmentInput
+  requirements?: Prisma.EquipmentRequirementCreateNestedManyWithoutEquipmentInput
   buildEquipments?: Prisma.BuildEquipmentCreateNestedManyWithoutEquipmentInput
 }
 
@@ -1256,7 +1596,11 @@ export type EquipmentUncheckedCreateWithoutSetInput = {
   name: string
   category: $Enums.EquipmentCategory
   slot: $Enums.EquipmentSlot
-  rarity: $Enums.EquipmentRarity
+  rarity?: $Enums.EquipmentRarity | null
+  style?: $Enums.EquipmentStyle | null
+  armorType?: $Enums.EquipmentArmorType | null
+  weight?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  toughness?: number | null
   level?: number
   description?: string | null
   icon?: string | null
@@ -1270,6 +1614,7 @@ export type EquipmentUncheckedCreateWithoutSetInput = {
   stats?: Prisma.EquipmentStatUncheckedCreateNestedManyWithoutEquipmentInput
   affixes?: Prisma.EquipmentAffixUncheckedCreateNestedManyWithoutEquipmentInput
   scalings?: Prisma.EquipmentScalingUncheckedCreateNestedManyWithoutEquipmentInput
+  requirements?: Prisma.EquipmentRequirementUncheckedCreateNestedManyWithoutEquipmentInput
   buildEquipments?: Prisma.BuildEquipmentUncheckedCreateNestedManyWithoutEquipmentInput
 }
 
@@ -1304,7 +1649,11 @@ export type EquipmentCreateWithoutBuildEquipmentsInput = {
   name: string
   category: $Enums.EquipmentCategory
   slot: $Enums.EquipmentSlot
-  rarity: $Enums.EquipmentRarity
+  rarity?: $Enums.EquipmentRarity | null
+  style?: $Enums.EquipmentStyle | null
+  armorType?: $Enums.EquipmentArmorType | null
+  weight?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  toughness?: number | null
   level?: number
   description?: string | null
   icon?: string | null
@@ -1318,6 +1667,7 @@ export type EquipmentCreateWithoutBuildEquipmentsInput = {
   stats?: Prisma.EquipmentStatCreateNestedManyWithoutEquipmentInput
   affixes?: Prisma.EquipmentAffixCreateNestedManyWithoutEquipmentInput
   scalings?: Prisma.EquipmentScalingCreateNestedManyWithoutEquipmentInput
+  requirements?: Prisma.EquipmentRequirementCreateNestedManyWithoutEquipmentInput
   set?: Prisma.EquipmentSetCreateNestedOneWithoutEquipmentInput
 }
 
@@ -1326,7 +1676,11 @@ export type EquipmentUncheckedCreateWithoutBuildEquipmentsInput = {
   name: string
   category: $Enums.EquipmentCategory
   slot: $Enums.EquipmentSlot
-  rarity: $Enums.EquipmentRarity
+  rarity?: $Enums.EquipmentRarity | null
+  style?: $Enums.EquipmentStyle | null
+  armorType?: $Enums.EquipmentArmorType | null
+  weight?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  toughness?: number | null
   level?: number
   description?: string | null
   icon?: string | null
@@ -1341,6 +1695,7 @@ export type EquipmentUncheckedCreateWithoutBuildEquipmentsInput = {
   stats?: Prisma.EquipmentStatUncheckedCreateNestedManyWithoutEquipmentInput
   affixes?: Prisma.EquipmentAffixUncheckedCreateNestedManyWithoutEquipmentInput
   scalings?: Prisma.EquipmentScalingUncheckedCreateNestedManyWithoutEquipmentInput
+  requirements?: Prisma.EquipmentRequirementUncheckedCreateNestedManyWithoutEquipmentInput
 }
 
 export type EquipmentCreateOrConnectWithoutBuildEquipmentsInput = {
@@ -1364,7 +1719,11 @@ export type EquipmentUpdateWithoutBuildEquipmentsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.EnumEquipmentCategoryFieldUpdateOperationsInput | $Enums.EquipmentCategory
   slot?: Prisma.EnumEquipmentSlotFieldUpdateOperationsInput | $Enums.EquipmentSlot
-  rarity?: Prisma.EnumEquipmentRarityFieldUpdateOperationsInput | $Enums.EquipmentRarity
+  rarity?: Prisma.NullableEnumEquipmentRarityFieldUpdateOperationsInput | $Enums.EquipmentRarity | null
+  style?: Prisma.NullableEnumEquipmentStyleFieldUpdateOperationsInput | $Enums.EquipmentStyle | null
+  armorType?: Prisma.NullableEnumEquipmentArmorTypeFieldUpdateOperationsInput | $Enums.EquipmentArmorType | null
+  weight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  toughness?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   level?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1378,6 +1737,7 @@ export type EquipmentUpdateWithoutBuildEquipmentsInput = {
   stats?: Prisma.EquipmentStatUpdateManyWithoutEquipmentNestedInput
   affixes?: Prisma.EquipmentAffixUpdateManyWithoutEquipmentNestedInput
   scalings?: Prisma.EquipmentScalingUpdateManyWithoutEquipmentNestedInput
+  requirements?: Prisma.EquipmentRequirementUpdateManyWithoutEquipmentNestedInput
   set?: Prisma.EquipmentSetUpdateOneWithoutEquipmentNestedInput
 }
 
@@ -1386,7 +1746,11 @@ export type EquipmentUncheckedUpdateWithoutBuildEquipmentsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.EnumEquipmentCategoryFieldUpdateOperationsInput | $Enums.EquipmentCategory
   slot?: Prisma.EnumEquipmentSlotFieldUpdateOperationsInput | $Enums.EquipmentSlot
-  rarity?: Prisma.EnumEquipmentRarityFieldUpdateOperationsInput | $Enums.EquipmentRarity
+  rarity?: Prisma.NullableEnumEquipmentRarityFieldUpdateOperationsInput | $Enums.EquipmentRarity | null
+  style?: Prisma.NullableEnumEquipmentStyleFieldUpdateOperationsInput | $Enums.EquipmentStyle | null
+  armorType?: Prisma.NullableEnumEquipmentArmorTypeFieldUpdateOperationsInput | $Enums.EquipmentArmorType | null
+  weight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  toughness?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   level?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1401,6 +1765,7 @@ export type EquipmentUncheckedUpdateWithoutBuildEquipmentsInput = {
   stats?: Prisma.EquipmentStatUncheckedUpdateManyWithoutEquipmentNestedInput
   affixes?: Prisma.EquipmentAffixUncheckedUpdateManyWithoutEquipmentNestedInput
   scalings?: Prisma.EquipmentScalingUncheckedUpdateManyWithoutEquipmentNestedInput
+  requirements?: Prisma.EquipmentRequirementUncheckedUpdateManyWithoutEquipmentNestedInput
 }
 
 export type EquipmentCreateManyVersionInput = {
@@ -1408,7 +1773,11 @@ export type EquipmentCreateManyVersionInput = {
   name: string
   category: $Enums.EquipmentCategory
   slot: $Enums.EquipmentSlot
-  rarity: $Enums.EquipmentRarity
+  rarity?: $Enums.EquipmentRarity | null
+  style?: $Enums.EquipmentStyle | null
+  armorType?: $Enums.EquipmentArmorType | null
+  weight?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  toughness?: number | null
   level?: number
   description?: string | null
   icon?: string | null
@@ -1426,7 +1795,11 @@ export type EquipmentUpdateWithoutVersionInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.EnumEquipmentCategoryFieldUpdateOperationsInput | $Enums.EquipmentCategory
   slot?: Prisma.EnumEquipmentSlotFieldUpdateOperationsInput | $Enums.EquipmentSlot
-  rarity?: Prisma.EnumEquipmentRarityFieldUpdateOperationsInput | $Enums.EquipmentRarity
+  rarity?: Prisma.NullableEnumEquipmentRarityFieldUpdateOperationsInput | $Enums.EquipmentRarity | null
+  style?: Prisma.NullableEnumEquipmentStyleFieldUpdateOperationsInput | $Enums.EquipmentStyle | null
+  armorType?: Prisma.NullableEnumEquipmentArmorTypeFieldUpdateOperationsInput | $Enums.EquipmentArmorType | null
+  weight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  toughness?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   level?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1439,6 +1812,7 @@ export type EquipmentUpdateWithoutVersionInput = {
   stats?: Prisma.EquipmentStatUpdateManyWithoutEquipmentNestedInput
   affixes?: Prisma.EquipmentAffixUpdateManyWithoutEquipmentNestedInput
   scalings?: Prisma.EquipmentScalingUpdateManyWithoutEquipmentNestedInput
+  requirements?: Prisma.EquipmentRequirementUpdateManyWithoutEquipmentNestedInput
   set?: Prisma.EquipmentSetUpdateOneWithoutEquipmentNestedInput
   buildEquipments?: Prisma.BuildEquipmentUpdateManyWithoutEquipmentNestedInput
 }
@@ -1448,7 +1822,11 @@ export type EquipmentUncheckedUpdateWithoutVersionInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.EnumEquipmentCategoryFieldUpdateOperationsInput | $Enums.EquipmentCategory
   slot?: Prisma.EnumEquipmentSlotFieldUpdateOperationsInput | $Enums.EquipmentSlot
-  rarity?: Prisma.EnumEquipmentRarityFieldUpdateOperationsInput | $Enums.EquipmentRarity
+  rarity?: Prisma.NullableEnumEquipmentRarityFieldUpdateOperationsInput | $Enums.EquipmentRarity | null
+  style?: Prisma.NullableEnumEquipmentStyleFieldUpdateOperationsInput | $Enums.EquipmentStyle | null
+  armorType?: Prisma.NullableEnumEquipmentArmorTypeFieldUpdateOperationsInput | $Enums.EquipmentArmorType | null
+  weight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  toughness?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   level?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1462,6 +1840,7 @@ export type EquipmentUncheckedUpdateWithoutVersionInput = {
   stats?: Prisma.EquipmentStatUncheckedUpdateManyWithoutEquipmentNestedInput
   affixes?: Prisma.EquipmentAffixUncheckedUpdateManyWithoutEquipmentNestedInput
   scalings?: Prisma.EquipmentScalingUncheckedUpdateManyWithoutEquipmentNestedInput
+  requirements?: Prisma.EquipmentRequirementUncheckedUpdateManyWithoutEquipmentNestedInput
   buildEquipments?: Prisma.BuildEquipmentUncheckedUpdateManyWithoutEquipmentNestedInput
 }
 
@@ -1470,7 +1849,11 @@ export type EquipmentUncheckedUpdateManyWithoutVersionInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.EnumEquipmentCategoryFieldUpdateOperationsInput | $Enums.EquipmentCategory
   slot?: Prisma.EnumEquipmentSlotFieldUpdateOperationsInput | $Enums.EquipmentSlot
-  rarity?: Prisma.EnumEquipmentRarityFieldUpdateOperationsInput | $Enums.EquipmentRarity
+  rarity?: Prisma.NullableEnumEquipmentRarityFieldUpdateOperationsInput | $Enums.EquipmentRarity | null
+  style?: Prisma.NullableEnumEquipmentStyleFieldUpdateOperationsInput | $Enums.EquipmentStyle | null
+  armorType?: Prisma.NullableEnumEquipmentArmorTypeFieldUpdateOperationsInput | $Enums.EquipmentArmorType | null
+  weight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  toughness?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   level?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1488,7 +1871,11 @@ export type EquipmentCreateManySetInput = {
   name: string
   category: $Enums.EquipmentCategory
   slot: $Enums.EquipmentSlot
-  rarity: $Enums.EquipmentRarity
+  rarity?: $Enums.EquipmentRarity | null
+  style?: $Enums.EquipmentStyle | null
+  armorType?: $Enums.EquipmentArmorType | null
+  weight?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  toughness?: number | null
   level?: number
   description?: string | null
   icon?: string | null
@@ -1506,7 +1893,11 @@ export type EquipmentUpdateWithoutSetInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.EnumEquipmentCategoryFieldUpdateOperationsInput | $Enums.EquipmentCategory
   slot?: Prisma.EnumEquipmentSlotFieldUpdateOperationsInput | $Enums.EquipmentSlot
-  rarity?: Prisma.EnumEquipmentRarityFieldUpdateOperationsInput | $Enums.EquipmentRarity
+  rarity?: Prisma.NullableEnumEquipmentRarityFieldUpdateOperationsInput | $Enums.EquipmentRarity | null
+  style?: Prisma.NullableEnumEquipmentStyleFieldUpdateOperationsInput | $Enums.EquipmentStyle | null
+  armorType?: Prisma.NullableEnumEquipmentArmorTypeFieldUpdateOperationsInput | $Enums.EquipmentArmorType | null
+  weight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  toughness?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   level?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1520,6 +1911,7 @@ export type EquipmentUpdateWithoutSetInput = {
   stats?: Prisma.EquipmentStatUpdateManyWithoutEquipmentNestedInput
   affixes?: Prisma.EquipmentAffixUpdateManyWithoutEquipmentNestedInput
   scalings?: Prisma.EquipmentScalingUpdateManyWithoutEquipmentNestedInput
+  requirements?: Prisma.EquipmentRequirementUpdateManyWithoutEquipmentNestedInput
   buildEquipments?: Prisma.BuildEquipmentUpdateManyWithoutEquipmentNestedInput
 }
 
@@ -1528,7 +1920,11 @@ export type EquipmentUncheckedUpdateWithoutSetInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.EnumEquipmentCategoryFieldUpdateOperationsInput | $Enums.EquipmentCategory
   slot?: Prisma.EnumEquipmentSlotFieldUpdateOperationsInput | $Enums.EquipmentSlot
-  rarity?: Prisma.EnumEquipmentRarityFieldUpdateOperationsInput | $Enums.EquipmentRarity
+  rarity?: Prisma.NullableEnumEquipmentRarityFieldUpdateOperationsInput | $Enums.EquipmentRarity | null
+  style?: Prisma.NullableEnumEquipmentStyleFieldUpdateOperationsInput | $Enums.EquipmentStyle | null
+  armorType?: Prisma.NullableEnumEquipmentArmorTypeFieldUpdateOperationsInput | $Enums.EquipmentArmorType | null
+  weight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  toughness?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   level?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1542,6 +1938,7 @@ export type EquipmentUncheckedUpdateWithoutSetInput = {
   stats?: Prisma.EquipmentStatUncheckedUpdateManyWithoutEquipmentNestedInput
   affixes?: Prisma.EquipmentAffixUncheckedUpdateManyWithoutEquipmentNestedInput
   scalings?: Prisma.EquipmentScalingUncheckedUpdateManyWithoutEquipmentNestedInput
+  requirements?: Prisma.EquipmentRequirementUncheckedUpdateManyWithoutEquipmentNestedInput
   buildEquipments?: Prisma.BuildEquipmentUncheckedUpdateManyWithoutEquipmentNestedInput
 }
 
@@ -1550,7 +1947,11 @@ export type EquipmentUncheckedUpdateManyWithoutSetInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.EnumEquipmentCategoryFieldUpdateOperationsInput | $Enums.EquipmentCategory
   slot?: Prisma.EnumEquipmentSlotFieldUpdateOperationsInput | $Enums.EquipmentSlot
-  rarity?: Prisma.EnumEquipmentRarityFieldUpdateOperationsInput | $Enums.EquipmentRarity
+  rarity?: Prisma.NullableEnumEquipmentRarityFieldUpdateOperationsInput | $Enums.EquipmentRarity | null
+  style?: Prisma.NullableEnumEquipmentStyleFieldUpdateOperationsInput | $Enums.EquipmentStyle | null
+  armorType?: Prisma.NullableEnumEquipmentArmorTypeFieldUpdateOperationsInput | $Enums.EquipmentArmorType | null
+  weight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  toughness?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   level?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1572,6 +1973,7 @@ export type EquipmentCountOutputType = {
   stats: number
   affixes: number
   scalings: number
+  requirements: number
   buildEquipments: number
 }
 
@@ -1579,6 +1981,7 @@ export type EquipmentCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensi
   stats?: boolean | EquipmentCountOutputTypeCountStatsArgs
   affixes?: boolean | EquipmentCountOutputTypeCountAffixesArgs
   scalings?: boolean | EquipmentCountOutputTypeCountScalingsArgs
+  requirements?: boolean | EquipmentCountOutputTypeCountRequirementsArgs
   buildEquipments?: boolean | EquipmentCountOutputTypeCountBuildEquipmentsArgs
 }
 
@@ -1616,6 +2019,13 @@ export type EquipmentCountOutputTypeCountScalingsArgs<ExtArgs extends runtime.Ty
 /**
  * EquipmentCountOutputType without action
  */
+export type EquipmentCountOutputTypeCountRequirementsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.EquipmentRequirementWhereInput
+}
+
+/**
+ * EquipmentCountOutputType without action
+ */
 export type EquipmentCountOutputTypeCountBuildEquipmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.BuildEquipmentWhereInput
 }
@@ -1627,6 +2037,10 @@ export type EquipmentSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   category?: boolean
   slot?: boolean
   rarity?: boolean
+  style?: boolean
+  armorType?: boolean
+  weight?: boolean
+  toughness?: boolean
   level?: boolean
   description?: boolean
   icon?: boolean
@@ -1642,6 +2056,7 @@ export type EquipmentSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   stats?: boolean | Prisma.Equipment$statsArgs<ExtArgs>
   affixes?: boolean | Prisma.Equipment$affixesArgs<ExtArgs>
   scalings?: boolean | Prisma.Equipment$scalingsArgs<ExtArgs>
+  requirements?: boolean | Prisma.Equipment$requirementsArgs<ExtArgs>
   set?: boolean | Prisma.Equipment$setArgs<ExtArgs>
   buildEquipments?: boolean | Prisma.Equipment$buildEquipmentsArgs<ExtArgs>
   _count?: boolean | Prisma.EquipmentCountOutputTypeDefaultArgs<ExtArgs>
@@ -1655,6 +2070,10 @@ export type EquipmentSelectScalar = {
   category?: boolean
   slot?: boolean
   rarity?: boolean
+  style?: boolean
+  armorType?: boolean
+  weight?: boolean
+  toughness?: boolean
   level?: boolean
   description?: boolean
   icon?: boolean
@@ -1668,12 +2087,13 @@ export type EquipmentSelectScalar = {
   updatedAt?: boolean
 }
 
-export type EquipmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "category" | "slot" | "rarity" | "level" | "description" | "icon" | "gameVersionId" | "source" | "verified" | "breakValue" | "blockValue" | "setId" | "createdAt" | "updatedAt", ExtArgs["result"]["equipment"]>
+export type EquipmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "category" | "slot" | "rarity" | "style" | "armorType" | "weight" | "toughness" | "level" | "description" | "icon" | "gameVersionId" | "source" | "verified" | "breakValue" | "blockValue" | "setId" | "createdAt" | "updatedAt", ExtArgs["result"]["equipment"]>
 export type EquipmentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   version?: boolean | Prisma.GameVersionDefaultArgs<ExtArgs>
   stats?: boolean | Prisma.Equipment$statsArgs<ExtArgs>
   affixes?: boolean | Prisma.Equipment$affixesArgs<ExtArgs>
   scalings?: boolean | Prisma.Equipment$scalingsArgs<ExtArgs>
+  requirements?: boolean | Prisma.Equipment$requirementsArgs<ExtArgs>
   set?: boolean | Prisma.Equipment$setArgs<ExtArgs>
   buildEquipments?: boolean | Prisma.Equipment$buildEquipmentsArgs<ExtArgs>
   _count?: boolean | Prisma.EquipmentCountOutputTypeDefaultArgs<ExtArgs>
@@ -1686,6 +2106,7 @@ export type $EquipmentPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     stats: Prisma.$EquipmentStatPayload<ExtArgs>[]
     affixes: Prisma.$EquipmentAffixPayload<ExtArgs>[]
     scalings: Prisma.$EquipmentScalingPayload<ExtArgs>[]
+    requirements: Prisma.$EquipmentRequirementPayload<ExtArgs>[]
     set: Prisma.$EquipmentSetPayload<ExtArgs> | null
     buildEquipments: Prisma.$BuildEquipmentPayload<ExtArgs>[]
   }
@@ -1694,7 +2115,11 @@ export type $EquipmentPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     name: string
     category: $Enums.EquipmentCategory
     slot: $Enums.EquipmentSlot
-    rarity: $Enums.EquipmentRarity
+    rarity: $Enums.EquipmentRarity | null
+    style: $Enums.EquipmentStyle | null
+    armorType: $Enums.EquipmentArmorType | null
+    weight: runtime.Decimal | null
+    toughness: number | null
     level: number
     description: string | null
     icon: string | null
@@ -2050,6 +2475,7 @@ export interface Prisma__EquipmentClient<T, Null = never, ExtArgs extends runtim
   stats<T extends Prisma.Equipment$statsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Equipment$statsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EquipmentStatPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   affixes<T extends Prisma.Equipment$affixesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Equipment$affixesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EquipmentAffixPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   scalings<T extends Prisma.Equipment$scalingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Equipment$scalingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EquipmentScalingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  requirements<T extends Prisma.Equipment$requirementsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Equipment$requirementsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EquipmentRequirementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   set<T extends Prisma.Equipment$setArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Equipment$setArgs<ExtArgs>>): Prisma.Prisma__EquipmentSetClient<runtime.Types.Result.GetResult<Prisma.$EquipmentSetPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   buildEquipments<T extends Prisma.Equipment$buildEquipmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Equipment$buildEquipmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BuildEquipmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
@@ -2086,6 +2512,10 @@ export interface EquipmentFieldRefs {
   readonly category: Prisma.FieldRef<"Equipment", 'EquipmentCategory'>
   readonly slot: Prisma.FieldRef<"Equipment", 'EquipmentSlot'>
   readonly rarity: Prisma.FieldRef<"Equipment", 'EquipmentRarity'>
+  readonly style: Prisma.FieldRef<"Equipment", 'EquipmentStyle'>
+  readonly armorType: Prisma.FieldRef<"Equipment", 'EquipmentArmorType'>
+  readonly weight: Prisma.FieldRef<"Equipment", 'Decimal'>
+  readonly toughness: Prisma.FieldRef<"Equipment", 'Int'>
   readonly level: Prisma.FieldRef<"Equipment", 'Int'>
   readonly description: Prisma.FieldRef<"Equipment", 'String'>
   readonly icon: Prisma.FieldRef<"Equipment", 'String'>
@@ -2514,6 +2944,30 @@ export type Equipment$scalingsArgs<ExtArgs extends runtime.Types.Extensions.Inte
   take?: number
   skip?: number
   distinct?: Prisma.EquipmentScalingScalarFieldEnum | Prisma.EquipmentScalingScalarFieldEnum[]
+}
+
+/**
+ * Equipment.requirements
+ */
+export type Equipment$requirementsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the EquipmentRequirement
+   */
+  select?: Prisma.EquipmentRequirementSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the EquipmentRequirement
+   */
+  omit?: Prisma.EquipmentRequirementOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EquipmentRequirementInclude<ExtArgs> | null
+  where?: Prisma.EquipmentRequirementWhereInput
+  orderBy?: Prisma.EquipmentRequirementOrderByWithRelationInput | Prisma.EquipmentRequirementOrderByWithRelationInput[]
+  cursor?: Prisma.EquipmentRequirementWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.EquipmentRequirementScalarFieldEnum | Prisma.EquipmentRequirementScalarFieldEnum[]
 }
 
 /**

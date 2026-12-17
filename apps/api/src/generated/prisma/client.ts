@@ -65,6 +65,11 @@ export type Equipment = Prisma.EquipmentModel
  */
 export type EquipmentScaling = Prisma.EquipmentScalingModel
 /**
+ * Model EquipmentRequirement
+ * 
+ */
+export type EquipmentRequirement = Prisma.EquipmentRequirementModel
+/**
  * Model EquipmentStat
  * 
  */

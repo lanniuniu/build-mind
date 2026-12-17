@@ -68,3 +68,20 @@ export const EquipmentAffixType = {
 } as const
 
 export type EquipmentAffixType = (typeof EquipmentAffixType)[keyof typeof EquipmentAffixType]
+
+
+export const EquipmentStyle = {
+  samurai: 'samurai',
+  ninja: 'ninja'
+} as const
+
+export type EquipmentStyle = (typeof EquipmentStyle)[keyof typeof EquipmentStyle]
+
+
+export const EquipmentArmorType = {
+  light: 'light',
+  medium: 'medium',
+  heavy: 'heavy'
+} as const
+
+export type EquipmentArmorType = (typeof EquipmentArmorType)[keyof typeof EquipmentArmorType]
