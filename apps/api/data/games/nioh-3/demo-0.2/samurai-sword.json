@@ -1,0 +1,152 @@
+{
+  "source": "https://www.niohwiki.com/mediawiki/index.php?title=三代武器资料",
+  "equipments": [
+    {
+      "name": "木刀",
+      "category": "weapon",
+      "slot": "sword",
+      "rarity": null,
+      "style": "samurai",
+      "breakValue": 50,
+      "blockValue": 28,
+      "verified": false,
+      "scalings": [
+        { "attribute": "心", "sortOrder": 0 },
+        { "attribute": "武", "sortOrder": 1 },
+        { "attribute": "智", "sortOrder": 2 }
+      ]
+    },
+    {
+      "name": "备前传太刀",
+      "category": "weapon",
+      "slot": "sword",
+      "rarity": null,
+      "style": "samurai",
+      "breakValue": 69,
+      "blockValue": 38,
+      "verified": false,
+      "scalings": [
+        { "attribute": "心", "sortOrder": 0 },
+        { "attribute": "武", "sortOrder": 1 },
+        { "attribute": "智", "sortOrder": 2 }
+      ],
+      "affixes": [
+        {
+          "name": "上段架势攻击的精力消耗降低",
+          "value": "-1.9%",
+          "type": "innate"
+        }
+      ]
+    },
+    {
+      "name": "千手院太刀",
+      "category": "weapon",
+      "slot": "sword",
+      "rarity": null,
+      "style": "samurai",
+      "breakValue": 69,
+      "blockValue": 38,
+      "verified": false,
+      "scalings": [
+        { "attribute": "心", "sortOrder": 0 },
+        { "attribute": "武", "sortOrder": 1 },
+        { "attribute": "智", "sortOrder": 2 }
+      ],
+      "affixes": [
+        {
+          "name": "防御精力消耗降低",
+          "value": "-2.1%",
+          "type": "innate"
+        }
+      ]
+    },
+    {
+      "name": "备前长船",
+      "category": "weapon",
+      "slot": "sword",
+      "rarity": null,
+      "style": "samurai",
+      "breakValue": 69,
+      "blockValue": 38,
+      "verified": false,
+      "scalings": [
+        { "attribute": "心", "sortOrder": 0 },
+        { "attribute": "武", "sortOrder": 1 },
+        { "attribute": "智", "sortOrder": 2 }
+      ],
+      "affixes": [
+        {
+          "name": "强攻击精力消耗降低",
+          "value": "-1.9%",
+          "type": "innate"
+        }
+      ]
+    },
+    {
+      "name": "当麻国行",
+      "category": "weapon",
+      "slot": "sword",
+      "rarity": null,
+      "style": "samurai",
+      "breakValue": 69,
+      "blockValue": 38,
+      "verified": false,
+      "scalings": [
+        { "attribute": "心", "sortOrder": 0 },
+        { "attribute": "武", "sortOrder": 1 },
+        { "attribute": "智", "sortOrder": 2 }
+      ],
+      "affixes": [
+        {
+          "name": "中段架势攻击伤害",
+          "value": "+4.2%",
+          "type": "innate"
+        }
+      ]
+    },
+    {
+      "name": "长船兼光",
+      "category": "weapon",
+      "slot": "sword",
+      "rarity": null,
+      "style": "samurai",
+      "breakValue": 69,
+      "blockValue": 38,
+      "verified": false,
+      "scalings": [
+        { "attribute": "心", "sortOrder": 0 },
+        { "attribute": "武", "sortOrder": 1 },
+        { "attribute": "智", "sortOrder": 2 }
+      ],
+      "affixes": [
+        {
+          "name": "强攻击伤害",
+          "value": "+4.2%",
+          "type": "innate"
+        }
+      ]
+    },
+    {
+      "name": "九字兼定",
+      "category": "weapon",
+      "slot": "sword",
+      "rarity": null,
+      "style": "samurai",
+      "breakValue": 69,
+      "blockValue": 38,
+      "verified": false,
+      "scalings": [
+        { "attribute": "心", "sortOrder": 0 },
+        { "attribute": "武", "sortOrder": 1 },
+        { "attribute": "智", "sortOrder": 2 }
+      ],
+      "affixes": [
+        {
+          "name": "近距离攻击精力伤害",
+          "value": "+1.5%",
+          "type": "innate"
+        }
+      ]
+    }
+  ]
+}

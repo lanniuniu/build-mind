@@ -1,0 +1,132 @@
+{
+  "source": "仁王Wiki三代防具资料和套装效果、ARPGDB Nioh 3 Patch 2.02.00",
+  "equipments": [
+    {
+      "name": "猪前立头盔",
+      "category": "armor",
+      "slot": "helmet",
+      "style": "samurai",
+      "armorType": "medium",
+      "weight": 3.6,
+      "toughness": 20,
+      "description": "无伤状态下承受伤害减半效果。",
+      "source": "https://www.niohwiki.com/mediawiki/index.php?title=三代防具资料和套装效果",
+      "verified": false,
+      "requirements": [
+        { "requirementType": "standard", "attribute": "体", "value": 8 },
+        { "requirementType": "standard", "attribute": "武", "value": 8 }
+      ],
+      "affixes": [
+        {
+          "name": "承受的伤害减半（无伤状态）",
+          "value": "2.0%",
+          "type": "innate"
+        }
+      ]
+    },
+    {
+      "name": "六字名号头盔",
+      "category": "armor",
+      "slot": "helmet",
+      "style": "samurai",
+      "armorType": "medium",
+      "weight": 3.6,
+      "toughness": 20,
+      "source": "https://www.niohwiki.com/mediawiki/index.php?title=三代防具资料和套装效果",
+      "verified": false,
+      "requirements": [
+        { "requirementType": "standard", "attribute": "体", "value": 8 },
+        { "requirementType": "standard", "attribute": "武", "value": 8 }
+      ],
+      "affixes": [
+        {
+          "name": "精力",
+          "value": "+10",
+          "type": "innate"
+        }
+      ]
+    },
+    {
+      "name": "龙头形盔",
+      "category": "armor",
+      "slot": "helmet",
+      "style": "samurai",
+      "armorType": "light",
+      "weight": 1.5,
+      "toughness": 10,
+      "source": "https://www.niohwiki.com/mediawiki/index.php?title=三代防具资料和套装效果",
+      "verified": false,
+      "requirements": [
+        { "requirementType": "standard", "attribute": "体", "value": 8 },
+        { "requirementType": "standard", "attribute": "技", "value": 8 }
+      ],
+      "affixes": [
+        {
+          "name": "属性攻击伤害降低",
+          "value": "+5",
+          "type": "innate"
+        }
+      ]
+    },
+    {
+      "name": "蜷曲蛇形盔",
+      "category": "armor",
+      "slot": "helmet",
+      "style": "samurai",
+      "armorType": "light",
+      "weight": 1.5,
+      "toughness": 8,
+      "source": "https://www.niohwiki.com/mediawiki/index.php?title=三代防具资料和套装效果",
+      "verified": false,
+      "requirements": [
+        { "requirementType": "standard", "attribute": "体", "value": 5 },
+        { "requirementType": "standard", "attribute": "技", "value": 5 }
+      ],
+      "affixes": [
+        {
+          "name": "对处于毒状态敌人的近距离伤害",
+          "value": "+2.0%",
+          "type": "innate"
+        }
+      ]
+    },
+    {
+      "name": "毛虫前立鸟毛胁立头盔",
+      "category": "armor",
+      "slot": "helmet",
+      "style": "samurai",
+      "armorType": "heavy",
+      "weight": 5.1,
+      "toughness": 40,
+      "source": "https://www.niohwiki.com/mediawiki/index.php?title=三代防具资料和套装效果",
+      "verified": false,
+      "requirements": [
+        { "requirementType": "standard", "attribute": "刚", "value": 8 },
+        { "requirementType": "standard", "attribute": "武", "value": 8 }
+      ],
+      "affixes": [
+        {
+          "name": "承受的伤害降低（攻击动作期间）",
+          "value": "-2.0%",
+          "type": "innate"
+        }
+      ]
+    },
+    {
+      "name": "Abacus",
+      "category": "accessory",
+      "slot": "accessory",
+      "description": "算盘饰品，武士和忍者风格均可装备。",
+      "source": "https://arpgdb.com/zh/nioh-3/items/abacus/",
+      "verified": false,
+      "affixes": [
+        {
+          "name": "Gold Earned",
+          "description": "增加获得的金钱。",
+          "value": "+3.1%",
+          "type": "fixed"
+        }
+      ]
+    }
+  ]
+}

@@ -90,78 +90,11 @@ Content-Type: application/json
 POST {{baseUrl}}/games/{{gameId}}/versions/{{versionId}}/imports/equipment
 Content-Type: application/json
 
-{
-  "source": "BuildMind 本地测试数据",
-  "sets": [
-    {
-      "name": "BuildMind 测试套装",
-      "description": "用于测试批量导入功能",
-      "bonuses": [
-        {
-          "requiredCount": 2,
-          "name": "测试效果",
-          "description": "装备两件时触发的测试效果",
-          "effectDefinitionCode": "close_range_damage"
-        },
-        {
-          "requiredCount": 3,
-          "name": "测试效果二",
-          "description": "装备三件时触发的测试效果"
-        }
-      ]
-    }
-  ],
-  "equipments": [
-    {
-      "name": "BuildMind 测试太刀",
-      "category": "weapon",
-      "slot": "sword",
-      "rarity": "legendary",
-      "level": 1,
-      "description": "用于测试批量导入",
-      "breakValue": 69,
-      "blockValue": 38,
-      "setName": "BuildMind 测试套装",
-      "verified": false,
-      "stats": [
-        {
-          "name": "攻击力",
-          "value": "250"
-        }
-      ],
-      "scalings": [
-        {
-          "attribute": "心",
-          "grade": "A"
-        },
-        {
-          "attribute": "武",
-          "grade": "B+"
-        }
-      ],
-      "affixes": [
-        {
-          "name": "近距离伤害",
-          "value": "+4.2%",
-          "type": "innate",
-          "effectDefinitionCode": "close_range_damage"
-        }
-      ]
-    },
-    {
-      "name": "BuildMind 测试头盔",
-      "category": "armor",
-      "slot": "helmet",
-      "rarity": "legendary",
-      "level": 1,
-      "setName": "BuildMind 测试套装",
-      "verified": false,
-      "stats": [],
-      "scalings": [],
-      "affixes": []
-    }
-  ]
-}
+### 导入测试防具
+POST {{baseUrl}}/games/{{gameId}}/versions/{{versionId}}/imports/equipment
+Content-Type: application/json
+
+< ../../apps/api/data/games/nioh-3/demo-0.2/samurai-sword.json
 
 ### ==========================================
 ### 3. Import Again：重复导入测试
@@ -186,3 +119,29 @@ Content-Type: application/json
     }
   ]
 }
+
+### 预览防具和饰品导入
+POST {{baseUrl}}/games/{{gameId}}/versions/{{versionId}}/imports/equipment/preview
+Content-Type: application/json
+
+< ../../apps/api/data/games/nioh-3/demo-0.2/armor-accessories.json
+
+
+### 正式导入防具和饰品
+POST {{baseUrl}}/games/{{gameId}}/versions/{{versionId}}/imports/equipment
+Content-Type: application/json
+
+< ../../apps/api/data/games/nioh-3/demo-0.2/armor-accessories.json
+
+
+### Preview
+POST {{baseUrl}}/games/{{gameId}}/versions/{{versionId}}/imports/equipment/preview
+Content-Type: application/json
+
+< ../../apps/api/data/games/nioh-3/demo-0.2/wayfarer-build.json
+
+### 正式
+POST {{baseUrl}}/games/{{gameId}}/versions/{{versionId}}/imports/equipment
+Content-Type: application/json
+
+< ../../apps/api/data/games/nioh-3/demo-0.2/wayfarer-build.json

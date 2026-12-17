@@ -1,0 +1,205 @@
+
+{
+    "source": "https://www.niohwiki.com/",
+    "sets": [
+      {
+        "name": "游历剑士装束",
+        "description": "Wayfarer Set，武士轻甲套装。来源：Nioh Wiki / ARPGDB。",
+        "bonuses": [
+          {
+            "requiredCount": 2,
+            "name": "梦想一刀 - 2件",
+            "description": "以啄技攻击恢复体力 D"
+          },
+          {
+            "requiredCount": 3,
+            "name": "梦想一刀 - 3件",
+            "description": "强攻击伤害 +7.9%"
+          },
+          {
+            "requiredCount": 4,
+            "name": "梦想一刀 - 4件",
+            "description": "武技精力伤害 +9.1%"
+          },
+          {
+            "requiredCount": 5,
+            "name": "梦想一刀 - 5件",
+            "description": "对攻击力的反映（心）C+"
+          },
+          {
+            "requiredCount": 6,
+            "name": "梦想一刀 - 6件",
+            "description": "犹如满潮（Rising Tide）"
+          }
+        ]
+      }
+    ],
+    "equipments": [
+      {
+        "name": "Beardcutter",
+        "category": "weapon",
+        "slot": "sword",
+        "description": "Swords。Break 69，Block 38。能力补正：Heart、Strength、Intellect。另属于 Lord Kamakura Set。",
+        "breakValue": 69,
+        "blockValue": 38,
+        "source": "https://arpgdb.com/zh/nioh-3/items/beardcutter/",
+        "verified": false
+      },
+      {
+        "name": "Wayfarer's Headband",
+        "category": "armor",
+        "slot": "helmet",
+        "style": "samurai",
+        "armorType": "light",
+        "weight": 1.5,
+        "toughness": 10,
+        "description": "Wayfarer Set 头部装备。",
+        "setName": "游历剑士装束",
+        "source": "https://www.niohwiki.com/mediawiki/index.php?title=三代防具资料和套装效果",
+        "verified": false,
+        "requirements": [
+          {
+            "requirementType": "standard",
+            "attribute": "体",
+            "value": 6
+          },
+          {
+            "requirementType": "standard",
+            "attribute": "技",
+            "value": 8
+          }
+        ]
+      },
+      {
+        "name": "Wayfarer's Vest",
+        "category": "armor",
+        "slot": "chest",
+        "style": "samurai",
+        "armorType": "light",
+        "weight": 3.0,
+        "toughness": 20,
+        "description": "Wayfarer Set 胸部装备。",
+        "setName": "游历剑士装束",
+        "source": "https://www.niohwiki.com/mediawiki/index.php?title=三代防具资料和套装效果",
+        "verified": false,
+        "requirements": [
+          {
+            "requirementType": "standard",
+            "attribute": "体",
+            "value": 6
+          },
+          {
+            "requirementType": "standard",
+            "attribute": "技",
+            "value": 8
+          }
+        ]
+      },
+      {
+        "name": "Wayfarer's Sleevelets",
+        "category": "armor",
+        "slot": "gloves",
+        "style": "samurai",
+        "armorType": "light",
+        "weight": 1.5,
+        "toughness": 10,
+        "description": "Wayfarer Set 手部装备。",
+        "setName": "游历剑士装束",
+        "source": "https://www.niohwiki.com/mediawiki/index.php?title=三代防具资料和套装效果",
+        "verified": false,
+        "requirements": [
+          {
+            "requirementType": "standard",
+            "attribute": "体",
+            "value": 6
+          },
+          {
+            "requirementType": "standard",
+            "attribute": "技",
+            "value": 8
+          }
+        ]
+      },
+      {
+        "name": "Wayfarer's Hakama",
+        "category": "armor",
+        "slot": "legs",
+        "style": "samurai",
+        "armorType": "light",
+        "weight": 2.3,
+        "toughness": 15,
+        "description": "Wayfarer Set 腿部装备。",
+        "setName": "游历剑士装束",
+        "source": "https://www.niohwiki.com/mediawiki/index.php?title=三代防具资料和套装效果",
+        "verified": false,
+        "requirements": [
+          {
+            "requirementType": "standard",
+            "attribute": "体",
+            "value": 6
+          },
+          {
+            "requirementType": "standard",
+            "attribute": "技",
+            "value": 8
+          }
+        ]
+      },
+      {
+        "name": "Wayfarer's Footwear",
+        "category": "armor",
+        "slot": "boots",
+        "style": "samurai",
+        "armorType": "light",
+        "weight": 1.5,
+        "toughness": 10,
+        "description": "Wayfarer Set 脚部装备。",
+        "setName": "游历剑士装束",
+        "source": "https://www.niohwiki.com/mediawiki/index.php?title=三代防具资料和套装效果",
+        "verified": false,
+        "requirements": [
+          {
+            "requirementType": "standard",
+            "attribute": "体",
+            "value": 6
+          },
+          {
+            "requirementType": "standard",
+            "attribute": "技",
+            "value": 8
+          }
+        ]
+      },
+      {
+        "name": "Abacus",
+        "category": "accessory",
+        "slot": "accessory",
+        "description": "Samurai / Ninja 均可装备。",
+        "source": "https://arpgdb.com/zh/nioh-3/items/abacus/",
+        "verified": false,
+        "affixes": [
+          {
+            "name": "Gold Earned",
+            "value": "+3.1%",
+            "type": "fixed"
+          }
+        ]
+      },
+      {
+        "name": "Prayer Beads",
+        "category": "accessory",
+        "slot": "accessory",
+        "description": "Samurai / Ninja 均可装备。",
+        "source": "https://arpgdb.com/zh/nioh-3/items/prayer-beads/",
+        "verified": false,
+        "affixes": [
+          {
+            "name": "Amrita Sensor",
+            "value": "+12.0%",
+            "type": "fixed"
+          }
+        ]
+      }
+    ]
+  }
+  

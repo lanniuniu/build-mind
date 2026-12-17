@@ -210,15 +210,23 @@ export class GameDataImportService {
               name: item.name,
               category: item.category,
               slot: item.slot,
-              rarity: item.rarity,
+
+              rarity: item.rarity ?? null,
+              style: item.style ?? null,
+              armorType: item.armorType ?? null,
+              weight: item.weight ?? null,
+              toughness: item.toughness ?? null,
+
               level: item.level ?? 1,
               description: item.description ?? null,
               icon: item.icon ?? null,
               breakValue: item.breakValue ?? null,
               blockValue: item.blockValue ?? null,
+
               source: item.source ?? dto.source ?? null,
               verified: item.verified ?? false,
               setId: setId?.startsWith('preview:') ? null : setId,
+
               stats: {
                 create: (item.stats ?? []).map((stat) => ({
                   name: stat.name,
@@ -226,6 +234,7 @@ export class GameDataImportService {
                   sortOrder: stat.sortOrder ?? 0,
                 })),
               },
+
               scalings: {
                 create: (item.scalings ?? []).map((scaling) => ({
                   attribute: scaling.attribute,
@@ -233,6 +242,7 @@ export class GameDataImportService {
                   sortOrder: scaling.sortOrder ?? 0,
                 })),
               },
+
               affixes: {
                 create: (item.affixes ?? []).map((affix) => ({
                   name: affix.name,
@@ -243,6 +253,14 @@ export class GameDataImportService {
                     ? (effectIdMap.get(affix.effectDefinitionCode) ?? null)
                     : null,
                   sortOrder: affix.sortOrder ?? 0,
+                })),
+              },
+
+              requirements: {
+                create: (item.requirements ?? []).map((requirement) => ({
+                  requirementType: requirement.requirementType ?? 'standard',
+                  attribute: requirement.attribute,
+                  value: requirement.value,
                 })),
               },
             },
@@ -302,6 +320,19 @@ export class GameDataImportService {
       }
 
       scalingAttributes.add(scaling.attribute);
+    }
+
+    const requirementKeys = new Set<string>();
+
+    for (const requirement of item.requirements ?? []) {
+      const requirementType = requirement.requirementType ?? 'standard';
+      const key = `${requirementType}::${requirement.attribute}`;
+
+      if (requirementKeys.has(key)) {
+        return `装备属性需求重复：${requirementType} / ${requirement.attribute}`;
+      }
+
+      requirementKeys.add(key);
     }
 
     for (const affix of item.affixes ?? []) {

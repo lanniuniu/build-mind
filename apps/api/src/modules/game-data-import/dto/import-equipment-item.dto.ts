@@ -1,23 +1,27 @@
+
 import {
   EquipmentCategory,
   EquipmentRarity,
   EquipmentSlot,
   EquipmentAffixType,
+  EquipmentStyle,
+  EquipmentArmorType,
 } from '@/src/generated/prisma/client.js';
+
+import { Type } from 'class-transformer';
 
 import {
   IsArray,
   IsBoolean,
   IsEnum,
   IsInt,
+  IsNumber,
   IsOptional,
   IsString,
   MaxLength,
   Min,
   ValidateNested,
 } from 'class-validator';
-
-import { Type } from 'class-transformer';
 
 export class ImportEquipmentStatDto {
   @IsString()
@@ -78,6 +82,21 @@ export class ImportEquipmentAffixDto {
   sortOrder?: number;
 }
 
+export class ImportEquipmentRequirementDto {
+  @IsOptional()
+  @IsString()
+  @MaxLength(30)
+  requirementType?: string;
+
+  @IsString()
+  @MaxLength(50)
+  attribute!: string;
+
+  @IsInt()
+  @Min(0)
+  value!: number;
+}
+
 export class ImportEquipmentItemDto {
   @IsString()
   @MaxLength(100)
@@ -89,8 +108,29 @@ export class ImportEquipmentItemDto {
   @IsEnum(EquipmentSlot)
   slot!: EquipmentSlot;
 
+  @IsOptional()
   @IsEnum(EquipmentRarity)
-  rarity!: EquipmentRarity;
+  rarity?: EquipmentRarity | null;
+
+  @IsOptional()
+  @IsEnum(EquipmentStyle)
+  style?: EquipmentStyle | null;
+
+  @IsOptional()
+  @IsEnum(EquipmentArmorType)
+  armorType?: EquipmentArmorType | null;
+
+  @IsOptional()
+  @Type(() => Number)
+  @IsNumber({ maxDecimalPlaces: 2 })
+  @Min(0)
+  weight?: number | null;
+
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(0)
+  toughness?: number | null;
 
   @IsOptional()
   @IsInt()
@@ -148,4 +188,10 @@ export class ImportEquipmentItemDto {
   @ValidateNested({ each: true })
   @Type(() => ImportEquipmentAffixDto)
   affixes?: ImportEquipmentAffixDto[];
+
+  @IsOptional()
+  @IsArray()
+  @ValidateNested({ each: true })
+  @Type(() => ImportEquipmentRequirementDto)
+  requirements?: ImportEquipmentRequirementDto[];
 }
