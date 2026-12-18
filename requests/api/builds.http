@@ -1,6 +1,6 @@
 @baseUrl = http://localhost:4000/api/v1
 @gameVersionId = cmxid13ei0000efmxqlhd70q2
-@buildId = cmxlnl0zw00006bmxt1e1shmd
+@buildId = cmxre6bvj000mdmmxrkkittuh
 @buildIdA = cmxlaoaxa0000iomxa12ojxrq
 @buildIdB = cmxlgd6oy0000gamxxdo2aqhe
 

@@ -3,7 +3,7 @@ import { EngineModifier } from '../../engine/engine-client.service.js';
 export interface EffectMappingRule {
   stat: string;
   operation: EngineModifier['operation'];
-  unit?: string;
+  unit: 'number' | 'percent';
 }
 
 /**
@@ -18,3 +18,28 @@ export const EQUIPMENT_STAT_MAPPINGS: Record<string, EffectMappingRule> = {};
 export const EQUIPMENT_AFFIX_MAPPINGS: Record<string, EffectMappingRule> = {};
 
 export const SKILL_EFFECT_MAPPINGS: Record<string, EffectMappingRule> = {};
+
+// 只放入当前阶段明确允许参与计算的效果。
+// percent_add 的 value 使用小数，例如 7.9% -> 0.079。
+export const EFFECT_CODE_MAPPINGS: Record<string, EffectMappingRule> = {
+  close_range_damage: {
+    stat: 'close_range_damage',
+    operation: 'percent_add',
+    unit: 'percent',
+  },
+  weapon_skill_damage: {
+    stat: 'weapon_skill_damage',
+    operation: 'percent_add',
+    unit: 'percent',
+  },
+  strong_attack_damage: {
+    stat: 'strong_attack_damage',
+    operation: 'percent_add',
+    unit: 'percent',
+  },
+  mid_stance_attack_damage: {
+    stat: 'mid_stance_attack_damage',
+    operation: 'percent_add',
+    unit: 'percent',
+  },
+};

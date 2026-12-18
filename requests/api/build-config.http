@@ -1,11 +1,17 @@
+
 @baseUrl = http://localhost:4000/api/v1
 @buildId = cmxre6bvj000mdmmxrkkittuh
 
-@weaponId = cmxl9gp7e0000slmxqt2w6lqg
-@helmetId = cmxl9i7cv000044mxvp3bewij
-@chestId = cmxl9iqap000344mxu0a88g7u
-@accessoryId1 = cmxl9j7zn000744mx1lniqmo3
-@accessoryId2 = cmxl9jqhh000a44mxz8ik1yah
+@weaponId = cmxrlc1vd000udmmxpdokjvam
+
+@helmetId = cmxrlc1w7000vdmmxxj2eoirw
+@chestId = cmxrlc1wu000ydmmxtq3o5ikq
+@glovesId = cmxrlc1xe0011dmmxw6p9k0lb
+@legsId = cmxrlc1xx0014dmmxfyu4tmrn
+@bootsId = cmxrlc1yd0017dmmxm99nuiep
+
+@accessoryId1 = cmxrlc1yv001admmxu5uqcanf
+@accessoryId2 = cmxrlc1za001cdmmx98z11mc0
 
 @skillId1 = cmxioyiit0000ptmxcvvicyvc
 @skillId2 = cmxip0cm60002ptmxyrcwl1ka
@@ -32,6 +38,21 @@ Content-Type: application/json
       "slotIndex": 1
     },
     {
+      "equipmentId": "{{glovesId}}",
+      "slot": "gloves",
+      "slotIndex": 1
+    },
+    {
+      "equipmentId": "{{legsId}}",
+      "slot": "legs",
+      "slotIndex": 1
+    },
+    {
+      "equipmentId": "{{bootsId}}",
+      "slot": "boots",
+      "slotIndex": 1
+    },
+    {
       "equipmentId": "{{accessoryId1}}",
       "slot": "accessory",
       "slotIndex": 1
@@ -43,6 +64,7 @@ Content-Type: application/json
     }
   ]
 }
+
 
 ### 2. 查询 Build 详情，检查装备
 GET {{baseUrl}}/builds/{{buildId}}

@@ -1,173 +1,108 @@
-import { EngineModifier } from '../../engine/engine-client.service.js';
-
-import {
-  EQUIPMENT_STAT_MAPPINGS,
-  EQUIPMENT_AFFIX_MAPPINGS,
-  SKILL_EFFECT_MAPPINGS,
-  EffectMappingRule,
-} from './effect-mapping.config.js';
+import type { EngineModifier } from '../../engine/engine-client.service.js';
+import { EFFECT_CODE_MAPPINGS } from './effect-mapping.config.js';
 
 export interface UnmappedEffect {
   source: string;
   name: string;
   value: string;
+  code?: string;
   reason: string;
 }
 
 export interface MappingResult {
-  modifiers: EngineModifier[];
-  unmapped: UnmappedEffect[];
-}
-
-function parseNumericValue(rawValue: string, unit?: string): number | null {
-  const value = rawValue.trim();
-
-  if (!value) {
-    return null;
-  }
-
-  // 只接受明确的数值格式，例如：
-  // 250、10%、1.5、-20
-  const match = value.match(/^(-?\d+(?:\.\d+)?)\s*(%)?$/);
-
-  if (!match) {
-    return null;
-  }
-
-  const numericValue = Number(match[1]);
-
-  if (!Number.isFinite(numericValue)) {
-    return null;
-  }
-
-  if (match[2] === '%' || unit === '%') {
-    return numericValue / 100;
-  }
-
-  return numericValue;
-}
-
-function mapEffect(
-  name: string,
-  rawValue: string,
-  source: string,
-  rule: EffectMappingRule | undefined,
-  unit?: string,
-): {
   modifier?: EngineModifier;
   unmapped?: UnmappedEffect;
-} {
-  if (!rule) {
-    return {
-      unmapped: {
-        source,
-        name,
-        value: rawValue,
-        reason: '没有配置效果映射规则',
-      },
-    };
-  }
-
-  const value = parseNumericValue(rawValue, unit);
-
-  if (value === null) {
-    return {
-      unmapped: {
-        source,
-        name,
-        value: rawValue,
-        reason: '数值格式无法解析',
-      },
-    };
-  }
-
-  return {
-    modifier: {
-      stat: rule.stat,
-      operation: rule.operation,
-      value,
-      source: `${source}:${name}`,
-    },
-  };
 }
 
 export class EffectMapper {
-  mapEquipmentStat(name: string, value: string) {
-    return mapEffect(
-      name,
-      value,
-      'equipment_stat',
-      EQUIPMENT_STAT_MAPPINGS[name],
-    );
-  }
-
-  mapEquipmentAffix(name: string, value: string) {
-    return mapEffect(
-      name,
-      value,
-      'equipment_affix',
-      EQUIPMENT_AFFIX_MAPPINGS[name],
-    );
-  }
-
-  mapSkillEffect(
-    effectType: string,
-    target: string | null,
-    value: string,
-    unit: string | null,
-  ) {
-    const key = `${effectType}:${target ?? ''}`;
-
-    return mapEffect(
-      key,
-      value,
-      'skill_effect',
-      SKILL_EFFECT_MAPPINGS[key],
-      unit ?? undefined,
-    );
-  }
-
-  mapAll(
-    effects: Array<{
-      name: string;
-      value: string;
-      source: 'equipment_stat' | 'equipment_affix' | 'skill_effect';
-      effectType?: string;
-      target?: string | null;
-      unit?: string | null;
-    }>,
+  map(
+    code: string | undefined,
+    name: string,
+    rawValue: string | null | undefined,
+    source: string,
   ): MappingResult {
-    const modifiers: EngineModifier[] = [];
-    const unmapped: UnmappedEffect[] = [];
+    if (!code) {
+      return {
+        unmapped: {
+          source,
+          name,
+          value: rawValue ?? '',
+          reason: 'NO_EFFECT_DEFINITION',
+        },
+      };
+    }
 
-    for (const effect of effects) {
-      let result;
+    const rule = EFFECT_CODE_MAPPINGS[code];
 
-      if (effect.source === 'equipment_stat') {
-        result = this.mapEquipmentStat(effect.name, effect.value);
-      } else if (effect.source === 'equipment_affix') {
-        result = this.mapEquipmentAffix(effect.name, effect.value);
-      } else {
-        result = this.mapSkillEffect(
-          effect.effectType!,
-          effect.target ?? null,
-          effect.value,
-          effect.unit ?? null,
-        );
-      }
+    if (!rule) {
+      return {
+        unmapped: {
+          source,
+          name,
+          value: rawValue ?? '',
+          code,
+          reason: 'UNSUPPORTED_EFFECT_CODE',
+        },
+      };
+    }
 
-      if (result.modifier) {
-        modifiers.push(result.modifier);
-      }
+    const parsed = this.parseValue(rawValue, rule.unit);
 
-      if (result.unmapped) {
-        unmapped.push(result.unmapped);
-      }
+    if (parsed.value === null) {
+      return {
+        unmapped: {
+          source,
+          name,
+          value: rawValue ?? '',
+          code,
+          reason: parsed.reason ?? '',
+        },
+      };
     }
 
     return {
-      modifiers,
-      unmapped,
+      modifier: {
+        stat: rule.stat,
+        operation: rule.operation,
+        value: parsed.value,
+        source,
+      },
     };
+  }
+
+  private parseValue(
+    rawValue: string | null | undefined,
+    unit: 'number' | 'percent',
+  ): { value: number | null; reason?: string } {
+    if (rawValue == null || rawValue.trim() === '') {
+      return { value: null, reason: 'EMPTY_VALUE' };
+    }
+
+    const raw = rawValue.trim();
+
+    if (unit === 'percent') {
+      // 装备词条通常是单独的百分比，例如 7.9%。
+      // 套装奖励描述可能是「强攻击伤害 +7.9%」，因此允许提取描述中的百分比。
+      const match = raw.match(/(-?\d+(?:\.\d+)?)\s*%/);
+
+      if (!match) {
+        return { value: null, reason: 'EXPECTED_PERCENT_VALUE' };
+      }
+
+      return {
+        value: Number(match[1]) / 100,
+      };
+    }
+
+    // 普通数值必须是纯数字，不把百分比误当成整数。
+    if (raw.includes('%')) {
+      return { value: null, reason: 'UNEXPECTED_PERCENT_VALUE' };
+    }
+
+    if (!/^-?\d+(?:\.\d+)?$/.test(raw)) {
+      return { value: null, reason: 'INVALID_NUMBER_FORMAT' };
+    }
+
+    return { value: Number(raw) };
   }
 }

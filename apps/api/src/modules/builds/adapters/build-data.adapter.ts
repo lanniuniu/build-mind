@@ -1,7 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 
 import { PrismaService } from '@/src/prisma/prisma.service.js';
-import { EffectMapper } from './effect-mapper.js';
+import { EffectMapper, UnmappedEffect } from './effect-mapper.js';
 
 @Injectable()
 export class BuildDataAdapter {
@@ -11,35 +11,32 @@ export class BuildDataAdapter {
 
   async adapt(buildId: string) {
     const build = await this.prisma.build.findUnique({
-      where: {
-        id: buildId,
-      },
+      where: { id: buildId },
       include: {
         equipments: {
           include: {
             equipment: {
               include: {
                 stats: {
-                  orderBy: {
-                    sortOrder: 'asc',
+                  orderBy: { sortOrder: 'asc' },
+                  include: {
+                    effectDefinition: true,
                   },
                 },
                 affixes: {
-                  orderBy: {
-                    sortOrder: 'asc',
+                  orderBy: { sortOrder: 'asc' },
+                  include: {
+                    effectDefinition: true,
                   },
                 },
-              },
-            },
-          },
-        },
-        skills: {
-          include: {
-            skill: {
-              include: {
-                effects: {
-                  orderBy: {
-                    sortOrder: 'asc',
+                set: {
+                  include: {
+                    bonuses: {
+                      orderBy: { requiredCount: 'asc' },
+                      include: {
+                        effectDefinition: true,
+                      },
+                    },
                   },
                 },
               },
@@ -53,101 +50,85 @@ export class BuildDataAdapter {
       throw new NotFoundException('Build 不存在');
     }
 
-    const effects = [];
+    const modifiers = [];
+    const unmapped: UnmappedEffect[] = [];
 
-    for (const item of build.equipments) {
-      const equipment = item.equipment;
+    // 1. 处理装备基础属性和词条
+    for (const buildEquipment of build.equipments) {
+      const equipment = buildEquipment.equipment;
 
       for (const stat of equipment.stats) {
-        effects.push({
-          name: stat.name,
-          value: stat.value,
-          source: 'equipment_stat' as const,
-        });
+        const result = this.mapper.map(
+          stat.effectDefinition?.code,
+          stat.name,
+          stat.value,
+          `equipment_stat:${equipment.name}`,
+        );
+
+        if (result.modifier) modifiers.push(result.modifier);
+        if (result.unmapped) unmapped.push(result.unmapped);
       }
 
       for (const affix of equipment.affixes) {
-        if (affix.value === null) {
-          continue;
-        }
+        const result = this.mapper.map(
+          affix.effectDefinition?.code,
+          affix.name,
+          affix.value,
+          `equipment_affix:${equipment.name}`,
+        );
 
-        effects.push({
-          name: affix.name,
-          value: affix.value,
-          source: 'equipment_affix' as const,
-        });
+        if (result.modifier) modifiers.push(result.modifier);
+        if (result.unmapped) unmapped.push(result.unmapped);
       }
     }
 
-    for (const item of build.skills) {
-      const skill = item.skill;
+    // 2. 统计 Build 中实际装备的套装件数
+    const setCounts = new Map<string, number>();
+    const sets = new Map<
+      string,
+      (typeof build.equipments)[number]['equipment']['set']
+    >();
 
-      for (const effect of skill.effects) {
-        // 指定等级的效果，只在对应技能等级生效。
-        // level 为 null 时表示所有等级适用。
-        if (effect.level !== null && effect.level !== item.level) {
-          continue;
-        }
+    for (const item of build.equipments) {
+      const set = item.equipment.set;
 
-        effects.push({
-          name: effect.effectType,
-          value: effect.value,
-          source: 'skill_effect' as const,
-          effectType: effect.effectType,
-          target: effect.target,
-          unit: effect.unit,
-        });
-      }
+      if (!set) continue;
+
+      setCounts.set(set.id, (setCounts.get(set.id) ?? 0) + 1);
+      sets.set(set.id, set);
     }
 
-    console.log('========== Build Data Debug ==========');
+    // 3. 累计激活套装奖励
+    // 例如装备 6 件时，2/3/4/5/6 件档位全部生效。
+    for (const [setId, equippedCount] of setCounts) {
+      const set = sets.get(setId);
 
-    console.log('Build ID:', build.id);
+      if (!set) continue;
 
-    console.log('Equipment count:', build.equipments.length);
+      for (const bonus of set.bonuses) {
+        if (bonus.requiredCount > equippedCount) continue;
 
-    console.log('Skill count:', build.skills.length);
+        const result = this.mapper.map(
+          bonus.effectDefinition?.code,
+          bonus.name,
+          bonus.description,
+          `equipment_set_bonus:${set.name}:${bonus.requiredCount}件`,
+        );
 
-    console.log(
-      'Equipment details:',
-      build.equipments.map((item) => ({
-        equipmentId: item.equipment.id,
-        name: item.equipment.name,
-        statsCount: item.equipment.stats.length,
-        affixesCount: item.equipment.affixes.length,
-      })),
-    );
-
-    console.log(
-      'Skill details:',
-      build.skills.map((item) => ({
-        skillId: item.skill.id,
-        name: item.skill.name,
-        level: item.level,
-        effectsCount: item.skill.effects.length,
-      })),
-    );
-
-    console.log('Raw effects:', effects);
-
-    const mapping = this.mapper.mapAll(effects);
-
-    console.log('Mapped modifiers:', mapping.modifiers);
-
-    console.log('Unmapped effects:', mapping.unmapped);
-
-    console.log('======================================');
+        if (result.modifier) modifiers.push(result.modifier);
+        if (result.unmapped) unmapped.push(result.unmapped);
+      }
+    }
 
     return {
       buildId: build.id,
       gameVersionId: build.gameVersionId,
 
-      // 当前尚未建立真实游戏基础属性模型。
-      // 暂时保持为空，后续从角色基础属性模型读取。
+      // 当前阶段不将装备属性擅自当成角色基础属性。
       baseStats: {},
 
-      modifiers: mapping.modifiers,
-      unmapped: mapping.unmapped,
+      modifiers,
+      unmapped,
     };
   }
 }

@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 
 import { EngineClientService } from '../engine/engine-client.service.js';
 import { BuildDataAdapter } from './adapters/build-data.adapter.js';
@@ -11,10 +11,10 @@ export class BuildCalculationService {
   ) {}
 
   async calculate(buildId: string) {
-    // 1. 查询 Build，提取装备、技能及其效果
+    // 1. 查询 Build，提取装备及其效果
     const data = await this.adapter.adapt(buildId);
 
-    // 2. 将适配后的数据交给 Engine
+    // 2. 将装备效果交给计算引擎
     const result = await this.engine.calculate({
       buildId: data.buildId,
       gameVersionId: data.gameVersionId,
@@ -30,7 +30,7 @@ export class BuildCalculationService {
       throw new Error('计算引擎返回的 Build 标识不匹配');
     }
 
-    // 4. 返回计算结果，同时保留未映射效果供调试
+    // 4. 返回计算结果和未映射效果
     return {
       ...result,
       mapping: {
