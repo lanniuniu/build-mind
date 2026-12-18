@@ -223,6 +223,7 @@ export type EffectDefinitionWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"EffectDefinition"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"EffectDefinition"> | Date | string
   version?: Prisma.XOR<Prisma.GameVersionScalarRelationFilter, Prisma.GameVersionWhereInput>
+  equipmentStats?: Prisma.EquipmentStatListRelationFilter
   equipmentAffixes?: Prisma.EquipmentAffixListRelationFilter
   setBonuses?: Prisma.EquipmentSetBonusListRelationFilter
   skillEffects?: Prisma.SkillEffectListRelationFilter
@@ -240,6 +241,7 @@ export type EffectDefinitionOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   version?: Prisma.GameVersionOrderByWithRelationInput
+  equipmentStats?: Prisma.EquipmentStatOrderByRelationAggregateInput
   equipmentAffixes?: Prisma.EquipmentAffixOrderByRelationAggregateInput
   setBonuses?: Prisma.EquipmentSetBonusOrderByRelationAggregateInput
   skillEffects?: Prisma.SkillEffectOrderByRelationAggregateInput
@@ -262,6 +264,7 @@ export type EffectDefinitionWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"EffectDefinition"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"EffectDefinition"> | Date | string
   version?: Prisma.XOR<Prisma.GameVersionScalarRelationFilter, Prisma.GameVersionWhereInput>
+  equipmentStats?: Prisma.EquipmentStatListRelationFilter
   equipmentAffixes?: Prisma.EquipmentAffixListRelationFilter
   setBonuses?: Prisma.EquipmentSetBonusListRelationFilter
   skillEffects?: Prisma.SkillEffectListRelationFilter
@@ -310,6 +313,7 @@ export type EffectDefinitionCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   version: Prisma.GameVersionCreateNestedOneWithoutEffectDefinitionsInput
+  equipmentStats?: Prisma.EquipmentStatCreateNestedManyWithoutEffectDefinitionInput
   equipmentAffixes?: Prisma.EquipmentAffixCreateNestedManyWithoutEffectDefinitionInput
   setBonuses?: Prisma.EquipmentSetBonusCreateNestedManyWithoutEffectDefinitionInput
   skillEffects?: Prisma.SkillEffectCreateNestedManyWithoutEffectDefinitionInput
@@ -326,6 +330,7 @@ export type EffectDefinitionUncheckedCreateInput = {
   verified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  equipmentStats?: Prisma.EquipmentStatUncheckedCreateNestedManyWithoutEffectDefinitionInput
   equipmentAffixes?: Prisma.EquipmentAffixUncheckedCreateNestedManyWithoutEffectDefinitionInput
   setBonuses?: Prisma.EquipmentSetBonusUncheckedCreateNestedManyWithoutEffectDefinitionInput
   skillEffects?: Prisma.SkillEffectUncheckedCreateNestedManyWithoutEffectDefinitionInput
@@ -342,6 +347,7 @@ export type EffectDefinitionUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   version?: Prisma.GameVersionUpdateOneRequiredWithoutEffectDefinitionsNestedInput
+  equipmentStats?: Prisma.EquipmentStatUpdateManyWithoutEffectDefinitionNestedInput
   equipmentAffixes?: Prisma.EquipmentAffixUpdateManyWithoutEffectDefinitionNestedInput
   setBonuses?: Prisma.EquipmentSetBonusUpdateManyWithoutEffectDefinitionNestedInput
   skillEffects?: Prisma.SkillEffectUpdateManyWithoutEffectDefinitionNestedInput
@@ -358,6 +364,7 @@ export type EffectDefinitionUncheckedUpdateInput = {
   verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  equipmentStats?: Prisma.EquipmentStatUncheckedUpdateManyWithoutEffectDefinitionNestedInput
   equipmentAffixes?: Prisma.EquipmentAffixUncheckedUpdateManyWithoutEffectDefinitionNestedInput
   setBonuses?: Prisma.EquipmentSetBonusUncheckedUpdateManyWithoutEffectDefinitionNestedInput
   skillEffects?: Prisma.SkillEffectUncheckedUpdateManyWithoutEffectDefinitionNestedInput
@@ -508,6 +515,22 @@ export type EffectDefinitionUncheckedUpdateManyWithoutVersionNestedInput = {
   deleteMany?: Prisma.EffectDefinitionScalarWhereInput | Prisma.EffectDefinitionScalarWhereInput[]
 }
 
+export type EffectDefinitionCreateNestedOneWithoutEquipmentStatsInput = {
+  create?: Prisma.XOR<Prisma.EffectDefinitionCreateWithoutEquipmentStatsInput, Prisma.EffectDefinitionUncheckedCreateWithoutEquipmentStatsInput>
+  connectOrCreate?: Prisma.EffectDefinitionCreateOrConnectWithoutEquipmentStatsInput
+  connect?: Prisma.EffectDefinitionWhereUniqueInput
+}
+
+export type EffectDefinitionUpdateOneWithoutEquipmentStatsNestedInput = {
+  create?: Prisma.XOR<Prisma.EffectDefinitionCreateWithoutEquipmentStatsInput, Prisma.EffectDefinitionUncheckedCreateWithoutEquipmentStatsInput>
+  connectOrCreate?: Prisma.EffectDefinitionCreateOrConnectWithoutEquipmentStatsInput
+  upsert?: Prisma.EffectDefinitionUpsertWithoutEquipmentStatsInput
+  disconnect?: Prisma.EffectDefinitionWhereInput | boolean
+  delete?: Prisma.EffectDefinitionWhereInput | boolean
+  connect?: Prisma.EffectDefinitionWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.EffectDefinitionUpdateToOneWithWhereWithoutEquipmentStatsInput, Prisma.EffectDefinitionUpdateWithoutEquipmentStatsInput>, Prisma.EffectDefinitionUncheckedUpdateWithoutEquipmentStatsInput>
+}
+
 export type EffectDefinitionCreateNestedOneWithoutEquipmentAffixesInput = {
   create?: Prisma.XOR<Prisma.EffectDefinitionCreateWithoutEquipmentAffixesInput, Prisma.EffectDefinitionUncheckedCreateWithoutEquipmentAffixesInput>
   connectOrCreate?: Prisma.EffectDefinitionCreateOrConnectWithoutEquipmentAffixesInput
@@ -566,6 +589,7 @@ export type EffectDefinitionCreateWithoutVersionInput = {
   verified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  equipmentStats?: Prisma.EquipmentStatCreateNestedManyWithoutEffectDefinitionInput
   equipmentAffixes?: Prisma.EquipmentAffixCreateNestedManyWithoutEffectDefinitionInput
   setBonuses?: Prisma.EquipmentSetBonusCreateNestedManyWithoutEffectDefinitionInput
   skillEffects?: Prisma.SkillEffectCreateNestedManyWithoutEffectDefinitionInput
@@ -581,6 +605,7 @@ export type EffectDefinitionUncheckedCreateWithoutVersionInput = {
   verified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  equipmentStats?: Prisma.EquipmentStatUncheckedCreateNestedManyWithoutEffectDefinitionInput
   equipmentAffixes?: Prisma.EquipmentAffixUncheckedCreateNestedManyWithoutEffectDefinitionInput
   setBonuses?: Prisma.EquipmentSetBonusUncheckedCreateNestedManyWithoutEffectDefinitionInput
   skillEffects?: Prisma.SkillEffectUncheckedCreateNestedManyWithoutEffectDefinitionInput
@@ -628,6 +653,86 @@ export type EffectDefinitionScalarWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"EffectDefinition"> | Date | string
 }
 
+export type EffectDefinitionCreateWithoutEquipmentStatsInput = {
+  id?: string
+  code: string
+  name: string
+  category: string
+  description?: string | null
+  source?: string | null
+  verified?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  version: Prisma.GameVersionCreateNestedOneWithoutEffectDefinitionsInput
+  equipmentAffixes?: Prisma.EquipmentAffixCreateNestedManyWithoutEffectDefinitionInput
+  setBonuses?: Prisma.EquipmentSetBonusCreateNestedManyWithoutEffectDefinitionInput
+  skillEffects?: Prisma.SkillEffectCreateNestedManyWithoutEffectDefinitionInput
+}
+
+export type EffectDefinitionUncheckedCreateWithoutEquipmentStatsInput = {
+  id?: string
+  gameVersionId: string
+  code: string
+  name: string
+  category: string
+  description?: string | null
+  source?: string | null
+  verified?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  equipmentAffixes?: Prisma.EquipmentAffixUncheckedCreateNestedManyWithoutEffectDefinitionInput
+  setBonuses?: Prisma.EquipmentSetBonusUncheckedCreateNestedManyWithoutEffectDefinitionInput
+  skillEffects?: Prisma.SkillEffectUncheckedCreateNestedManyWithoutEffectDefinitionInput
+}
+
+export type EffectDefinitionCreateOrConnectWithoutEquipmentStatsInput = {
+  where: Prisma.EffectDefinitionWhereUniqueInput
+  create: Prisma.XOR<Prisma.EffectDefinitionCreateWithoutEquipmentStatsInput, Prisma.EffectDefinitionUncheckedCreateWithoutEquipmentStatsInput>
+}
+
+export type EffectDefinitionUpsertWithoutEquipmentStatsInput = {
+  update: Prisma.XOR<Prisma.EffectDefinitionUpdateWithoutEquipmentStatsInput, Prisma.EffectDefinitionUncheckedUpdateWithoutEquipmentStatsInput>
+  create: Prisma.XOR<Prisma.EffectDefinitionCreateWithoutEquipmentStatsInput, Prisma.EffectDefinitionUncheckedCreateWithoutEquipmentStatsInput>
+  where?: Prisma.EffectDefinitionWhereInput
+}
+
+export type EffectDefinitionUpdateToOneWithWhereWithoutEquipmentStatsInput = {
+  where?: Prisma.EffectDefinitionWhereInput
+  data: Prisma.XOR<Prisma.EffectDefinitionUpdateWithoutEquipmentStatsInput, Prisma.EffectDefinitionUncheckedUpdateWithoutEquipmentStatsInput>
+}
+
+export type EffectDefinitionUpdateWithoutEquipmentStatsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  version?: Prisma.GameVersionUpdateOneRequiredWithoutEffectDefinitionsNestedInput
+  equipmentAffixes?: Prisma.EquipmentAffixUpdateManyWithoutEffectDefinitionNestedInput
+  setBonuses?: Prisma.EquipmentSetBonusUpdateManyWithoutEffectDefinitionNestedInput
+  skillEffects?: Prisma.SkillEffectUpdateManyWithoutEffectDefinitionNestedInput
+}
+
+export type EffectDefinitionUncheckedUpdateWithoutEquipmentStatsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  gameVersionId?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  equipmentAffixes?: Prisma.EquipmentAffixUncheckedUpdateManyWithoutEffectDefinitionNestedInput
+  setBonuses?: Prisma.EquipmentSetBonusUncheckedUpdateManyWithoutEffectDefinitionNestedInput
+  skillEffects?: Prisma.SkillEffectUncheckedUpdateManyWithoutEffectDefinitionNestedInput
+}
+
 export type EffectDefinitionCreateWithoutEquipmentAffixesInput = {
   id?: string
   code: string
@@ -639,6 +744,7 @@ export type EffectDefinitionCreateWithoutEquipmentAffixesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   version: Prisma.GameVersionCreateNestedOneWithoutEffectDefinitionsInput
+  equipmentStats?: Prisma.EquipmentStatCreateNestedManyWithoutEffectDefinitionInput
   setBonuses?: Prisma.EquipmentSetBonusCreateNestedManyWithoutEffectDefinitionInput
   skillEffects?: Prisma.SkillEffectCreateNestedManyWithoutEffectDefinitionInput
 }
@@ -654,6 +760,7 @@ export type EffectDefinitionUncheckedCreateWithoutEquipmentAffixesInput = {
   verified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  equipmentStats?: Prisma.EquipmentStatUncheckedCreateNestedManyWithoutEffectDefinitionInput
   setBonuses?: Prisma.EquipmentSetBonusUncheckedCreateNestedManyWithoutEffectDefinitionInput
   skillEffects?: Prisma.SkillEffectUncheckedCreateNestedManyWithoutEffectDefinitionInput
 }
@@ -685,6 +792,7 @@ export type EffectDefinitionUpdateWithoutEquipmentAffixesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   version?: Prisma.GameVersionUpdateOneRequiredWithoutEffectDefinitionsNestedInput
+  equipmentStats?: Prisma.EquipmentStatUpdateManyWithoutEffectDefinitionNestedInput
   setBonuses?: Prisma.EquipmentSetBonusUpdateManyWithoutEffectDefinitionNestedInput
   skillEffects?: Prisma.SkillEffectUpdateManyWithoutEffectDefinitionNestedInput
 }
@@ -700,6 +808,7 @@ export type EffectDefinitionUncheckedUpdateWithoutEquipmentAffixesInput = {
   verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  equipmentStats?: Prisma.EquipmentStatUncheckedUpdateManyWithoutEffectDefinitionNestedInput
   setBonuses?: Prisma.EquipmentSetBonusUncheckedUpdateManyWithoutEffectDefinitionNestedInput
   skillEffects?: Prisma.SkillEffectUncheckedUpdateManyWithoutEffectDefinitionNestedInput
 }
@@ -715,6 +824,7 @@ export type EffectDefinitionCreateWithoutSetBonusesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   version: Prisma.GameVersionCreateNestedOneWithoutEffectDefinitionsInput
+  equipmentStats?: Prisma.EquipmentStatCreateNestedManyWithoutEffectDefinitionInput
   equipmentAffixes?: Prisma.EquipmentAffixCreateNestedManyWithoutEffectDefinitionInput
   skillEffects?: Prisma.SkillEffectCreateNestedManyWithoutEffectDefinitionInput
 }
@@ -730,6 +840,7 @@ export type EffectDefinitionUncheckedCreateWithoutSetBonusesInput = {
   verified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  equipmentStats?: Prisma.EquipmentStatUncheckedCreateNestedManyWithoutEffectDefinitionInput
   equipmentAffixes?: Prisma.EquipmentAffixUncheckedCreateNestedManyWithoutEffectDefinitionInput
   skillEffects?: Prisma.SkillEffectUncheckedCreateNestedManyWithoutEffectDefinitionInput
 }
@@ -761,6 +872,7 @@ export type EffectDefinitionUpdateWithoutSetBonusesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   version?: Prisma.GameVersionUpdateOneRequiredWithoutEffectDefinitionsNestedInput
+  equipmentStats?: Prisma.EquipmentStatUpdateManyWithoutEffectDefinitionNestedInput
   equipmentAffixes?: Prisma.EquipmentAffixUpdateManyWithoutEffectDefinitionNestedInput
   skillEffects?: Prisma.SkillEffectUpdateManyWithoutEffectDefinitionNestedInput
 }
@@ -776,6 +888,7 @@ export type EffectDefinitionUncheckedUpdateWithoutSetBonusesInput = {
   verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  equipmentStats?: Prisma.EquipmentStatUncheckedUpdateManyWithoutEffectDefinitionNestedInput
   equipmentAffixes?: Prisma.EquipmentAffixUncheckedUpdateManyWithoutEffectDefinitionNestedInput
   skillEffects?: Prisma.SkillEffectUncheckedUpdateManyWithoutEffectDefinitionNestedInput
 }
@@ -791,6 +904,7 @@ export type EffectDefinitionCreateWithoutSkillEffectsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   version: Prisma.GameVersionCreateNestedOneWithoutEffectDefinitionsInput
+  equipmentStats?: Prisma.EquipmentStatCreateNestedManyWithoutEffectDefinitionInput
   equipmentAffixes?: Prisma.EquipmentAffixCreateNestedManyWithoutEffectDefinitionInput
   setBonuses?: Prisma.EquipmentSetBonusCreateNestedManyWithoutEffectDefinitionInput
 }
@@ -806,6 +920,7 @@ export type EffectDefinitionUncheckedCreateWithoutSkillEffectsInput = {
   verified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  equipmentStats?: Prisma.EquipmentStatUncheckedCreateNestedManyWithoutEffectDefinitionInput
   equipmentAffixes?: Prisma.EquipmentAffixUncheckedCreateNestedManyWithoutEffectDefinitionInput
   setBonuses?: Prisma.EquipmentSetBonusUncheckedCreateNestedManyWithoutEffectDefinitionInput
 }
@@ -837,6 +952,7 @@ export type EffectDefinitionUpdateWithoutSkillEffectsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   version?: Prisma.GameVersionUpdateOneRequiredWithoutEffectDefinitionsNestedInput
+  equipmentStats?: Prisma.EquipmentStatUpdateManyWithoutEffectDefinitionNestedInput
   equipmentAffixes?: Prisma.EquipmentAffixUpdateManyWithoutEffectDefinitionNestedInput
   setBonuses?: Prisma.EquipmentSetBonusUpdateManyWithoutEffectDefinitionNestedInput
 }
@@ -852,6 +968,7 @@ export type EffectDefinitionUncheckedUpdateWithoutSkillEffectsInput = {
   verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  equipmentStats?: Prisma.EquipmentStatUncheckedUpdateManyWithoutEffectDefinitionNestedInput
   equipmentAffixes?: Prisma.EquipmentAffixUncheckedUpdateManyWithoutEffectDefinitionNestedInput
   setBonuses?: Prisma.EquipmentSetBonusUncheckedUpdateManyWithoutEffectDefinitionNestedInput
 }
@@ -878,6 +995,7 @@ export type EffectDefinitionUpdateWithoutVersionInput = {
   verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  equipmentStats?: Prisma.EquipmentStatUpdateManyWithoutEffectDefinitionNestedInput
   equipmentAffixes?: Prisma.EquipmentAffixUpdateManyWithoutEffectDefinitionNestedInput
   setBonuses?: Prisma.EquipmentSetBonusUpdateManyWithoutEffectDefinitionNestedInput
   skillEffects?: Prisma.SkillEffectUpdateManyWithoutEffectDefinitionNestedInput
@@ -893,6 +1011,7 @@ export type EffectDefinitionUncheckedUpdateWithoutVersionInput = {
   verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  equipmentStats?: Prisma.EquipmentStatUncheckedUpdateManyWithoutEffectDefinitionNestedInput
   equipmentAffixes?: Prisma.EquipmentAffixUncheckedUpdateManyWithoutEffectDefinitionNestedInput
   setBonuses?: Prisma.EquipmentSetBonusUncheckedUpdateManyWithoutEffectDefinitionNestedInput
   skillEffects?: Prisma.SkillEffectUncheckedUpdateManyWithoutEffectDefinitionNestedInput
@@ -916,12 +1035,14 @@ export type EffectDefinitionUncheckedUpdateManyWithoutVersionInput = {
  */
 
 export type EffectDefinitionCountOutputType = {
+  equipmentStats: number
   equipmentAffixes: number
   setBonuses: number
   skillEffects: number
 }
 
 export type EffectDefinitionCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  equipmentStats?: boolean | EffectDefinitionCountOutputTypeCountEquipmentStatsArgs
   equipmentAffixes?: boolean | EffectDefinitionCountOutputTypeCountEquipmentAffixesArgs
   setBonuses?: boolean | EffectDefinitionCountOutputTypeCountSetBonusesArgs
   skillEffects?: boolean | EffectDefinitionCountOutputTypeCountSkillEffectsArgs
@@ -935,6 +1056,13 @@ export type EffectDefinitionCountOutputTypeDefaultArgs<ExtArgs extends runtime.T
    * Select specific fields to fetch from the EffectDefinitionCountOutputType
    */
   select?: Prisma.EffectDefinitionCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * EffectDefinitionCountOutputType without action
+ */
+export type EffectDefinitionCountOutputTypeCountEquipmentStatsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.EquipmentStatWhereInput
 }
 
 /**
@@ -971,6 +1099,7 @@ export type EffectDefinitionSelect<ExtArgs extends runtime.Types.Extensions.Inte
   createdAt?: boolean
   updatedAt?: boolean
   version?: boolean | Prisma.GameVersionDefaultArgs<ExtArgs>
+  equipmentStats?: boolean | Prisma.EffectDefinition$equipmentStatsArgs<ExtArgs>
   equipmentAffixes?: boolean | Prisma.EffectDefinition$equipmentAffixesArgs<ExtArgs>
   setBonuses?: boolean | Prisma.EffectDefinition$setBonusesArgs<ExtArgs>
   skillEffects?: boolean | Prisma.EffectDefinition$skillEffectsArgs<ExtArgs>
@@ -995,6 +1124,7 @@ export type EffectDefinitionSelectScalar = {
 export type EffectDefinitionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "gameVersionId" | "code" | "name" | "category" | "description" | "source" | "verified" | "createdAt" | "updatedAt", ExtArgs["result"]["effectDefinition"]>
 export type EffectDefinitionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   version?: boolean | Prisma.GameVersionDefaultArgs<ExtArgs>
+  equipmentStats?: boolean | Prisma.EffectDefinition$equipmentStatsArgs<ExtArgs>
   equipmentAffixes?: boolean | Prisma.EffectDefinition$equipmentAffixesArgs<ExtArgs>
   setBonuses?: boolean | Prisma.EffectDefinition$setBonusesArgs<ExtArgs>
   skillEffects?: boolean | Prisma.EffectDefinition$skillEffectsArgs<ExtArgs>
@@ -1005,6 +1135,7 @@ export type $EffectDefinitionPayload<ExtArgs extends runtime.Types.Extensions.In
   name: "EffectDefinition"
   objects: {
     version: Prisma.$GameVersionPayload<ExtArgs>
+    equipmentStats: Prisma.$EquipmentStatPayload<ExtArgs>[]
     equipmentAffixes: Prisma.$EquipmentAffixPayload<ExtArgs>[]
     setBonuses: Prisma.$EquipmentSetBonusPayload<ExtArgs>[]
     skillEffects: Prisma.$SkillEffectPayload<ExtArgs>[]
@@ -1361,6 +1492,7 @@ readonly fields: EffectDefinitionFieldRefs;
 export interface Prisma__EffectDefinitionClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   version<T extends Prisma.GameVersionDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.GameVersionDefaultArgs<ExtArgs>>): Prisma.Prisma__GameVersionClient<runtime.Types.Result.GetResult<Prisma.$GameVersionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  equipmentStats<T extends Prisma.EffectDefinition$equipmentStatsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.EffectDefinition$equipmentStatsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EquipmentStatPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   equipmentAffixes<T extends Prisma.EffectDefinition$equipmentAffixesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.EffectDefinition$equipmentAffixesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EquipmentAffixPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   setBonuses<T extends Prisma.EffectDefinition$setBonusesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.EffectDefinition$setBonusesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EquipmentSetBonusPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   skillEffects<T extends Prisma.EffectDefinition$skillEffectsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.EffectDefinition$skillEffectsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SkillEffectPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -1748,6 +1880,30 @@ export type EffectDefinitionDeleteManyArgs<ExtArgs extends runtime.Types.Extensi
    * Limit how many EffectDefinitions to delete.
    */
   limit?: number
+}
+
+/**
+ * EffectDefinition.equipmentStats
+ */
+export type EffectDefinition$equipmentStatsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the EquipmentStat
+   */
+  select?: Prisma.EquipmentStatSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the EquipmentStat
+   */
+  omit?: Prisma.EquipmentStatOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EquipmentStatInclude<ExtArgs> | null
+  where?: Prisma.EquipmentStatWhereInput
+  orderBy?: Prisma.EquipmentStatOrderByWithRelationInput | Prisma.EquipmentStatOrderByWithRelationInput[]
+  cursor?: Prisma.EquipmentStatWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.EquipmentStatScalarFieldEnum | Prisma.EquipmentStatScalarFieldEnum[]
 }
 
 /**

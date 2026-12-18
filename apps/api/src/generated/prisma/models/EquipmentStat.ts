@@ -40,6 +40,7 @@ export type EquipmentStatMinAggregateOutputType = {
   name: string | null
   value: string | null
   sortOrder: number | null
+  effectDefinitionId: string | null
 }
 
 export type EquipmentStatMaxAggregateOutputType = {
@@ -48,6 +49,7 @@ export type EquipmentStatMaxAggregateOutputType = {
   name: string | null
   value: string | null
   sortOrder: number | null
+  effectDefinitionId: string | null
 }
 
 export type EquipmentStatCountAggregateOutputType = {
@@ -56,6 +58,7 @@ export type EquipmentStatCountAggregateOutputType = {
   name: number
   value: number
   sortOrder: number
+  effectDefinitionId: number
   _all: number
 }
 
@@ -74,6 +77,7 @@ export type EquipmentStatMinAggregateInputType = {
   name?: true
   value?: true
   sortOrder?: true
+  effectDefinitionId?: true
 }
 
 export type EquipmentStatMaxAggregateInputType = {
@@ -82,6 +86,7 @@ export type EquipmentStatMaxAggregateInputType = {
   name?: true
   value?: true
   sortOrder?: true
+  effectDefinitionId?: true
 }
 
 export type EquipmentStatCountAggregateInputType = {
@@ -90,6 +95,7 @@ export type EquipmentStatCountAggregateInputType = {
   name?: true
   value?: true
   sortOrder?: true
+  effectDefinitionId?: true
   _all?: true
 }
 
@@ -185,6 +191,7 @@ export type EquipmentStatGroupByOutputType = {
   name: string
   value: string
   sortOrder: number
+  effectDefinitionId: string | null
   _count: EquipmentStatCountAggregateOutputType | null
   _avg: EquipmentStatAvgAggregateOutputType | null
   _sum: EquipmentStatSumAggregateOutputType | null
@@ -216,6 +223,8 @@ export type EquipmentStatWhereInput = {
   name?: Prisma.StringFilter<"EquipmentStat"> | string
   value?: Prisma.StringFilter<"EquipmentStat"> | string
   sortOrder?: Prisma.IntFilter<"EquipmentStat"> | number
+  effectDefinitionId?: Prisma.StringNullableFilter<"EquipmentStat"> | string | null
+  effectDefinition?: Prisma.XOR<Prisma.EffectDefinitionNullableScalarRelationFilter, Prisma.EffectDefinitionWhereInput> | null
   equipment?: Prisma.XOR<Prisma.EquipmentScalarRelationFilter, Prisma.EquipmentWhereInput>
 }
 
@@ -225,6 +234,8 @@ export type EquipmentStatOrderByWithRelationInput = {
   name?: Prisma.SortOrder
   value?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
+  effectDefinitionId?: Prisma.SortOrderInput | Prisma.SortOrder
+  effectDefinition?: Prisma.EffectDefinitionOrderByWithRelationInput
   equipment?: Prisma.EquipmentOrderByWithRelationInput
   _relevance?: Prisma.EquipmentStatOrderByRelevanceInput
 }
@@ -238,6 +249,8 @@ export type EquipmentStatWhereUniqueInput = Prisma.AtLeast<{
   name?: Prisma.StringFilter<"EquipmentStat"> | string
   value?: Prisma.StringFilter<"EquipmentStat"> | string
   sortOrder?: Prisma.IntFilter<"EquipmentStat"> | number
+  effectDefinitionId?: Prisma.StringNullableFilter<"EquipmentStat"> | string | null
+  effectDefinition?: Prisma.XOR<Prisma.EffectDefinitionNullableScalarRelationFilter, Prisma.EffectDefinitionWhereInput> | null
   equipment?: Prisma.XOR<Prisma.EquipmentScalarRelationFilter, Prisma.EquipmentWhereInput>
 }, "id">
 
@@ -247,6 +260,7 @@ export type EquipmentStatOrderByWithAggregationInput = {
   name?: Prisma.SortOrder
   value?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
+  effectDefinitionId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.EquipmentStatCountOrderByAggregateInput
   _avg?: Prisma.EquipmentStatAvgOrderByAggregateInput
   _max?: Prisma.EquipmentStatMaxOrderByAggregateInput
@@ -263,6 +277,7 @@ export type EquipmentStatScalarWhereWithAggregatesInput = {
   name?: Prisma.StringWithAggregatesFilter<"EquipmentStat"> | string
   value?: Prisma.StringWithAggregatesFilter<"EquipmentStat"> | string
   sortOrder?: Prisma.IntWithAggregatesFilter<"EquipmentStat"> | number
+  effectDefinitionId?: Prisma.StringNullableWithAggregatesFilter<"EquipmentStat"> | string | null
 }
 
 export type EquipmentStatCreateInput = {
@@ -270,6 +285,7 @@ export type EquipmentStatCreateInput = {
   name: string
   value: string
   sortOrder?: number
+  effectDefinition?: Prisma.EffectDefinitionCreateNestedOneWithoutEquipmentStatsInput
   equipment: Prisma.EquipmentCreateNestedOneWithoutStatsInput
 }
 
@@ -279,6 +295,7 @@ export type EquipmentStatUncheckedCreateInput = {
   name: string
   value: string
   sortOrder?: number
+  effectDefinitionId?: string | null
 }
 
 export type EquipmentStatUpdateInput = {
@@ -286,6 +303,7 @@ export type EquipmentStatUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   value?: Prisma.StringFieldUpdateOperationsInput | string
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  effectDefinition?: Prisma.EffectDefinitionUpdateOneWithoutEquipmentStatsNestedInput
   equipment?: Prisma.EquipmentUpdateOneRequiredWithoutStatsNestedInput
 }
 
@@ -295,6 +313,7 @@ export type EquipmentStatUncheckedUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   value?: Prisma.StringFieldUpdateOperationsInput | string
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  effectDefinitionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type EquipmentStatCreateManyInput = {
@@ -303,6 +322,7 @@ export type EquipmentStatCreateManyInput = {
   name: string
   value: string
   sortOrder?: number
+  effectDefinitionId?: string | null
 }
 
 export type EquipmentStatUpdateManyMutationInput = {
@@ -318,6 +338,7 @@ export type EquipmentStatUncheckedUpdateManyInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   value?: Prisma.StringFieldUpdateOperationsInput | string
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  effectDefinitionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type EquipmentStatListRelationFilter = {
@@ -342,6 +363,7 @@ export type EquipmentStatCountOrderByAggregateInput = {
   name?: Prisma.SortOrder
   value?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
+  effectDefinitionId?: Prisma.SortOrder
 }
 
 export type EquipmentStatAvgOrderByAggregateInput = {
@@ -354,6 +376,7 @@ export type EquipmentStatMaxOrderByAggregateInput = {
   name?: Prisma.SortOrder
   value?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
+  effectDefinitionId?: Prisma.SortOrder
 }
 
 export type EquipmentStatMinOrderByAggregateInput = {
@@ -362,10 +385,53 @@ export type EquipmentStatMinOrderByAggregateInput = {
   name?: Prisma.SortOrder
   value?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
+  effectDefinitionId?: Prisma.SortOrder
 }
 
 export type EquipmentStatSumOrderByAggregateInput = {
   sortOrder?: Prisma.SortOrder
+}
+
+export type EquipmentStatCreateNestedManyWithoutEffectDefinitionInput = {
+  create?: Prisma.XOR<Prisma.EquipmentStatCreateWithoutEffectDefinitionInput, Prisma.EquipmentStatUncheckedCreateWithoutEffectDefinitionInput> | Prisma.EquipmentStatCreateWithoutEffectDefinitionInput[] | Prisma.EquipmentStatUncheckedCreateWithoutEffectDefinitionInput[]
+  connectOrCreate?: Prisma.EquipmentStatCreateOrConnectWithoutEffectDefinitionInput | Prisma.EquipmentStatCreateOrConnectWithoutEffectDefinitionInput[]
+  createMany?: Prisma.EquipmentStatCreateManyEffectDefinitionInputEnvelope
+  connect?: Prisma.EquipmentStatWhereUniqueInput | Prisma.EquipmentStatWhereUniqueInput[]
+}
+
+export type EquipmentStatUncheckedCreateNestedManyWithoutEffectDefinitionInput = {
+  create?: Prisma.XOR<Prisma.EquipmentStatCreateWithoutEffectDefinitionInput, Prisma.EquipmentStatUncheckedCreateWithoutEffectDefinitionInput> | Prisma.EquipmentStatCreateWithoutEffectDefinitionInput[] | Prisma.EquipmentStatUncheckedCreateWithoutEffectDefinitionInput[]
+  connectOrCreate?: Prisma.EquipmentStatCreateOrConnectWithoutEffectDefinitionInput | Prisma.EquipmentStatCreateOrConnectWithoutEffectDefinitionInput[]
+  createMany?: Prisma.EquipmentStatCreateManyEffectDefinitionInputEnvelope
+  connect?: Prisma.EquipmentStatWhereUniqueInput | Prisma.EquipmentStatWhereUniqueInput[]
+}
+
+export type EquipmentStatUpdateManyWithoutEffectDefinitionNestedInput = {
+  create?: Prisma.XOR<Prisma.EquipmentStatCreateWithoutEffectDefinitionInput, Prisma.EquipmentStatUncheckedCreateWithoutEffectDefinitionInput> | Prisma.EquipmentStatCreateWithoutEffectDefinitionInput[] | Prisma.EquipmentStatUncheckedCreateWithoutEffectDefinitionInput[]
+  connectOrCreate?: Prisma.EquipmentStatCreateOrConnectWithoutEffectDefinitionInput | Prisma.EquipmentStatCreateOrConnectWithoutEffectDefinitionInput[]
+  upsert?: Prisma.EquipmentStatUpsertWithWhereUniqueWithoutEffectDefinitionInput | Prisma.EquipmentStatUpsertWithWhereUniqueWithoutEffectDefinitionInput[]
+  createMany?: Prisma.EquipmentStatCreateManyEffectDefinitionInputEnvelope
+  set?: Prisma.EquipmentStatWhereUniqueInput | Prisma.EquipmentStatWhereUniqueInput[]
+  disconnect?: Prisma.EquipmentStatWhereUniqueInput | Prisma.EquipmentStatWhereUniqueInput[]
+  delete?: Prisma.EquipmentStatWhereUniqueInput | Prisma.EquipmentStatWhereUniqueInput[]
+  connect?: Prisma.EquipmentStatWhereUniqueInput | Prisma.EquipmentStatWhereUniqueInput[]
+  update?: Prisma.EquipmentStatUpdateWithWhereUniqueWithoutEffectDefinitionInput | Prisma.EquipmentStatUpdateWithWhereUniqueWithoutEffectDefinitionInput[]
+  updateMany?: Prisma.EquipmentStatUpdateManyWithWhereWithoutEffectDefinitionInput | Prisma.EquipmentStatUpdateManyWithWhereWithoutEffectDefinitionInput[]
+  deleteMany?: Prisma.EquipmentStatScalarWhereInput | Prisma.EquipmentStatScalarWhereInput[]
+}
+
+export type EquipmentStatUncheckedUpdateManyWithoutEffectDefinitionNestedInput = {
+  create?: Prisma.XOR<Prisma.EquipmentStatCreateWithoutEffectDefinitionInput, Prisma.EquipmentStatUncheckedCreateWithoutEffectDefinitionInput> | Prisma.EquipmentStatCreateWithoutEffectDefinitionInput[] | Prisma.EquipmentStatUncheckedCreateWithoutEffectDefinitionInput[]
+  connectOrCreate?: Prisma.EquipmentStatCreateOrConnectWithoutEffectDefinitionInput | Prisma.EquipmentStatCreateOrConnectWithoutEffectDefinitionInput[]
+  upsert?: Prisma.EquipmentStatUpsertWithWhereUniqueWithoutEffectDefinitionInput | Prisma.EquipmentStatUpsertWithWhereUniqueWithoutEffectDefinitionInput[]
+  createMany?: Prisma.EquipmentStatCreateManyEffectDefinitionInputEnvelope
+  set?: Prisma.EquipmentStatWhereUniqueInput | Prisma.EquipmentStatWhereUniqueInput[]
+  disconnect?: Prisma.EquipmentStatWhereUniqueInput | Prisma.EquipmentStatWhereUniqueInput[]
+  delete?: Prisma.EquipmentStatWhereUniqueInput | Prisma.EquipmentStatWhereUniqueInput[]
+  connect?: Prisma.EquipmentStatWhereUniqueInput | Prisma.EquipmentStatWhereUniqueInput[]
+  update?: Prisma.EquipmentStatUpdateWithWhereUniqueWithoutEffectDefinitionInput | Prisma.EquipmentStatUpdateWithWhereUniqueWithoutEffectDefinitionInput[]
+  updateMany?: Prisma.EquipmentStatUpdateManyWithWhereWithoutEffectDefinitionInput | Prisma.EquipmentStatUpdateManyWithWhereWithoutEffectDefinitionInput[]
+  deleteMany?: Prisma.EquipmentStatScalarWhereInput | Prisma.EquipmentStatScalarWhereInput[]
 }
 
 export type EquipmentStatCreateNestedManyWithoutEquipmentInput = {
@@ -410,11 +476,66 @@ export type EquipmentStatUncheckedUpdateManyWithoutEquipmentNestedInput = {
   deleteMany?: Prisma.EquipmentStatScalarWhereInput | Prisma.EquipmentStatScalarWhereInput[]
 }
 
+export type EquipmentStatCreateWithoutEffectDefinitionInput = {
+  id?: string
+  name: string
+  value: string
+  sortOrder?: number
+  equipment: Prisma.EquipmentCreateNestedOneWithoutStatsInput
+}
+
+export type EquipmentStatUncheckedCreateWithoutEffectDefinitionInput = {
+  id?: string
+  equipmentId: string
+  name: string
+  value: string
+  sortOrder?: number
+}
+
+export type EquipmentStatCreateOrConnectWithoutEffectDefinitionInput = {
+  where: Prisma.EquipmentStatWhereUniqueInput
+  create: Prisma.XOR<Prisma.EquipmentStatCreateWithoutEffectDefinitionInput, Prisma.EquipmentStatUncheckedCreateWithoutEffectDefinitionInput>
+}
+
+export type EquipmentStatCreateManyEffectDefinitionInputEnvelope = {
+  data: Prisma.EquipmentStatCreateManyEffectDefinitionInput | Prisma.EquipmentStatCreateManyEffectDefinitionInput[]
+  skipDuplicates?: boolean
+}
+
+export type EquipmentStatUpsertWithWhereUniqueWithoutEffectDefinitionInput = {
+  where: Prisma.EquipmentStatWhereUniqueInput
+  update: Prisma.XOR<Prisma.EquipmentStatUpdateWithoutEffectDefinitionInput, Prisma.EquipmentStatUncheckedUpdateWithoutEffectDefinitionInput>
+  create: Prisma.XOR<Prisma.EquipmentStatCreateWithoutEffectDefinitionInput, Prisma.EquipmentStatUncheckedCreateWithoutEffectDefinitionInput>
+}
+
+export type EquipmentStatUpdateWithWhereUniqueWithoutEffectDefinitionInput = {
+  where: Prisma.EquipmentStatWhereUniqueInput
+  data: Prisma.XOR<Prisma.EquipmentStatUpdateWithoutEffectDefinitionInput, Prisma.EquipmentStatUncheckedUpdateWithoutEffectDefinitionInput>
+}
+
+export type EquipmentStatUpdateManyWithWhereWithoutEffectDefinitionInput = {
+  where: Prisma.EquipmentStatScalarWhereInput
+  data: Prisma.XOR<Prisma.EquipmentStatUpdateManyMutationInput, Prisma.EquipmentStatUncheckedUpdateManyWithoutEffectDefinitionInput>
+}
+
+export type EquipmentStatScalarWhereInput = {
+  AND?: Prisma.EquipmentStatScalarWhereInput | Prisma.EquipmentStatScalarWhereInput[]
+  OR?: Prisma.EquipmentStatScalarWhereInput[]
+  NOT?: Prisma.EquipmentStatScalarWhereInput | Prisma.EquipmentStatScalarWhereInput[]
+  id?: Prisma.StringFilter<"EquipmentStat"> | string
+  equipmentId?: Prisma.StringFilter<"EquipmentStat"> | string
+  name?: Prisma.StringFilter<"EquipmentStat"> | string
+  value?: Prisma.StringFilter<"EquipmentStat"> | string
+  sortOrder?: Prisma.IntFilter<"EquipmentStat"> | number
+  effectDefinitionId?: Prisma.StringNullableFilter<"EquipmentStat"> | string | null
+}
+
 export type EquipmentStatCreateWithoutEquipmentInput = {
   id?: string
   name: string
   value: string
   sortOrder?: number
+  effectDefinition?: Prisma.EffectDefinitionCreateNestedOneWithoutEquipmentStatsInput
 }
 
 export type EquipmentStatUncheckedCreateWithoutEquipmentInput = {
@@ -422,6 +543,7 @@ export type EquipmentStatUncheckedCreateWithoutEquipmentInput = {
   name: string
   value: string
   sortOrder?: number
+  effectDefinitionId?: string | null
 }
 
 export type EquipmentStatCreateOrConnectWithoutEquipmentInput = {
@@ -450,15 +572,36 @@ export type EquipmentStatUpdateManyWithWhereWithoutEquipmentInput = {
   data: Prisma.XOR<Prisma.EquipmentStatUpdateManyMutationInput, Prisma.EquipmentStatUncheckedUpdateManyWithoutEquipmentInput>
 }
 
-export type EquipmentStatScalarWhereInput = {
-  AND?: Prisma.EquipmentStatScalarWhereInput | Prisma.EquipmentStatScalarWhereInput[]
-  OR?: Prisma.EquipmentStatScalarWhereInput[]
-  NOT?: Prisma.EquipmentStatScalarWhereInput | Prisma.EquipmentStatScalarWhereInput[]
-  id?: Prisma.StringFilter<"EquipmentStat"> | string
-  equipmentId?: Prisma.StringFilter<"EquipmentStat"> | string
-  name?: Prisma.StringFilter<"EquipmentStat"> | string
-  value?: Prisma.StringFilter<"EquipmentStat"> | string
-  sortOrder?: Prisma.IntFilter<"EquipmentStat"> | number
+export type EquipmentStatCreateManyEffectDefinitionInput = {
+  id?: string
+  equipmentId: string
+  name: string
+  value: string
+  sortOrder?: number
+}
+
+export type EquipmentStatUpdateWithoutEffectDefinitionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  value?: Prisma.StringFieldUpdateOperationsInput | string
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  equipment?: Prisma.EquipmentUpdateOneRequiredWithoutStatsNestedInput
+}
+
+export type EquipmentStatUncheckedUpdateWithoutEffectDefinitionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  equipmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  value?: Prisma.StringFieldUpdateOperationsInput | string
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
+}
+
+export type EquipmentStatUncheckedUpdateManyWithoutEffectDefinitionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  equipmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  value?: Prisma.StringFieldUpdateOperationsInput | string
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type EquipmentStatCreateManyEquipmentInput = {
@@ -466,6 +609,7 @@ export type EquipmentStatCreateManyEquipmentInput = {
   name: string
   value: string
   sortOrder?: number
+  effectDefinitionId?: string | null
 }
 
 export type EquipmentStatUpdateWithoutEquipmentInput = {
@@ -473,6 +617,7 @@ export type EquipmentStatUpdateWithoutEquipmentInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   value?: Prisma.StringFieldUpdateOperationsInput | string
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  effectDefinition?: Prisma.EffectDefinitionUpdateOneWithoutEquipmentStatsNestedInput
 }
 
 export type EquipmentStatUncheckedUpdateWithoutEquipmentInput = {
@@ -480,6 +625,7 @@ export type EquipmentStatUncheckedUpdateWithoutEquipmentInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   value?: Prisma.StringFieldUpdateOperationsInput | string
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  effectDefinitionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type EquipmentStatUncheckedUpdateManyWithoutEquipmentInput = {
@@ -487,6 +633,7 @@ export type EquipmentStatUncheckedUpdateManyWithoutEquipmentInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   value?: Prisma.StringFieldUpdateOperationsInput | string
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  effectDefinitionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 
@@ -497,6 +644,8 @@ export type EquipmentStatSelect<ExtArgs extends runtime.Types.Extensions.Interna
   name?: boolean
   value?: boolean
   sortOrder?: boolean
+  effectDefinitionId?: boolean
+  effectDefinition?: boolean | Prisma.EquipmentStat$effectDefinitionArgs<ExtArgs>
   equipment?: boolean | Prisma.EquipmentDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["equipmentStat"]>
 
@@ -508,16 +657,19 @@ export type EquipmentStatSelectScalar = {
   name?: boolean
   value?: boolean
   sortOrder?: boolean
+  effectDefinitionId?: boolean
 }
 
-export type EquipmentStatOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "equipmentId" | "name" | "value" | "sortOrder", ExtArgs["result"]["equipmentStat"]>
+export type EquipmentStatOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "equipmentId" | "name" | "value" | "sortOrder" | "effectDefinitionId", ExtArgs["result"]["equipmentStat"]>
 export type EquipmentStatInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  effectDefinition?: boolean | Prisma.EquipmentStat$effectDefinitionArgs<ExtArgs>
   equipment?: boolean | Prisma.EquipmentDefaultArgs<ExtArgs>
 }
 
 export type $EquipmentStatPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "EquipmentStat"
   objects: {
+    effectDefinition: Prisma.$EffectDefinitionPayload<ExtArgs> | null
     equipment: Prisma.$EquipmentPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -526,6 +678,7 @@ export type $EquipmentStatPayload<ExtArgs extends runtime.Types.Extensions.Inter
     name: string
     value: string
     sortOrder: number
+    effectDefinitionId: string | null
   }, ExtArgs["result"]["equipmentStat"]>
   composites: {}
 }
@@ -866,6 +1019,7 @@ readonly fields: EquipmentStatFieldRefs;
  */
 export interface Prisma__EquipmentStatClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  effectDefinition<T extends Prisma.EquipmentStat$effectDefinitionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.EquipmentStat$effectDefinitionArgs<ExtArgs>>): Prisma.Prisma__EffectDefinitionClient<runtime.Types.Result.GetResult<Prisma.$EffectDefinitionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   equipment<T extends Prisma.EquipmentDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.EquipmentDefaultArgs<ExtArgs>>): Prisma.Prisma__EquipmentClient<runtime.Types.Result.GetResult<Prisma.$EquipmentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -901,6 +1055,7 @@ export interface EquipmentStatFieldRefs {
   readonly name: Prisma.FieldRef<"EquipmentStat", 'String'>
   readonly value: Prisma.FieldRef<"EquipmentStat", 'String'>
   readonly sortOrder: Prisma.FieldRef<"EquipmentStat", 'Int'>
+  readonly effectDefinitionId: Prisma.FieldRef<"EquipmentStat", 'String'>
 }
     
 
@@ -1246,6 +1401,25 @@ export type EquipmentStatDeleteManyArgs<ExtArgs extends runtime.Types.Extensions
    * Limit how many EquipmentStats to delete.
    */
   limit?: number
+}
+
+/**
+ * EquipmentStat.effectDefinition
+ */
+export type EquipmentStat$effectDefinitionArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the EffectDefinition
+   */
+  select?: Prisma.EffectDefinitionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the EffectDefinition
+   */
+  omit?: Prisma.EffectDefinitionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EffectDefinitionInclude<ExtArgs> | null
+  where?: Prisma.EffectDefinitionWhereInput
 }
 
 /**

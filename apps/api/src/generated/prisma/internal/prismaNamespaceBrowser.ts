@@ -183,7 +183,8 @@ export const EquipmentStatScalarFieldEnum = {
   equipmentId: 'equipmentId',
   name: 'name',
   value: 'value',
-  sortOrder: 'sortOrder'
+  sortOrder: 'sortOrder',
+  effectDefinitionId: 'effectDefinitionId'
 } as const
 
 export type EquipmentStatScalarFieldEnum = (typeof EquipmentStatScalarFieldEnum)[keyof typeof EquipmentStatScalarFieldEnum]
@@ -424,7 +425,8 @@ export const EquipmentStatOrderByRelevanceFieldEnum = {
   id: 'id',
   equipmentId: 'equipmentId',
   name: 'name',
-  value: 'value'
+  value: 'value',
+  effectDefinitionId: 'effectDefinitionId'
 } as const
 
 export type EquipmentStatOrderByRelevanceFieldEnum = (typeof EquipmentStatOrderByRelevanceFieldEnum)[keyof typeof EquipmentStatOrderByRelevanceFieldEnum]

@@ -108,26 +108,18 @@ model GameVersion {
 model EffectDefinition {
   id String @id @default(cuid()) @db.VarChar(30)
 
-  // 每个游戏版本独立维护效果字典
   gameVersionId String      @db.VarChar(30)
   version       GameVersion @relation(fields: [gameVersionId], references: [id], onDelete: Restrict)
 
-  // 稳定标识，例如 close_range_damage
-  code String @db.VarChar(100)
-
-  // 中文名称，例如近距离攻击伤害
-  name String @db.VarChar(100)
-
-  // damage_bonus、stamina_recovery 等
-  category String @db.VarChar(50)
-
+  code        String  @db.VarChar(100)
+  name        String  @db.VarChar(100)
+  category    String  @db.VarChar(50)
   description String? @db.Text
 
-  // 数据来源和验证状态
   source   String? @db.VarChar(500)
   verified Boolean @default(false)
 
-  // 被不同类型的效果实例引用
+  equipmentStats   EquipmentStat[]
   equipmentAffixes EquipmentAffix[]
   setBonuses       EquipmentSetBonus[]
   skillEffects     SkillEffect[]
@@ -240,9 +232,13 @@ model EquipmentStat {
   value     String @db.VarChar(100)
   sortOrder Int    @default(0)
 
+  effectDefinitionId String?           @db.VarChar(30)
+  effectDefinition   EffectDefinition? @relation(fields: [effectDefinitionId], references: [id], onDelete: SetNull)
+
   equipment Equipment @relation(fields: [equipmentId], references: [id], onDelete: Cascade)
 
   @@index([equipmentId])
+  @@index([effectDefinitionId])
 }
 
 model EquipmentAffix {

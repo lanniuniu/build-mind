@@ -40,6 +40,198 @@ Content-Type: application/json
   "verified": true
 }
 
+### 1. 攻击力
+POST {{baseUrl}}/games/{{gameId}}/versions/{{versionId}}/effect-definitions
+Content-Type: application/json
+
+{
+  "code": "attack",
+  "name": "攻击力",
+  "category": "base_stat",
+  "source": "仁王3游戏数据",
+  "verified": true
+}
+
+### 2. 暴击率
+POST {{baseUrl}}/games/{{gameId}}/versions/{{versionId}}/effect-definitions
+Content-Type: application/json
+
+{
+  "code": "critical_rate",
+  "name": "暴击率",
+  "category": "base_stat",
+  "source": "仁王3游戏数据",
+  "verified": true
+}
+
+### 3. 攻击速度
+POST {{baseUrl}}/games/{{gameId}}/versions/{{versionId}}/effect-definitions
+Content-Type: application/json
+
+{
+  "code": "attack_speed",
+  "name": "攻击速度",
+  "category": "base_stat",
+  "source": "仁王3游戏数据",
+  "verified": true
+}
+
+### 4. 防御力
+POST {{baseUrl}}/games/{{gameId}}/versions/{{versionId}}/effect-definitions
+Content-Type: application/json
+
+{
+  "code": "defense",
+  "name": "防御力",
+  "category": "base_stat",
+  "source": "仁王3游戏数据",
+  "verified": true
+}
+
+### 5. 生命值
+POST {{baseUrl}}/games/{{gameId}}/versions/{{versionId}}/effect-definitions
+Content-Type: application/json
+
+{
+  "code": "health",
+  "name": "生命值",
+  "category": "base_stat",
+  "source": "仁王3游戏数据",
+  "verified": true
+}
+
+### 6. 精力
+POST {{baseUrl}}/games/{{gameId}}/versions/{{versionId}}/effect-definitions
+Content-Type: application/json
+
+{
+  "code": "stamina",
+  "name": "精力",
+  "category": "base_stat",
+  "source": "仁王3游戏数据",
+  "verified": true
+}
+
+### 7. 强攻击伤害
+POST {{baseUrl}}/games/{{gameId}}/versions/{{versionId}}/effect-definitions
+Content-Type: application/json
+
+{
+  "code": "strong_attack_damage",
+  "name": "强攻击伤害",
+  "category": "damage_bonus",
+  "source": "仁王3游戏数据",
+  "verified": true
+}
+
+### 8. 武技精力伤害
+POST {{baseUrl}}/games/{{gameId}}/versions/{{versionId}}/effect-definitions
+Content-Type: application/json
+
+{
+  "code": "weapon_skill_ki_damage",
+  "name": "武技精力伤害",
+  "category": "ki_damage_bonus",
+  "source": "仁王3游戏数据",
+  "verified": true
+}
+
+### 9. 伤害减免
+POST {{baseUrl}}/games/{{gameId}}/versions/{{versionId}}/effect-definitions
+Content-Type: application/json
+
+{
+  "code": "damage_reduction",
+  "name": "伤害减免",
+  "category": "defense_bonus",
+  "source": "仁王3游戏数据",
+  "verified": true
+}
+
+### 10. 金钱获得量
+POST {{baseUrl}}/games/{{gameId}}/versions/{{versionId}}/effect-definitions
+Content-Type: application/json
+
+{
+  "code": "gold_earned",
+  "name": "金钱获得量",
+  "category": "utility",
+  "source": "仁王3游戏数据",
+  "verified": true
+}
+
+### 11. 精华感知
+POST {{baseUrl}}/games/{{gameId}}/versions/{{versionId}}/effect-definitions
+Content-Type: application/json
+
+{
+  "code": "amrita_sensor",
+  "name": "精华感知",
+  "category": "utility",
+  "source": "仁王3游戏数据",
+  "verified": true
+}
+
+### 12. 中段架势攻击伤害
+POST {{baseUrl}}/games/{{gameId}}/versions/{{versionId}}/effect-definitions
+Content-Type: application/json
+
+{
+  "code": "mid_stance_attack_damage",
+  "name": "中段架势攻击伤害",
+  "category": "damage_bonus",
+  "source": "仁王3游戏数据",
+  "verified": true
+}
+
+### 13. 近距离攻击精力伤害
+POST {{baseUrl}}/games/{{gameId}}/versions/{{versionId}}/effect-definitions
+Content-Type: application/json
+
+{
+  "code": "close_range_ki_damage",
+  "name": "近距离攻击精力伤害",
+  "category": "ki_damage_bonus",
+  "source": "仁王3游戏数据",
+  "verified": true
+}
+
+### 14. 上段架势攻击精力消耗降低
+POST {{baseUrl}}/games/{{gameId}}/versions/{{versionId}}/effect-definitions
+Content-Type: application/json
+
+{
+  "code": "high_stance_attack_ki_cost_reduction",
+  "name": "上段架势攻击精力消耗降低",
+  "category": "ki_cost_reduction",
+  "source": "仁王3游戏数据",
+  "verified": true
+}
+
+### 15. 防御精力消耗降低
+POST {{baseUrl}}/games/{{gameId}}/versions/{{versionId}}/effect-definitions
+Content-Type: application/json
+
+{
+  "code": "defense_ki_cost_reduction",
+  "name": "防御精力消耗降低",
+  "category": "ki_cost_reduction",
+  "source": "仁王3游戏数据",
+  "verified": true
+}
+
+### 16. 强攻击精力消耗降低
+POST {{baseUrl}}/games/{{gameId}}/versions/{{versionId}}/effect-definitions
+Content-Type: application/json
+
+{
+  "code": "strong_attack_ki_cost_reduction",
+  "name": "强攻击精力消耗降低",
+  "category": "ki_cost_reduction",
+  "source": "仁王3游戏数据",
+  "verified": true
+}
+
 ### 查询全部
 GET {{baseUrl}}/games/{{gameId}}/versions/{{versionId}}/effect-definitions
 
