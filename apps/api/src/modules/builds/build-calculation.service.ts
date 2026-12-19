@@ -11,10 +11,8 @@ export class BuildCalculationService {
   ) {}
 
   async calculate(buildId: string) {
-    // 1. 查询 Build，提取装备及其效果
     const data = await this.adapter.adapt(buildId);
 
-    // 2. 将装备效果交给计算引擎
     const result = await this.engine.calculate({
       buildId: data.buildId,
       gameVersionId: data.gameVersionId,
@@ -22,7 +20,6 @@ export class BuildCalculationService {
       modifiers: data.modifiers,
     });
 
-    // 3. 防止引擎返回与本次请求不匹配的结果
     if (
       result.buildId !== data.buildId ||
       result.gameVersionId !== data.gameVersionId
@@ -30,12 +27,13 @@ export class BuildCalculationService {
       throw new Error('计算引擎返回的 Build 标识不匹配');
     }
 
-    // 4. 返回计算结果和未映射效果
     return {
       ...result,
       mapping: {
         mappedCount: data.modifiers.length,
+        ignoredCount: data.ignored.length,
         unmappedCount: data.unmapped.length,
+        ignored: data.ignored,
         unmapped: data.unmapped,
       },
     };

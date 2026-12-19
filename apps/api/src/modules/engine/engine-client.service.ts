@@ -21,17 +21,15 @@ export interface EngineCalculateRequest {
   modifiers: EngineModifier[];
 }
 
-export interface EngineCalculateResponse {
+interface EngineCalculateResponse {
   buildId: string;
   gameVersionId: string;
-  stats: Record<
+  effects: Record<
     string,
     {
-      base: number;
       flat: number;
       percentAdd: number;
       percentMultiplier: number;
-      final: number;
       sources: string[];
     }
   >;

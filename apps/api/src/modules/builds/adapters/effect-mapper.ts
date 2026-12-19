@@ -1,7 +1,10 @@
 import type { EngineModifier } from '../../engine/engine-client.service.js';
-import { EFFECT_CODE_MAPPINGS } from './effect-mapping.config.js';
+import {
+  EFFECT_CODE_MAPPINGS,
+  IGNORED_EFFECT_CODES,
+} from './effect-mapping.config.js';
 
-export interface UnmappedEffect {
+export interface EffectDiagnostic {
   source: string;
   name: string;
   value: string;
@@ -11,7 +14,8 @@ export interface UnmappedEffect {
 
 export interface MappingResult {
   modifier?: EngineModifier;
-  unmapped?: UnmappedEffect;
+  ignored?: EffectDiagnostic;
+  unmapped?: EffectDiagnostic;
 }
 
 export class EffectMapper {
@@ -21,17 +25,36 @@ export class EffectMapper {
     rawValue: string | null | undefined,
     source: string,
   ): MappingResult {
+    const value = rawValue ?? '';
+
+    // 1. 没有关联 EffectDefinition
     if (!code) {
       return {
         unmapped: {
           source,
           name,
-          value: rawValue ?? '',
+          value,
           reason: 'NO_EFFECT_DEFINITION',
         },
       };
     }
 
+    // 2. 已知非战斗效果，明确忽略
+    const ignoredReason = IGNORED_EFFECT_CODES[code];
+
+    if (ignoredReason) {
+      return {
+        ignored: {
+          source,
+          name,
+          value,
+          code,
+          reason: ignoredReason,
+        },
+      };
+    }
+
+    // 3. 查找支持的计算规则
     const rule = EFFECT_CODE_MAPPINGS[code];
 
     if (!rule) {
@@ -39,13 +62,14 @@ export class EffectMapper {
         unmapped: {
           source,
           name,
-          value: rawValue ?? '',
+          value,
           code,
           reason: 'UNSUPPORTED_EFFECT_CODE',
         },
       };
     }
 
+    // 4. 解析数值
     const parsed = this.parseValue(rawValue, rule.unit);
 
     if (parsed.value === null) {
@@ -53,13 +77,14 @@ export class EffectMapper {
         unmapped: {
           source,
           name,
-          value: rawValue ?? '',
+          value,
           code,
-          reason: parsed.reason ?? '',
+          reason: parsed.reason ?? 'INVALID_VALUE',
         },
       };
     }
 
+    // 5. 转换成 Engine Modifier
     return {
       modifier: {
         stat: rule.stat,
@@ -81,8 +106,6 @@ export class EffectMapper {
     const raw = rawValue.trim();
 
     if (unit === 'percent') {
-      // 装备词条通常是单独的百分比，例如 7.9%。
-      // 套装奖励描述可能是「强攻击伤害 +7.9%」，因此允许提取描述中的百分比。
       const match = raw.match(/(-?\d+(?:\.\d+)?)\s*%/);
 
       if (!match) {
@@ -94,7 +117,6 @@ export class EffectMapper {
       };
     }
 
-    // 普通数值必须是纯数字，不把百分比误当成整数。
     if (raw.includes('%')) {
       return { value: null, reason: 'UNEXPECTED_PERCENT_VALUE' };
     }

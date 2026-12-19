@@ -2,7 +2,6 @@ package calculator
 
 import (
 	"fmt"
-	"sort"
 
 	"buildmind/engine/internal/domain"
 )
@@ -16,18 +15,8 @@ func Calculate(req domain.CalculateRequest) (domain.CalculateResponse, error) {
 		return domain.CalculateResponse{}, fmt.Errorf("gameVersionId is required")
 	}
 
-	stats := make(map[string]domain.StatBreakdown)
+	effects := make(map[string]domain.EffectBreakdown)
 
-	// 初始化基础属性
-	for stat, base := range req.BaseStats {
-		stats[stat] = domain.StatBreakdown{
-			Base:              base,
-			PercentMultiplier: 1,
-			Sources:           []string{},
-		}
-	}
-
-	// 汇总修正项
 	for _, modifier := range req.Modifiers {
 		if modifier.Stat == "" {
 			return domain.CalculateResponse{}, fmt.Errorf(
@@ -35,9 +24,9 @@ func Calculate(req domain.CalculateRequest) (domain.CalculateResponse, error) {
 			)
 		}
 
-		result, exists := stats[modifier.Stat]
+		result, exists := effects[modifier.Stat]
 		if !exists {
-			result = domain.StatBreakdown{
+			result = domain.EffectBreakdown{
 				PercentMultiplier: 1,
 				Sources:           []string{},
 			}
@@ -64,30 +53,12 @@ func Calculate(req domain.CalculateRequest) (domain.CalculateResponse, error) {
 			result.Sources = append(result.Sources, modifier.Source)
 		}
 
-		stats[modifier.Stat] = result
-	}
-
-	// 计算最终属性
-	keys := make([]string, 0, len(stats))
-	for key := range stats {
-		keys = append(keys, key)
-	}
-	sort.Strings(keys)
-
-	for _, key := range keys {
-		result := stats[key]
-
-		result.Final =
-			(result.Base + result.Flat) *
-				(1 + result.PercentAdd) *
-				result.PercentMultiplier
-
-		stats[key] = result
+		effects[modifier.Stat] = result
 	}
 
 	return domain.CalculateResponse{
 		BuildID:       req.BuildID,
 		GameVersionID: req.GameVersionID,
-		Stats:         stats,
+		Effects:       effects,
 	}, nil
 }

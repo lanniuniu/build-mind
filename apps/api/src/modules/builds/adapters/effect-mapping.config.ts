@@ -43,3 +43,8 @@ export const EFFECT_CODE_MAPPINGS: Record<string, EffectMappingRule> = {
     unit: 'percent',
   },
 };
+
+export const IGNORED_EFFECT_CODES: Record<string, string> = {
+  gold_earned: 'NON_COMBAT_EFFECT',
+  amrita_sensor: 'NON_COMBAT_EFFECT',
+};

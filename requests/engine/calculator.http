@@ -13,22 +13,16 @@ Content-Type: application/json
   },
   "modifiers": [
     {
-      "stat": "attack",
-      "operation": "flat",
-      "value": 20,
-      "source": "weapon"
-    },
-    {
-      "stat": "attack",
+      "stat": "strong_attack_damage",
       "operation": "percent_add",
-      "value": 0.1,
-      "source": "affix-a"
+      "value": 0.079,
+      "source": "equipment_set_bonus:游历剑士装束:3件"
     },
     {
-      "stat": "attack",
-      "operation": "percent_multiplier",
-      "value": 0.2,
-      "source": "skill-a"
+      "stat": "strong_attack_damage",
+      "operation": "percent_add",
+      "value": 0.05,
+      "source": "equipment_affix:weapon"
     }
   ]
 }
