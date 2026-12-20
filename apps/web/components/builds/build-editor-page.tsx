@@ -160,6 +160,8 @@ export default function BuildEditorPage() {
     []
   );
 
+  const [editBuildName, setEditBuildName] = useState("");
+  const [editBuildDescription, setEditBuildDescription] = useState("");
   const [newBuildName, setNewBuildName] = useState("");
   const [equipmentSearch, setEquipmentSearch] = useState("");
   const [activeSlot, setActiveSlot] = useState("sword");
@@ -174,6 +176,7 @@ export default function BuildEditorPage() {
 
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [deleting, setDeleting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
 
@@ -334,6 +337,17 @@ export default function BuildEditorPage() {
   }, []);
 
   useEffect(() => {
+    if (!currentBuild) {
+      setEditBuildName("");
+      setEditBuildDescription("");
+      return;
+    }
+
+    setEditBuildName(currentBuild.name);
+    setEditBuildDescription(currentBuild.description ?? "");
+  }, [currentBuild]);
+
+  useEffect(() => {
     setValidation(null);
 
     if (!buildId) {
@@ -431,6 +445,90 @@ export default function BuildEditorPage() {
       setError(err instanceof Error ? err.message : "创建 Build 失败");
     } finally {
       setSaving(false);
+    }
+  }
+
+  async function handleSaveBuildInfo() {
+    if (!buildId || !editBuildName.trim()) {
+      setError("Build 名称不能为空。");
+      return;
+    }
+
+    setSaving(true);
+    setError(null);
+    setMessage(null);
+
+    try {
+      const updated = await api<Build>(`/builds/${buildId}`, {
+        method: "PATCH",
+        body: JSON.stringify({
+          name: editBuildName.trim(),
+          description: editBuildDescription.trim() || null,
+        }),
+      });
+
+      // 更新当前 Build 列表，确保下拉选项同步更新。
+      setBuilds((current) =>
+        current.map((item) =>
+          item.id === updated.id
+            ? {
+                ...item,
+                name: updated.name,
+                description: updated.description,
+              }
+            : item
+        )
+      );
+
+      setMessage("Build 基本信息已保存。");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "保存 Build 基本信息失败");
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function handleDeleteBuild() {
+    if (!currentBuild || deleting) return;
+
+    const confirmed = window.confirm(
+      `确定删除 Build「${currentBuild.name}」吗？\n\n删除后无法恢复。`
+    );
+
+    if (!confirmed) return;
+
+    setDeleting(true);
+    setError(null);
+    setMessage(null);
+
+    try {
+      await api<void>(`/builds/${currentBuild.id}`, {
+        method: "DELETE",
+      });
+
+      const remainingBuilds = builds.filter(
+        (item) => item.id !== currentBuild.id
+      );
+
+      const nextBuildId = remainingBuilds[0]?.id ?? "";
+
+      setBuilds(remainingBuilds);
+      setBuildId(nextBuildId);
+
+      // 清理旧 Build 的计算和校验结果。
+      setSelectedEquipment([]);
+      setCalculation(null);
+      setValidation(null);
+
+      setMessage(
+        nextBuildId
+          ? "Build 已删除，已切换到其他 Build。"
+          : "Build 已删除，当前版本暂无其他 Build。"
+      );
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "删除 Build 失败");
+    } finally {
+      setDeleting(false);
     }
   }
 
@@ -653,6 +751,15 @@ export default function BuildEditorPage() {
           </select>
         </label>
 
+        <button
+          type="button"
+          onClick={handleDeleteBuild}
+          disabled={!buildId || deleting || saving || validating}
+          className="rounded-lg border border-red-500/30 px-4 py-2.5 text-sm text-red-400 hover:bg-red-500/10 disabled:cursor-not-allowed disabled:opacity-40"
+        >
+          {deleting ? "删除中..." : "删除当前 Build"}
+        </button>
+
         <div className="flex min-w-[260px] flex-1 gap-2">
           <input
             value={newBuildName}
@@ -681,16 +788,61 @@ export default function BuildEditorPage() {
         <div className="grid grid-cols-1 items-start gap-5 xl:grid-cols-[minmax(0,1fr)_380px]">
           <div className="space-y-5">
             <section className="rounded-xl border border-border bg-card p-5">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-col gap-4">
                 <div>
-                  <h2 className="font-semibold text-white">
-                    {currentBuild.name}
-                  </h2>
+                  <h2 className="font-semibold text-white">Build 基本信息</h2>
                   <p className="mt-1 text-xs text-muted">
-                    已配置 {selectedEquipment.length} 件装备
+                    管理当前构筑的名称和描述。
                   </p>
                 </div>
 
+                <div className="grid grid-cols-1 gap-3">
+                  <label>
+                    <span className="mb-2 block text-xs text-muted">
+                      Build 名称
+                    </span>
+                    <input
+                      value={editBuildName}
+                      onChange={(event) => setEditBuildName(event.target.value)}
+                      maxLength={100}
+                      placeholder="输入 Build 名称"
+                      className="w-full rounded-lg border border-border bg-background px-3 py-2.5 text-sm text-white outline-none focus:border-primary"
+                    />
+                  </label>
+
+                  <label>
+                    <span className="mb-2 block text-xs text-muted">
+                      Build 描述
+                    </span>
+                    <textarea
+                      value={editBuildDescription}
+                      onChange={(event) =>
+                        setEditBuildDescription(event.target.value)
+                      }
+                      rows={3}
+                      placeholder="描述这个 Build 的玩法、定位和特点..."
+                      className="w-full resize-y rounded-lg border border-border bg-background px-3 py-2.5 text-sm text-white outline-none focus:border-primary"
+                    />
+                  </label>
+                </div>
+
+                <div className="flex items-center justify-between gap-3">
+                  <p className="text-xs text-muted">
+                    已配置 {selectedEquipment.length} 件装备
+                  </p>
+
+                  <button
+                    type="button"
+                    onClick={handleSaveBuildInfo}
+                    disabled={saving || !editBuildName.trim()}
+                    className="rounded-lg border border-primary/40 px-4 py-2 text-sm text-primary hover:bg-primary/10 disabled:opacity-40"
+                  >
+                    保存基本信息
+                  </button>
+                </div>
+              </div>
+
+              <div className="mt-5 flex flex-wrap items-center justify-end gap-2">
                 <div className="flex flex-wrap gap-2">
                   <button
                     type="button"
