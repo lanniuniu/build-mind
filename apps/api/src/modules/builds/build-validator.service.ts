@@ -107,7 +107,7 @@ export class BuildValidatorService {
         });
       }
 
-      if (item.slot !== 'accessory' && item.slotIndex !== 1) {
+      if (![1, 2].includes(item.slotIndex)) {
         issues.push({
           code: 'INVALID_SLOT_INDEX',
           severity: 'error',

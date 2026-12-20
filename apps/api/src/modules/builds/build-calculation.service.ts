@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, InternalServerErrorException } from '@nestjs/common';
 
 import { EngineClientService } from '../engine/engine-client.service.js';
 import { BuildDataAdapter } from './adapters/build-data.adapter.js';
@@ -24,7 +24,9 @@ export class BuildCalculationService {
       result.buildId !== data.buildId ||
       result.gameVersionId !== data.gameVersionId
     ) {
-      throw new Error('计算引擎返回的 Build 标识不匹配');
+      throw new InternalServerErrorException(
+        '计算引擎返回的 Build 标识不匹配',
+      );
     }
 
     return {
