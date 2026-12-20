@@ -1,4 +1,6 @@
 import type { EngineModifier } from '../../engine/engine-client.service.js';
+import type { EffectSource } from './effect-source.js';
+
 import {
   EFFECT_CODE_MAPPINGS,
   IGNORED_EFFECT_CODES,
@@ -23,68 +25,63 @@ export class EffectMapper {
     code: string | undefined,
     name: string,
     rawValue: string | null | undefined,
-    source: string,
+    source: EffectSource,
   ): MappingResult {
-    const value = rawValue ?? '';
+    const diagnosticSource = this.formatSource(source);
 
-    // 1. 没有关联 EffectDefinition
     if (!code) {
       return {
         unmapped: {
-          source,
+          source: diagnosticSource,
           name,
-          value,
+          value: rawValue ?? '',
           reason: 'NO_EFFECT_DEFINITION',
         },
       };
     }
 
-    // 2. 已知非战斗效果，明确忽略
     const ignoredReason = IGNORED_EFFECT_CODES[code];
 
     if (ignoredReason) {
       return {
         ignored: {
-          source,
+          source: diagnosticSource,
           name,
-          value,
+          value: rawValue ?? '',
           code,
           reason: ignoredReason,
         },
       };
     }
 
-    // 3. 查找支持的计算规则
     const rule = EFFECT_CODE_MAPPINGS[code];
 
     if (!rule) {
       return {
         unmapped: {
-          source,
+          source: diagnosticSource,
           name,
-          value,
+          value: rawValue ?? '',
           code,
           reason: 'UNSUPPORTED_EFFECT_CODE',
         },
       };
     }
 
-    // 4. 解析数值
     const parsed = this.parseValue(rawValue, rule.unit);
 
     if (parsed.value === null) {
       return {
         unmapped: {
-          source,
+          source: diagnosticSource,
           name,
-          value,
+          value: rawValue ?? '',
           code,
-          reason: parsed.reason ?? 'INVALID_VALUE',
+          reason: parsed.reason ?? '',
         },
       };
     }
 
-    // 5. 转换成 Engine Modifier
     return {
       modifier: {
         stat: rule.stat,
@@ -93,6 +90,20 @@ export class EffectMapper {
         source,
       },
     };
+  }
+
+  private formatSource(source: EffectSource): string {
+    switch (source.type) {
+      case 'equipment_stat':
+      case 'equipment_affix':
+        return `${source.type}:${source.equipmentName}`;
+
+      case 'equipment_set_bonus':
+        return `equipment_set_bonus:${source.equipmentSetName}:${source.requiredCount}件`;
+
+      default:
+        return 'unknown';
+    }
   }
 
   private parseValue(

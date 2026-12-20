@@ -6,12 +6,13 @@ import {
 } from '@nestjs/common';
 
 import { ConfigService } from '@nestjs/config';
+import { EffectSource } from '../builds/adapters/effect-source.js';
 
 export interface EngineModifier {
   stat: string;
   operation: 'flat' | 'percent_add' | 'percent_multiplier';
   value: number;
-  source: string;
+  source: EffectSource;
 }
 
 export interface EngineCalculateRequest {
@@ -30,7 +31,7 @@ interface EngineCalculateResponse {
       flat: number;
       percentAdd: number;
       percentMultiplier: number;
-      sources: string[];
+      sources: EffectSource[];
     }
   >;
 }

@@ -8,11 +8,32 @@ const (
 	ModifierPercentMultiplier ModifierOperation = "percent_multiplier"
 )
 
+// EffectSource 描述一条装备效果的来源。
+// 根据 Type 判断具体使用哪些字段。
+type EffectSource struct {
+	Type string `json:"type"`
+
+	// equipment_stat / equipment_affix
+	EquipmentID   string `json:"equipmentId,omitempty"`
+	EquipmentName string `json:"equipmentName,omitempty"`
+
+	// equipment_affix
+	AffixType string `json:"affixType,omitempty"`
+
+	// equipment_set_bonus
+	EquipmentSetID   string `json:"equipmentSetId,omitempty"`
+	EquipmentSetName string `json:"equipmentSetName,omitempty"`
+	RequiredCount    int    `json:"requiredCount,omitempty"`
+
+	// 所有来源类型共用
+	Name string `json:"name"`
+}
+
 type Modifier struct {
 	Stat      string            `json:"stat"`
 	Operation ModifierOperation `json:"operation"`
 	Value     float64           `json:"value"`
-	Source    string            `json:"source"`
+	Source    EffectSource      `json:"source"`
 }
 
 type CalculateRequest struct {
@@ -29,10 +50,10 @@ type CalculateRequest struct {
 // EffectBreakdown 表示某项效果从装备中聚合得到的加成。
 // 这里不计算角色最终属性。
 type EffectBreakdown struct {
-	Flat              float64  `json:"flat"`
-	PercentAdd        float64  `json:"percentAdd"`
-	PercentMultiplier float64  `json:"percentMultiplier"`
-	Sources           []string `json:"sources"`
+	Flat              float64        `json:"flat"`
+	PercentAdd        float64        `json:"percentAdd"`
+	PercentMultiplier float64        `json:"percentMultiplier"`
+	Sources           []EffectSource `json:"sources"`
 }
 
 type CalculateResponse struct {

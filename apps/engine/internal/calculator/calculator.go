@@ -28,7 +28,7 @@ func Calculate(req domain.CalculateRequest) (domain.CalculateResponse, error) {
 		if !exists {
 			result = domain.EffectBreakdown{
 				PercentMultiplier: 1,
-				Sources:           []string{},
+				Sources:           []domain.EffectSource{},
 			}
 		}
 
@@ -49,7 +49,7 @@ func Calculate(req domain.CalculateRequest) (domain.CalculateResponse, error) {
 			)
 		}
 
-		if modifier.Source != "" {
+		if modifier.Source.Type != "" {
 			result.Sources = append(result.Sources, modifier.Source)
 		}
 
