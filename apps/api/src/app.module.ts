@@ -12,6 +12,7 @@ import { EffectDefinitionsModule } from './modules/effect-definitions/effect-def
 import { EquipmentSetsModule } from './modules/equipment-sets/equipment-sets.module.js';
 import { GameDataImportModule } from './modules/game-data-import/game-data-import.module.js';
 import { AgentModule } from './modules/agent/agent.module.js';
+import { AiModule } from './modules/agent/ai/ai.module.js';
 
 @Module({
   imports: [
@@ -28,6 +29,7 @@ import { AgentModule } from './modules/agent/agent.module.js';
     EquipmentSetsModule,
     GameDataImportModule,
     AgentModule,
+    AiModule,
   ],
   controllers: [AppController],
   providers: [AppService],

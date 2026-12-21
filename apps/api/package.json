@@ -27,6 +27,7 @@
     "tmp-test": "tsc -p tsconfig.json && tsc-alias -p tsconfig.json && node dist/scripts/index.js"
   },
   "dependencies": {
+    "@ai-sdk/openai-compatible": "^3.0.109",
     "@nestjs/common": "^12.0.1",
     "@nestjs/config": "^12.1.1",
     "@nestjs/core": "^12.0.1",
@@ -34,10 +35,12 @@
     "@nestjs/platform-express": "^12.0.1",
     "@prisma/adapter-mariadb": "^7.10.1",
     "@prisma/client": "^7.10.1",
+    "ai": "^7.1.15",
     "class-transformer": "^0.5.1",
     "class-validator": "^0.15.1",
     "reflect-metadata": "^0.2.2",
-    "rxjs": "^7.8.1"
+    "rxjs": "^7.8.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@nestjs/cli": "^12.0.0",

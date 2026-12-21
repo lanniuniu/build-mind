@@ -1,0 +1,17 @@
+@baseUrl = http://localhost:4000/api/v1
+
+### 测试 SiliconFlow 模型调用
+POST {{baseUrl}}/ai/generate
+Content-Type: application/json
+
+{
+  "prompt": "你是 BuildMind 的游戏配装助手。请用中文简要介绍你能帮助玩家完成哪些配装任务。"
+}
+
+### 测试空参数校验
+POST {{baseUrl}}/ai/generate
+Content-Type: application/json
+
+{
+  "prompt": ""
+}
