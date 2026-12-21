@@ -293,6 +293,9 @@ export class EquipmentService {
           scalings: { orderBy: { sortOrder: 'asc' } },
           affixes: { orderBy: { sortOrder: 'asc' } },
           set: true,
+          requirements: {
+            orderBy: [{ requirementType: 'asc' }, { attribute: 'asc' }],
+          },
         },
       });
     } catch (error) {

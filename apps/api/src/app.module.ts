@@ -11,6 +11,7 @@ import { BuildsModule } from './modules/builds/builds.module.js';
 import { EffectDefinitionsModule } from './modules/effect-definitions/effect-definitions.module.js';
 import { EquipmentSetsModule } from './modules/equipment-sets/equipment-sets.module.js';
 import { GameDataImportModule } from './modules/game-data-import/game-data-import.module.js';
+import { AgentModule } from './modules/agent/agent.module.js';
 
 @Module({
   imports: [
@@ -26,6 +27,7 @@ import { GameDataImportModule } from './modules/game-data-import/game-data-impor
     EffectDefinitionsModule,
     EquipmentSetsModule,
     GameDataImportModule,
+    AgentModule,
   ],
   controllers: [AppController],
   providers: [AppService],

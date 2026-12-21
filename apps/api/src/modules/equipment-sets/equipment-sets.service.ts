@@ -135,6 +135,17 @@ export class EquipmentSetsService {
         bonuses: {
           orderBy: { requiredCount: 'asc' },
         },
+        equipment: {
+          select: {
+            id: true,
+            name: true,
+            category: true,
+            slot: true,
+          },
+          orderBy: {
+            name: 'asc',
+          },
+        },
         _count: {
           select: {
             equipment: true,
@@ -164,6 +175,7 @@ export class EquipmentSetsService {
             stats: true,
             scalings: true,
             affixes: true,
+            requirements: true,
           },
         },
       },
