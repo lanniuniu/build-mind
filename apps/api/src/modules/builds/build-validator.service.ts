@@ -7,6 +7,7 @@ import {
   BuildValidationResult,
 } from './types/build-validation.types.js';
 import { Prisma } from '@/src/generated/prisma/client.js';
+import type { BuildCandidate } from './types/build-candidate.types.js';
 
 @Injectable()
 export class BuildValidatorService {
@@ -242,5 +243,81 @@ export class BuildValidatorService {
         }
       }
     }
+  }
+
+  async validateCandidate(
+    candidate: BuildCandidate,
+    db: PrismaService | Prisma.TransactionClient = this.prisma,
+  ): Promise<BuildValidationResult> {
+    const equipmentIds = [
+      ...new Set(candidate.equipments.map((item) => item.equipmentId)),
+    ];
+
+    const equipments = await db.equipment.findMany({
+      where: {
+        id: {
+          in: equipmentIds,
+        },
+      },
+      include: {
+        set: {
+          include: {
+            bonuses: true,
+          },
+        },
+      },
+    });
+
+    const equipmentMap = new Map(
+      equipments.map((equipment) => [equipment.id, equipment]),
+    );
+
+    const issues: BuildValidationIssue[] = [];
+
+    const normalizedEquipments = candidate.equipments.flatMap((item) => {
+      const equipment = equipmentMap.get(item.equipmentId);
+
+      if (!equipment) {
+        issues.push({
+          code: 'EQUIPMENT_NOT_FOUND',
+          severity: 'error',
+          message: `装备 ${item.equipmentId} 不存在`,
+          path: `equipments.${item.equipmentId}`,
+        });
+
+        return [];
+      }
+
+      return [
+        {
+          ...item,
+          equipment,
+        },
+      ];
+    });
+
+    const normalizedCandidate = {
+      gameVersionId: candidate.gameVersionId,
+      equipments: normalizedEquipments,
+    };
+
+    this.validateEquipments(normalizedCandidate, issues);
+    this.validateSetBonuses(normalizedCandidate, issues);
+
+    const errorCount = issues.filter(
+      (item) => item.severity === 'error',
+    ).length;
+
+    const warningCount = issues.filter(
+      (item) => item.severity === 'warning',
+    ).length;
+
+    return {
+      valid: errorCount === 0,
+      totalIssues: issues.length,
+      errorCount,
+      warningCount,
+      issues,
+    };
   }
 }

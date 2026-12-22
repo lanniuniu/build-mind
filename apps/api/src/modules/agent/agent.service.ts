@@ -13,6 +13,13 @@ import type { AgentToolContext } from './tools/types/agent-tool-context.js';
 import type { SearchEquipmentInput } from './tools/dto/search-equipment.input.js';
 import type { SearchEquipmentSetsInput } from './tools/dto/search-equipment-sets.input.js';
 import type { GetEquipmentDetailInput } from './tools/dto/get-equipment-detail.input.js';
+import {
+  EQUIPMENT_CATEGORIES,
+  EQUIPMENT_SLOTS,
+  EQUIPMENT_RARITIES,
+  EQUIPMENT_STYLES,
+  EQUIPMENT_ARMOR_TYPES,
+} from '@/src/modules/equipment/dto/query-equipment.dto.js';
 
 @Injectable()
 export class AgentService {
@@ -54,6 +61,15 @@ export class AgentService {
 6. 如果搜索没有找到目标装备，不得调用 get_equipment_detail。
 7. 如果用户直接提供了真实 equipmentId，可以直接调用 get_equipment_detail。
 
+## 搜索参数规则
+
+1. 搜索具体装备名称时，优先只传 keyword，不要主动添加 category、slot、rarity 等过滤条件。
+2. 只有用户明确提出筛选条件时，才添加对应参数。
+3. 所有枚举参数必须使用工具定义中的合法英文值。
+4. 禁止将中文展示名称作为枚举参数。
+5. 不确定合法枚举值时，省略对应参数，不允许猜测。
+6. 工具返回 INVALID_ARGUMENT 时，不要反复猜测参数并重复调用。
+
 ## 属性字段规则
 
 1. 必须严格保留数据库返回的属性名称。
@@ -83,13 +99,43 @@ export class AgentService {
             description:
               '根据关键词、装备类型、槽位、稀有度、武器流派和防具类型搜索装备。适合用户寻找符合某种流派或属性要求的装备。',
             inputSchema: z.object({
-              keyword: z.string().max(100).optional(),
-              category: z.string().optional(),
-              slot: z.string().optional(),
-              rarity: z.string().optional(),
-              style: z.string().optional(),
-              armorType: z.string().optional(),
+              keyword: z
+                .string()
+                .max(100)
+                .optional()
+                .describe(
+                  '装备名称或关键词。查询具体装备名称时优先只使用此参数。',
+                ),
+
+              category: z
+                .enum(EQUIPMENT_CATEGORIES)
+                .optional()
+                .describe('装备类别，只能使用 weapon、armor、accessory。'),
+
+              slot: z
+                .enum(EQUIPMENT_SLOTS)
+                .optional()
+                .describe(
+                  '装备槽位，只能使用 sword、dual_swords、spear、helmet、chest、gloves、legs、boots、accessory。',
+                ),
+
+              rarity: z
+                .enum(EQUIPMENT_RARITIES)
+                .optional()
+                .describe('稀有度，只能使用 common、rare、epic、legendary。'),
+
+              style: z
+                .enum(EQUIPMENT_STYLES)
+                .optional()
+                .describe('武器流派，只能使用 samurai、ninja。'),
+
+              armorType: z
+                .enum(EQUIPMENT_ARMOR_TYPES)
+                .optional()
+                .describe('防具类型，只能使用 light、medium、heavy。'),
+
               page: z.number().int().min(1).optional(),
+
               pageSize: z.number().int().min(1).max(20).optional(),
             }),
             execute: async (input) => {
