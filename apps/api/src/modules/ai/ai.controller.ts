@@ -1,7 +1,7 @@
 import { Body, Controller, Post } from '@nestjs/common';
 
 import { AiService } from './ai.service.js';
-import { GenerateTextDto } from '../dto/generate-text.dto.js';
+import { GenerateTextDto } from './dto/generate-text.dto.js';
 
 @Controller('ai')
 export class AiController {

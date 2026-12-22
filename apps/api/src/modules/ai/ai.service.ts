@@ -14,7 +14,9 @@ export class AiService {
 
   constructor(private readonly configService: ConfigService) {}
 
-  async generateText(prompt: string): Promise<{ text: string }> {
+  getChatModel(): ReturnType<
+    ReturnType<typeof createOpenAICompatible>['chatModel']
+  > {
     const apiKey = this.configService.get<string>('SILICONFLOW_API_KEY');
 
     if (!apiKey) {
@@ -37,14 +39,22 @@ export class AiService {
       baseURL,
     });
 
+    return provider.chatModel(modelId);
+  }
+
+  async generateText(prompt: string): Promise<{ text: string }> {
     try {
       const result = await generateText({
-        model: provider.chatModel(modelId),
+        model: this.getChatModel(),
         prompt,
       });
 
       return { text: result.text };
     } catch (error) {
+      if (error instanceof ServiceUnavailableException) {
+        throw error;
+      }
+
       this.logger.error(
         'SiliconFlow 模型调用失败',
         error instanceof Error ? error.stack : String(error),

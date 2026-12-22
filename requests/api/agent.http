@@ -1,0 +1,58 @@
+@gameId = game-nioh-3
+@versionId = cmxid13ei0000efmxqlhd70q2
+
+### 1. 搜索强攻击相关装备
+POST http://localhost:4000/api/v1/games/{{gameId}}/versions/{{versionId}}/agent/chat
+Content-Type: application/json
+
+{
+  "message": "请立即调用 search_equipment 工具，keyword 参数填写“太刀”。不要向我提问，必须先执行工具查询，再根据工具返回的真实数据回答。"
+}
+
+### 2. 搜索套装
+POST http://localhost:4000/api/v1/games/{{gameId}}/versions/{{versionId}}/agent/chat
+Content-Type: application/json
+
+{
+  "message": "帮我找一下有哪些装备套装，并介绍它们的套装效果。"
+}
+
+### Agent：先搜索装备，再获取完整详情
+POST http://localhost:4000/api/v1/games/{{gameId}}/versions/{{versionId}}/agent/chat
+Content-Type: application/json
+
+{
+  "message": "请查询试作太刀的完整资料。你必须先调用 search_equipment 搜索这件装备，获取它的 ID，然后调用 get_equipment_detail 获取完整详情。最后整理输出装备的基础属性、词条、需求、补正和所属套装效果。不要编造缺失的数据。"
+}
+
+### 4. 测试无效参数
+POST http://localhost:4000/api/v1/games/{{gameId}}/versions/{{versionId}}/agent/chat
+Content-Type: application/json
+
+{
+  "message": ""
+}
+
+### 无结果查询
+POST http://localhost:4000/api/v1/games/{{gameId}}/versions/{{versionId}}/agent/chat
+Content-Type: application/json
+
+{
+  "message": "帮我搜索一件名为不存在的神话武器的装备。"
+}
+
+### 非装备领域问题
+POST http://localhost:4000/api/v1/games/{{gameId}}/versions/{{versionId}}/agent/chat
+Content-Type: application/json
+
+{
+  "message": "帮我计算这套装备最终能增加多少角色攻击力？"
+}
+
+### 字段准确性
+POST http://localhost:4000/api/v1/games/{{gameId}}/versions/{{versionId}}/agent/chat
+Content-Type: application/json
+
+{
+  "message": "查询试作太刀的完整详细资料，包括所有基础属性、补正、需求、词条以及所属套装信息。不要遗漏任何字段。"
+}
