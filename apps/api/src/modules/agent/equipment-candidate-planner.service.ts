@@ -11,6 +11,55 @@ const ARMOR_SLOTS = ['helmet', 'chest', 'gloves', 'legs', 'boots'] as const;
 
 @Injectable()
 export class EquipmentCandidatePlannerService {
+  /**
+   * 按目标效果对候选装备排序。
+   * 分数相同时保留原始候选顺序。
+   */
+  private rankCandidates(
+    goal: BuildGoal,
+    pool: EquipmentCandidatePool,
+    candidates: EquipmentCandidatePool['itemsBySlot'][string],
+  ) {
+    const effectsByEquipment = new Map(
+      pool.matchedEffectsByEquipment.map((item) => [item.equipmentId, item]),
+    );
+
+    const getScore = (equipmentId: string) => {
+      const matched = effectsByEquipment.get(equipmentId);
+
+      if (!matched) return 0;
+
+      const affixCodes = new Set(matched.affixEffectCodes);
+      const setBonusCodes = new Set(matched.availableSetBonusEffectCodes);
+
+      return goal.priorities.reduce((score, priority) => {
+        const weight = 11 - priority.priority;
+
+        if (affixCodes.has(priority.effectCode)) {
+          return score + weight;
+        }
+
+        if (
+          goal.preferences.preferSetBonuses === true &&
+          setBonusCodes.has(priority.effectCode)
+        ) {
+          return score + weight;
+        }
+
+        return score;
+      }, 0);
+    };
+
+    return candidates
+      .map((equipment, index) => ({
+        equipment,
+        index,
+        score: getScore(equipment.id),
+      }))
+      .sort((a, b) => b.score - a.score || a.index - b.index)
+      .map((item) => item.equipment);
+  }
+
   plan(goal: BuildGoal, pool: EquipmentCandidatePool): BuildCandidate {
     if (!goal.style) {
       throw new BadRequestException({
@@ -94,7 +143,11 @@ export class EquipmentCandidatePlannerService {
         : [...WEAPON_SLOTS];
 
       for (const slot of weaponSlots) {
-        const candidate = pool.itemsBySlot[slot]?.find(
+        const candidate = this.rankCandidates(
+          goal,
+          pool,
+          pool.itemsBySlot[slot] ?? [],
+        ).find(
           (item) => !selectedIds.has(item.id) && !excludedIds.has(item.id),
         );
 
@@ -111,9 +164,11 @@ export class EquipmentCandidatePlannerService {
         continue;
       }
 
-      const candidate = pool.itemsBySlot[slot]?.find(
-        (item) => !selectedIds.has(item.id) && !excludedIds.has(item.id),
-      );
+      const candidate = this.rankCandidates(
+        goal,
+        pool,
+        pool.itemsBySlot[slot] ?? [],
+      ).find((item) => !selectedIds.has(item.id) && !excludedIds.has(item.id));
 
       if (candidate) {
         append(candidate);
@@ -122,7 +177,11 @@ export class EquipmentCandidatePlannerService {
 
     // 4. 饰品最多选择两件。
     const accessoryCount = slotCounts.get('accessory') ?? 0;
-    const accessoryCandidates = pool.itemsBySlot.accessory ?? [];
+    const accessoryCandidates = this.rankCandidates(
+      goal,
+      pool,
+      pool.itemsBySlot.accessory ?? [],
+    );
 
     for (const candidate of accessoryCandidates) {
       if ((slotCounts.get('accessory') ?? 0) >= 2) {

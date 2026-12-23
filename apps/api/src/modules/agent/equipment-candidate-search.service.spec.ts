@@ -228,6 +228,16 @@ describe('EquipmentCandidateSearchService', () => {
 
     expect(result.matchedEffectCodes).toContain('strong_attack_damage');
     expect(result.unmatchedEffectCodes).toEqual([]);
+
+    expect(result.matchedEffectsByEquipment).toEqual([
+      expect.objectContaining({
+        equipmentId: 'equipment-1',
+        equipmentName: '测试装备',
+        slot: 'helmet',
+        affixEffectCodes: ['strong_attack_damage'],
+        availableSetBonusEffectCodes: [],
+      }),
+    ]);
   });
 
   it('能够匹配套装奖励中的目标效果', async () => {
@@ -269,6 +279,16 @@ describe('EquipmentCandidateSearchService', () => {
     );
 
     expect(result.matchedEffectCodes).toContain('strong_attack_damage');
+
+    expect(result.matchedEffectsByEquipment).toEqual([
+      expect.objectContaining({
+        equipmentId: 'equipment-1',
+        equipmentName: '测试装备',
+        slot: 'helmet',
+        affixEffectCodes: [],
+        availableSetBonusEffectCodes: ['strong_attack_damage'],
+      }),
+    ]);
   });
 
   it('排除装备不会进入候选池', async () => {

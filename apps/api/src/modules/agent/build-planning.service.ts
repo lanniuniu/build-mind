@@ -40,10 +40,92 @@ export class BuildPlanningService {
         candidate,
       );
 
-    // 5. 返回规划结果，不创建正式 Build。
+    // 5. 整理最终候选装备及其效果命中信息
+    const allPoolEquipments = [
+      ...Object.values(pool.itemsBySlot).flat(),
+      ...pool.requiredEquipments,
+    ];
+
+    const equipmentById = new Map(
+      allPoolEquipments.map((item) => [item.id, item]),
+    );
+
+    const matchedEffectsByEquipment = new Map(
+      pool.matchedEffectsByEquipment.map((item) => [item.equipmentId, item]),
+    );
+
+    // 用户明确指定的必选装备
+    const requiredEquipmentIds = new Set(
+      analysis.goal.constraints.requiredEquipmentIds,
+    );
+
+    const selectedEquipments = candidate.equipments.map((item) => {
+      const equipment = equipmentById.get(item.equipmentId);
+      const matched = matchedEffectsByEquipment.get(item.equipmentId);
+
+      const isRequired = requiredEquipmentIds.has(item.equipmentId);
+
+      return {
+        equipmentId: item.equipmentId,
+        name: equipment?.name ?? '未知装备',
+        slot: item.slot,
+        slotIndex: item.slotIndex,
+
+        selectionReason: isRequired
+          ? '用户指定的必选装备'
+          : '按当前规则选取该槽位符合条件的候选装备',
+
+        affixEffectCodes: matched?.affixEffectCodes ?? [],
+
+        availableSetBonusEffectCodes:
+          matched?.availableSetBonusEffectCodes ?? [],
+      };
+    });
+
+    // 6. 提取最终构筑实际激活的套装效果
+    const activatedSetBonuses = result.calculation
+      ? Object.entries(result.calculation.effects).flatMap(
+          ([effectCode, effect]) =>
+            effect.sources
+              .filter((source) => source.type === 'equipment_set_bonus')
+              .map((source) => ({
+                effectCode,
+                ...source,
+              })),
+        )
+      : [];
+
+    // 7. 统计最终构筑实际命中的用户目标效果
+    const selectedAffixEffectCodes = new Set(
+      selectedEquipments.flatMap((item) => item.affixEffectCodes),
+    );
+
+    const activatedSetEffectCodes = new Set(
+      activatedSetBonuses.map((item) => item.effectCode),
+    );
+
+    const requestedEffectCodes = analysis.goal.priorities.map(
+      (item) => item.effectCode,
+    );
+
+    const satisfiedEffectCodes = requestedEffectCodes.filter(
+      (code) =>
+        selectedAffixEffectCodes.has(code) || activatedSetEffectCodes.has(code),
+    );
+
+    const unsatisfiedEffectCodes = requestedEffectCodes.filter(
+      (code) => !satisfiedEffectCodes.includes(code),
+    );
+
+    // 8. 提取未激活的套装档位
+    const inactiveSetBonuses = result.validation.issues.filter(
+      (issue) => issue.code === 'SET_BONUS_NOT_ACTIVATED',
+    );
+
     return {
       analysis,
       candidate,
+
       search: {
         matchedEffectCodes: pool.matchedEffectCodes,
         unmatchedEffectCodes: pool.unmatchedEffectCodes,
@@ -54,8 +136,34 @@ export class BuildPlanningService {
           ]),
         ),
       },
+
       validation: result.validation,
       calculation: result.calculation,
+
+      explanation: {
+        selectedEquipments,
+
+        targetEffects: {
+          requested: analysis.goal.priorities,
+          candidatePoolMatched: pool.matchedEffectCodes,
+          candidatePoolUnmatched: pool.unmatchedEffectCodes,
+          satisfied: satisfiedEffectCodes,
+          unsatisfied: unsatisfiedEffectCodes,
+        },
+
+        setBonuses: {
+          activated: activatedSetBonuses,
+          inactive: inactiveSetBonuses,
+        },
+
+        calculation: result.calculation
+          ? {
+              effects: result.calculation.effects,
+              ignored: result.calculation.mapping.ignored,
+              unmapped: result.calculation.mapping.unmapped,
+            }
+          : null,
+      },
     };
   }
 }

@@ -4,6 +4,18 @@ type EquipmentRecord = Awaited<
   ReturnType<EquipmentService['findAll']>
 >['items'][number];
 
+export interface MatchedEffectsByEquipment {
+  equipmentId: string;
+  equipmentName: string;
+  slot: string;
+
+  /** 装备自身词条命中的目标效果 */
+  affixEffectCodes: string[];
+
+  /** 装备所属套装中存在的目标效果，不代表已经激活 */
+  availableSetBonusEffectCodes: string[];
+}
+
 export interface EquipmentCandidatePool {
   gameVersionId: string;
 
@@ -13,11 +25,14 @@ export interface EquipmentCandidatePool {
   /** 必选装备 */
   requiredEquipments: EquipmentRecord[];
 
-  /** 已匹配到的目标效果代码 */
+  /** 候选池中找到的目标效果代码 */
   matchedEffectCodes: string[];
 
-  /** 没有找到匹配装备的目标效果代码 */
+  /** 候选池中没有找到的目标效果代码 */
   unmatchedEffectCodes: string[];
+
+  /** 每件候选装备关联的目标效果 */
+  matchedEffectsByEquipment: MatchedEffectsByEquipment[];
 
   /** 排除的装备 ID */
   excludedEquipmentIds: string[];

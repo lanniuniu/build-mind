@@ -49,6 +49,7 @@ function createPool(
     matchedEffectCodes: [],
     unmatchedEffectCodes: [],
     excludedEquipmentIds: [],
+    matchedEffectsByEquipment: [],
     ...overrides,
   };
 }
@@ -213,5 +214,114 @@ describe('EquipmentCandidatePlannerService', () => {
     expect(candidate.candidateId).toBeTruthy();
     expect(candidate.gameVersionId).toBe(VERSION_ID);
     expect(candidate.equipments).toHaveLength(1);
+  });
+
+  it('优先选择具有高优先级目标词条的装备', () => {
+    const candidate = service.plan(
+      createGoal({
+        priorities: [
+          { effectCode: 'strong_attack_damage', priority: 1 },
+          { effectCode: 'close_range_damage', priority: 2 },
+        ],
+      }),
+      createPool({
+        itemsBySlot: {
+          sword: [
+            createEquipment('sword-1', 'sword'),
+            createEquipment('sword-2', 'sword'),
+          ],
+        },
+        matchedEffectsByEquipment: [
+          {
+            equipmentId: 'sword-1',
+            equipmentName: 'sword-1',
+            slot: 'sword',
+            affixEffectCodes: ['close_range_damage'],
+            availableSetBonusEffectCodes: [],
+          },
+          {
+            equipmentId: 'sword-2',
+            equipmentName: 'sword-2',
+            slot: 'sword',
+            affixEffectCodes: ['strong_attack_damage'],
+            availableSetBonusEffectCodes: [],
+          },
+        ],
+      }),
+    );
+
+    expect(candidate.equipments[0].equipmentId).toBe('sword-2');
+  });
+
+  it('开启套装偏好时优先选择具有目标套装效果的装备', () => {
+    const candidate = service.plan(
+      createGoal({
+        priorities: [{ effectCode: 'strong_attack_damage', priority: 1 }],
+        preferences: {
+          preferSetBonuses: true,
+          focus: 'offense',
+        },
+      }),
+      createPool({
+        itemsBySlot: {
+          helmet: [
+            createEquipment('helmet-1', 'helmet'),
+            createEquipment('helmet-2', 'helmet'),
+          ],
+        },
+        matchedEffectsByEquipment: [
+          {
+            equipmentId: 'helmet-1',
+            equipmentName: 'helmet-1',
+            slot: 'helmet',
+            affixEffectCodes: [],
+            availableSetBonusEffectCodes: [],
+          },
+          {
+            equipmentId: 'helmet-2',
+            equipmentName: 'helmet-2',
+            slot: 'helmet',
+            affixEffectCodes: [],
+            availableSetBonusEffectCodes: ['strong_attack_damage'],
+          },
+        ],
+      }),
+    );
+
+    expect(candidate.equipments[0].equipmentId).toBe('helmet-2');
+  });
+
+  it('候选装备评分相同时保持原始顺序', () => {
+    const candidate = service.plan(
+      createGoal({
+        priorities: [{ effectCode: 'strong_attack_damage', priority: 1 }],
+      }),
+      createPool({
+        itemsBySlot: {
+          helmet: [
+            createEquipment('helmet-1', 'helmet'),
+            createEquipment('helmet-2', 'helmet'),
+          ],
+        },
+        matchedEffectsByEquipment: [
+          {
+            equipmentId: 'helmet-1',
+            equipmentName: 'helmet-1',
+            slot: 'helmet',
+            affixEffectCodes: ['strong_attack_damage'],
+            availableSetBonusEffectCodes: [],
+          },
+          {
+            equipmentId: 'helmet-2',
+            equipmentName: 'helmet-2',
+            slot: 'helmet',
+            affixEffectCodes: ['strong_attack_damage'],
+            availableSetBonusEffectCodes: [],
+          },
+        ],
+      }),
+    );
+
+    expect(candidate.equipments[0].equipmentId).toBe('helmet-1');
   });
 });

@@ -146,26 +146,69 @@ export class EquipmentCandidateSearchService {
       });
     }
 
-    // 8. 计算实际匹配到的效果代码
-    const matchedEffectIds = new Set<string>();
+    // 8. 建立 EffectDefinition ID -> code 映射
+    const effectCodeById = new Map(
+      definitions.map((item) => [item.id, item.code]),
+    );
 
-    for (const equipment of allEquipments) {
-      for (const affix of equipment.affixes) {
-        if (affix.effectDefinitionId) {
-          matchedEffectIds.add(affix.effectDefinitionId);
-        }
-      }
+    // 9. 记录每件候选装备命中的效果
+    const equipmentsToExplain = [
+      ...new Map(
+        [...allEquipments, ...requiredEquipments].map((item) => [
+          item.id,
+          item,
+        ]),
+      ).values(),
+    ];
+    const matchedEffectsByEquipment = equipmentsToExplain
+      .map((equipment) => {
+        const affixEffectCodes = [
+          ...new Set(
+            equipment.affixes
+              .map((affix) =>
+                affix.effectDefinitionId
+                  ? effectCodeById.get(affix.effectDefinitionId)
+                  : undefined,
+              )
+              .filter((code): code is string => Boolean(code)),
+          ),
+        ];
 
-      for (const bonus of equipment.set?.bonuses ?? []) {
-        if (bonus.effectDefinitionId) {
-          matchedEffectIds.add(bonus.effectDefinitionId);
-        }
-      }
-    }
+        const availableSetBonusEffectCodes = [
+          ...new Set(
+            (equipment.set?.bonuses ?? [])
+              .map((bonus) =>
+                bonus.effectDefinitionId
+                  ? effectCodeById.get(bonus.effectDefinitionId)
+                  : undefined,
+              )
+              .filter((code): code is string => Boolean(code)),
+          ),
+        ];
 
-    const matchedEffectCodes = definitions
-      .filter((item) => matchedEffectIds.has(item.id))
-      .map((item) => item.code);
+        return {
+          equipmentId: equipment.id,
+          equipmentName: equipment.name,
+          slot: equipment.slot,
+          affixEffectCodes,
+          availableSetBonusEffectCodes,
+        };
+      })
+      .filter(
+        (item) =>
+          item.affixEffectCodes.length > 0 ||
+          item.availableSetBonusEffectCodes.length > 0,
+      );
+
+    // 10. 统计整个候选池能找到的目标效果
+    const matchedEffectCodes = [
+      ...new Set(
+        matchedEffectsByEquipment.flatMap((item) => [
+          ...item.affixEffectCodes,
+          ...item.availableSetBonusEffectCodes,
+        ]),
+      ),
+    ];
 
     const unmatchedEffectCodes = validEffectCodes.filter(
       (code) => !matchedEffectCodes.includes(code),
@@ -177,6 +220,7 @@ export class EquipmentCandidateSearchService {
       requiredEquipments,
       matchedEffectCodes,
       unmatchedEffectCodes,
+      matchedEffectsByEquipment,
       excludedEquipmentIds: [...excludedIds],
     };
   }
