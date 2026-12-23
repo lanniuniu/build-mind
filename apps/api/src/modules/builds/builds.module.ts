@@ -20,5 +20,6 @@ import { BuildDataAdapter } from './adapters/build-data.adapter.js';
     BuildCalculationService,
     BuildDataAdapter,
   ],
+  exports: [BuildCalculationService],
 })
 export class BuildsModule {}

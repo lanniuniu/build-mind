@@ -44,6 +44,30 @@ export class EffectDefinitionsService {
     return effectDefinition;
   }
 
+  async findByCodes(gameId: string, versionId: string, codes: string[]) {
+    await this.ensureGameVersion(gameId, versionId);
+
+    if (codes.length === 0) {
+      return [];
+    }
+
+    return this.prisma.effectDefinition.findMany({
+      where: {
+        gameVersionId: versionId,
+        code: {
+          in: codes,
+        },
+      },
+      select: {
+        id: true,
+        code: true,
+        name: true,
+        category: true,
+        verified: true,
+      },
+    });
+  }
+
   async create(
     gameId: string,
     versionId: string,

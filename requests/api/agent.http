@@ -56,3 +56,11 @@ Content-Type: application/json
 {
   "message": "查询试作太刀的完整详细资料，包括所有基础属性、补正、需求、词条以及所属套装信息。不要遗漏任何字段。"
 }
+
+### Agent 构筑规划
+POST http://localhost:4000/api/v1/games/{{gameId}}/versions/{{versionId}}/agent/plan
+Content-Type: application/json
+
+{
+  "message": "帮我规划一个 Samurai 太刀输出流派，优先考虑强攻击伤害和近距离伤害，尽量利用套装效果"
+}
