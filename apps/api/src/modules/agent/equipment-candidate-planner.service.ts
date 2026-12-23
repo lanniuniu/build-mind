@@ -12,7 +12,7 @@ const ARMOR_SLOTS = ['helmet', 'chest', 'gloves', 'legs', 'boots'] as const;
 @Injectable()
 export class EquipmentCandidatePlannerService {
   /**
-   * 按目标效果对候选装备排序。
+   * 按目标效果和可实现的套装奖励对候选装备排序。
    * 分数相同时保留原始候选顺序。
    */
   private rankCandidates(
@@ -24,29 +24,68 @@ export class EquipmentCandidatePlannerService {
       pool.matchedEffectsByEquipment.map((item) => [item.equipmentId, item]),
     );
 
-    const getScore = (equipmentId: string) => {
-      const matched = effectsByEquipment.get(equipmentId);
+    // 统计每个套装在当前候选池中可用的装备数量。
+    const setEquipmentCounts = new Map<string, number>();
 
-      if (!matched) return 0;
+    const allEquipments = [
+      ...pool.requiredEquipments,
+      ...Object.values(pool.itemsBySlot).flat(),
+    ];
+
+    const uniqueEquipments = [
+      ...new Map(allEquipments.map((item) => [item.id, item])).values(),
+    ];
+
+    for (const equipment of uniqueEquipments) {
+      const setId = equipment.set?.id;
+
+      if (!setId) {
+        continue;
+      }
+
+      setEquipmentCounts.set(setId, (setEquipmentCounts.get(setId) ?? 0) + 1);
+    }
+
+    const getScore = (equipment: (typeof candidates)[number]) => {
+      const matched = effectsByEquipment.get(equipment.id);
+
+      if (!matched) {
+        return 0;
+      }
 
       const affixCodes = new Set(matched.affixEffectCodes);
-      const setBonusCodes = new Set(matched.availableSetBonusEffectCodes);
+
+      const setId = equipment.set?.id;
+      const availableSetCount = setId
+        ? (setEquipmentCounts.get(setId) ?? 0)
+        : 0;
 
       return goal.priorities.reduce((score, priority) => {
         const weight = 11 - priority.priority;
 
+        // 装备自身词条：直接按优先级加分。
         if (affixCodes.has(priority.effectCode)) {
           return score + weight;
         }
 
-        if (
-          goal.preferences.preferSetBonuses === true &&
-          setBonusCodes.has(priority.effectCode)
-        ) {
-          return score + weight;
+        // 未启用套装偏好时，不考虑套装奖励。
+        if (goal.preferences.preferSetBonuses !== true || !setId) {
+          return score;
         }
 
-        return score;
+        // 只对当前套装中能够达到门槛的目标奖励加分。
+        const matchingBonus = matched.availableSetBonuses.find(
+          (bonus) =>
+            bonus.effectCode === priority.effectCode &&
+            availableSetCount >= bonus.requiredCount,
+        );
+
+        if (!matchingBonus) {
+          return score;
+        }
+
+        // 奖励权重由达到门槛所需的装备数量均摊。
+        return score + weight / matchingBonus.requiredCount;
       }, 0);
     };
 
@@ -54,7 +93,7 @@ export class EquipmentCandidatePlannerService {
       .map((equipment, index) => ({
         equipment,
         index,
-        score: getScore(equipment.id),
+        score: getScore(equipment),
       }))
       .sort((a, b) => b.score - a.score || a.index - b.index)
       .map((item) => item.equipment);

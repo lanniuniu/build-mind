@@ -59,11 +59,62 @@ export class BuildPlanningService {
       analysis.goal.constraints.requiredEquipmentIds,
     );
 
+    const requestedEffectCodes = analysis.goal.priorities.map(
+      (item) => item.effectCode,
+    );
     const selectedEquipments = candidate.equipments.map((item) => {
       const equipment = equipmentById.get(item.equipmentId);
       const matched = matchedEffectsByEquipment.get(item.equipmentId);
 
       const isRequired = requiredEquipmentIds.has(item.equipmentId);
+
+      const affixEffectCodes = matched?.affixEffectCodes ?? [];
+      const availableSetBonusEffectCodes =
+        matched?.availableSetBonusEffectCodes ?? [];
+
+      const reasons: {
+        type: 'required' | 'affix_match' | 'set_bonus_match' | 'fallback';
+        description: string;
+        effectCodes?: string[];
+      }[] = [];
+
+      if (isRequired) {
+        reasons.push({
+          type: 'required',
+          description: '用户指定的必选装备',
+        });
+      }
+
+      const matchedAffixCodes = affixEffectCodes.filter((code) =>
+        requestedEffectCodes.includes(code),
+      );
+
+      if (matchedAffixCodes.length > 0) {
+        reasons.push({
+          type: 'affix_match',
+          description: '装备自身词条命中用户目标效果',
+          effectCodes: matchedAffixCodes,
+        });
+      }
+
+      const matchedSetCodes = availableSetBonusEffectCodes.filter((code) =>
+        requestedEffectCodes.includes(code),
+      );
+
+      if (matchedSetCodes.length > 0) {
+        reasons.push({
+          type: 'set_bonus_match',
+          description: '所属套装包含用户目标效果',
+          effectCodes: matchedSetCodes,
+        });
+      }
+
+      if (reasons.length === 0) {
+        reasons.push({
+          type: 'fallback',
+          description: '未命中当前目标效果，作为该槽位的候选装备补位',
+        });
+      }
 
       return {
         equipmentId: item.equipmentId,
@@ -71,14 +122,10 @@ export class BuildPlanningService {
         slot: item.slot,
         slotIndex: item.slotIndex,
 
-        selectionReason: isRequired
-          ? '用户指定的必选装备'
-          : '按当前规则选取该槽位符合条件的候选装备',
+        selectionReasons: reasons,
 
-        affixEffectCodes: matched?.affixEffectCodes ?? [],
-
-        availableSetBonusEffectCodes:
-          matched?.availableSetBonusEffectCodes ?? [],
+        affixEffectCodes,
+        availableSetBonusEffectCodes,
       };
     });
 
@@ -102,10 +149,6 @@ export class BuildPlanningService {
 
     const activatedSetEffectCodes = new Set(
       activatedSetBonuses.map((item) => item.effectCode),
-    );
-
-    const requestedEffectCodes = analysis.goal.priorities.map(
-      (item) => item.effectCode,
     );
 
     const satisfiedEffectCodes = requestedEffectCodes.filter(

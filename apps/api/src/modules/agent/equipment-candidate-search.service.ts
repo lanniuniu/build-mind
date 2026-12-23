@@ -174,16 +174,32 @@ export class EquipmentCandidateSearchService {
           ),
         ];
 
+        const availableSetBonuses = (equipment.set?.bonuses ?? [])
+          .map((bonus) => {
+            const effectCode = bonus.effectDefinitionId
+              ? effectCodeById.get(bonus.effectDefinitionId)
+              : undefined;
+
+            if (!effectCode) {
+              return null;
+            }
+
+            return {
+              requiredCount: bonus.requiredCount,
+              effectCode,
+            };
+          })
+          .filter(
+            (
+              bonus,
+            ): bonus is {
+              requiredCount: number;
+              effectCode: string;
+            } => bonus !== null,
+          );
+
         const availableSetBonusEffectCodes = [
-          ...new Set(
-            (equipment.set?.bonuses ?? [])
-              .map((bonus) =>
-                bonus.effectDefinitionId
-                  ? effectCodeById.get(bonus.effectDefinitionId)
-                  : undefined,
-              )
-              .filter((code): code is string => Boolean(code)),
-          ),
+          ...new Set(availableSetBonuses.map((bonus) => bonus.effectCode)),
         ];
 
         return {
@@ -192,6 +208,7 @@ export class EquipmentCandidateSearchService {
           slot: equipment.slot,
           affixEffectCodes,
           availableSetBonusEffectCodes,
+          availableSetBonuses,
         };
       })
       .filter(

@@ -62,5 +62,5 @@ POST http://localhost:4000/api/v1/games/{{gameId}}/versions/{{versionId}}/agent/
 Content-Type: application/json
 
 {
-  "message": "帮我规划一个 Samurai 太刀输出流派，优先考虑强攻击伤害和近距离伤害，尽量利用套装效果"
+  "message": "帮我规划一个 Samurai 太刀输出流派，优先考虑强攻击伤害和近距离伤害，尽量利用套装效果。"
 }

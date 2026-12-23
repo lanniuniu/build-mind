@@ -238,6 +238,7 @@ describe('EquipmentCandidatePlannerService', () => {
             slot: 'sword',
             affixEffectCodes: ['close_range_damage'],
             availableSetBonusEffectCodes: [],
+            availableSetBonuses: [],
           },
           {
             equipmentId: 'sword-2',
@@ -245,6 +246,7 @@ describe('EquipmentCandidatePlannerService', () => {
             slot: 'sword',
             affixEffectCodes: ['strong_attack_damage'],
             availableSetBonusEffectCodes: [],
+            availableSetBonuses: [],
           },
         ],
       }),
@@ -253,36 +255,56 @@ describe('EquipmentCandidatePlannerService', () => {
     expect(candidate.equipments[0].equipmentId).toBe('sword-2');
   });
 
-  it('开启套装偏好时优先选择具有目标套装效果的装备', () => {
+  it('开启套装偏好时优先选择能够激活目标套装效果的装备', () => {
+    const setId = 'set-1';
+
+    const helmet2 = {
+      ...createEquipment('helmet-2', 'helmet'),
+      set: { id: setId },
+    } as EquipmentCandidatePool['requiredEquipments'][number];
+
+    const chest = {
+      ...createEquipment('chest-set', 'chest'),
+      set: { id: setId },
+    } as EquipmentCandidatePool['requiredEquipments'][number];
+
+    const gloves = {
+      ...createEquipment('gloves-set', 'gloves'),
+      set: { id: setId },
+    } as EquipmentCandidatePool['requiredEquipments'][number];
+
     const candidate = service.plan(
       createGoal({
-        priorities: [{ effectCode: 'strong_attack_damage', priority: 1 }],
         preferences: {
           preferSetBonuses: true,
           focus: 'offense',
         },
+        priorities: [
+          {
+            effectCode: 'strong_attack_damage',
+            priority: 1,
+          },
+        ],
       }),
       createPool({
         itemsBySlot: {
-          helmet: [
-            createEquipment('helmet-1', 'helmet'),
-            createEquipment('helmet-2', 'helmet'),
-          ],
+          helmet: [createEquipment('helmet-1', 'helmet'), helmet2],
+          chest: [chest],
+          gloves: [gloves],
         },
         matchedEffectsByEquipment: [
-          {
-            equipmentId: 'helmet-1',
-            equipmentName: 'helmet-1',
-            slot: 'helmet',
-            affixEffectCodes: [],
-            availableSetBonusEffectCodes: [],
-          },
           {
             equipmentId: 'helmet-2',
             equipmentName: 'helmet-2',
             slot: 'helmet',
             affixEffectCodes: [],
             availableSetBonusEffectCodes: ['strong_attack_damage'],
+            availableSetBonuses: [
+              {
+                requiredCount: 3,
+                effectCode: 'strong_attack_damage',
+              },
+            ],
           },
         ],
       }),
@@ -310,6 +332,7 @@ describe('EquipmentCandidatePlannerService', () => {
             slot: 'helmet',
             affixEffectCodes: ['strong_attack_damage'],
             availableSetBonusEffectCodes: [],
+            availableSetBonuses: [],
           },
           {
             equipmentId: 'helmet-2',
@@ -317,6 +340,7 @@ describe('EquipmentCandidatePlannerService', () => {
             slot: 'helmet',
             affixEffectCodes: ['strong_attack_damage'],
             availableSetBonusEffectCodes: [],
+            availableSetBonuses: [],
           },
         ],
       }),

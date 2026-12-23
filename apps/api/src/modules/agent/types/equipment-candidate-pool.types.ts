@@ -14,6 +14,12 @@ export interface MatchedEffectsByEquipment {
 
   /** 装备所属套装中存在的目标效果，不代表已经激活 */
   availableSetBonusEffectCodes: string[];
+
+  /** 套装奖励的门槛和目标效果 */
+  availableSetBonuses: {
+    requiredCount: number;
+    effectCode: string;
+  }[];
 }
 
 export interface EquipmentCandidatePool {
