@@ -163,11 +163,15 @@ function createFixture() {
     }),
   };
 
+  const buildsService = {
+    createFromCandidate: vi.fn(),
+  };
   const service = new BuildPlanningService(
     buildGoalService as never,
     candidateSearchService as never,
     candidatePlannerService as never,
     buildCalculationService as never,
+    buildsService as never,
   );
 
   return {

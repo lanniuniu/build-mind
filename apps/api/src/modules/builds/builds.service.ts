@@ -15,6 +15,7 @@ import { UpsertBuildSkillDto } from './dto/upsert-build-skill.dto.js';
 import { BuildValidatorService } from './build-validator.service.js';
 import { CopyBuildDto } from './dto/copy-build.dto.js';
 import { BuildRevisionService } from './build-revision.service.js';
+import { BuildCandidate } from './types/build-candidate.types.js';
 
 @Injectable()
 export class BuildsService {
@@ -23,6 +24,98 @@ export class BuildsService {
     private readonly buildValidatorService: BuildValidatorService,
     private readonly buildRevisionService: BuildRevisionService,
   ) {}
+
+  async createFromCandidate(
+    gameId: string,
+    versionId: string,
+    input: {
+      name: string;
+      description?: string;
+      candidate: BuildCandidate;
+    },
+  ) {
+    const name = input.name.trim();
+
+    if (!name) {
+      throw new BadRequestException('Build 名称不能为空');
+    }
+
+    const candidate = input.candidate;
+
+    if (candidate.gameVersionId !== versionId) {
+      throw new BadRequestException({
+        code: 'BUILD_VERSION_MISMATCH',
+        message: '候选 Build 的游戏版本与请求版本不一致',
+      });
+    }
+
+    // 保存前重新执行候选校验。
+    const validation =
+      await this.buildValidatorService.validateCandidate(candidate);
+
+    if (!validation.valid) {
+      throw new BadRequestException({
+        code: 'BUILD_CANDIDATE_INVALID',
+        message: '候选 Build 校验未通过，无法保存',
+        validation,
+      });
+    }
+
+    const buildId = await this.prisma.$transaction(async (tx) => {
+      // 防止通过 URL 传入其他游戏的版本 ID。
+      const version = await tx.gameVersion.findFirst({
+        where: {
+          id: versionId,
+          gameId,
+        },
+        select: { id: true },
+      });
+
+      if (!version) {
+        throw new BadRequestException({
+          code: 'GAME_VERSION_MISMATCH',
+          message: '游戏版本不存在或不属于当前游戏',
+        });
+      }
+
+      const build = await tx.build.create({
+        data: {
+          name,
+          description: input.description?.trim() || undefined,
+          version: {
+            connect: { id: versionId },
+          },
+        },
+        select: { id: true },
+      });
+
+      if (candidate.equipments.length > 0) {
+        await tx.buildEquipment.createMany({
+          data: candidate.equipments.map((item) => ({
+            buildId: build.id,
+            equipmentId: item.equipmentId,
+            slot: item.slot,
+            slotIndex: item.slotIndex,
+          })),
+        });
+      }
+
+      // 必须在装备写入后创建，确保 Revision 快照包含装备。
+      await this.buildRevisionService.createRevision(
+        tx,
+        build.id,
+        'create',
+        '由 Agent 构筑规划创建',
+      );
+
+      return build.id;
+    });
+
+    return {
+      build: await this.findOne(buildId),
+      validation,
+    };
+  }
 
   // 创建 Build
   async create(dto: CreateBuildDto) {

@@ -6,6 +6,8 @@ import type { AgentToolContext } from './tools/types/agent-tool-context.js';
 import { BuildGoalService } from './build-goal.service.js';
 import { EquipmentCandidateSearchService } from './equipment-candidate-search.service.js';
 import { EquipmentCandidatePlannerService } from './equipment-candidate-planner.service.js';
+import { BuildsService } from '../builds/builds.service.js';
+import { SaveBuildCandidateDto } from './dto/save-build-candidate.dto.js';
 
 @Injectable()
 export class BuildPlanningService {
@@ -14,7 +16,23 @@ export class BuildPlanningService {
     private readonly candidateSearchService: EquipmentCandidateSearchService,
     private readonly candidatePlannerService: EquipmentCandidatePlannerService,
     private readonly buildCalculationService: BuildCalculationService,
+    private readonly buildsService: BuildsService,
   ) {}
+
+  async saveCandidate(
+    context: { gameId: string; versionId: string },
+    dto: SaveBuildCandidateDto,
+  ) {
+    return this.buildsService.createFromCandidate(
+      context.gameId,
+      context.versionId,
+      {
+        name: dto.name,
+        description: dto.description,
+        candidate: dto.candidate,
+      },
+    );
+  }
 
   async plan(context: AgentToolContext, message: string) {
     // 1. 解析用户构筑目标，并校验目标效果代码。

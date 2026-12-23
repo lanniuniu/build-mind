@@ -3,6 +3,7 @@ import { Body, Controller, Param, Post } from '@nestjs/common';
 import { AgentService } from './agent.service.js';
 import { AgentChatInput } from './dto/agent-chat.input.js';
 import { BuildPlanningService } from './build-planning.service.js';
+import { SaveBuildCandidateDto } from './dto/save-build-candidate.dto.js';
 
 @Controller('games/:gameId/versions/:versionId/agent')
 export class AgentController {
@@ -39,5 +40,14 @@ export class AgentController {
       },
       dto.message,
     );
+  }
+
+  @Post('save')
+  save(
+    @Param('gameId') gameId: string,
+    @Param('versionId') versionId: string,
+    @Body() dto: SaveBuildCandidateDto,
+  ) {
+    return this.buildPlanningService.saveCandidate({ gameId, versionId }, dto);
   }
 }

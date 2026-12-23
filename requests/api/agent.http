@@ -64,3 +64,64 @@ Content-Type: application/json
 {
   "message": "帮我规划一个 Samurai 太刀输出流派，优先考虑强攻击伤害和近距离伤害，尽量利用套装效果。"
 }
+
+### 保存 Agent 构筑方案
+POST http://localhost:4000/api/v1/games/{{gameId}}/versions/{{versionId}}/agent/save
+Content-Type: application/json
+
+{
+  "name": "Agent Samurai 太刀输出流",
+  "description": "优先强攻击伤害和套装效果",
+  "candidate": {
+    "candidateId": "c1154fef-78b4-4cd5-a215-bd96197fa6d5",
+    "gameVersionId": "cmxid13ei0000efmxqlhd70q2",
+    "equipments": [
+      {
+        "equipmentId": "cmxr5nvpo000rz9mxhlwludsv",
+        "slot": "sword",
+        "slotIndex": 1
+      },
+      {
+        "equipmentId": "cmxrlc1w7000vdmmxxj2eoirw",
+        "slot": "helmet",
+        "slotIndex": 1
+      },
+      {
+        "equipmentId": "cmxrlc1wu000ydmmxtq3o5ikq",
+        "slot": "chest",
+        "slotIndex": 1
+      },
+      {
+        "equipmentId": "cmxrlc1xe0011dmmxw6p9k0lb",
+        "slot": "gloves",
+        "slotIndex": 1
+      },
+      {
+        "equipmentId": "cmxrlc1xx0014dmmxfyu4tmrn",
+        "slot": "legs",
+        "slotIndex": 1
+      },
+      {
+        "equipmentId": "cmxrlc1yd0017dmmxm99nuiep",
+        "slot": "boots",
+        "slotIndex": 1
+      },
+      {
+        "equipmentId": "cmxrlc1za001cdmmx98z11mc0",
+        "slot": "accessory",
+        "slotIndex": 1
+      },
+      {
+        "equipmentId": "cmxrcg96d000kdmmxaiy5raid",
+        "slot": "accessory",
+        "slotIndex": 2
+      }
+    ]
+  }
+}
+
+### 查询 Agent 创建的 Build
+GET http://localhost:4000/api/v1/builds/cmy04fmip0000b4mxlswi7iuy
+
+### 查询 Agent 创建的 Build Revision
+GET http://localhost:4000/api/v1/builds/cmy04fmip0000b4mxlswi7iuy/revisions
