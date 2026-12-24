@@ -1,6 +1,6 @@
 
 # ---------- Build ----------
-FROM node:26-bookworm-slim AS builder
+FROM node:26-alpine AS builder
 
 WORKDIR /app
 
@@ -17,7 +17,7 @@ RUN pnpm --filter web build
 
 
 # ---------- Runtime ----------
-FROM nginx:1.27-alpine AS runner
+FROM nginx:1.14.0 AS runner
 
 COPY apps/web/nginx.conf /etc/nginx/conf.d/default.conf
 
