@@ -1,4 +1,3 @@
-```bash
 #!/usr/bin/env bash
 
 set -euo pipefail
@@ -88,4 +87,3 @@ echo "=========================================="
 echo ""
 echo "Latest API logs:"
 docker logs --tail 30 "$CONTAINER"
-```
