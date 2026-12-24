@@ -1,7 +1,7 @@
 [
   {
     "code": "strong_attack_damage",
-    "name": "Strong Attack Damage",
+    "name": "强攻击伤害",
     "category": "damage",
     "description": "Increases damage dealt by strong attacks.",
     "source": "https://arpgdb.com/nioh-3/items/wayfarer-set/",
@@ -9,7 +9,7 @@
   },
   {
     "code": "weapon_skill_ki_damage",
-    "name": "Martial Art Ki Damage",
+    "name": "武技精力伤害",
     "category": "ki_damage",
     "description": "Increases Ki damage dealt by Martial Arts.",
     "source": "https://arpgdb.com/nioh-3/items/wayfarer-set/",
