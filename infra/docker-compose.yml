@@ -24,7 +24,7 @@ services:
       - pw_network
 
   engine:
-    image: buildmind-engine:test
+    image: ghcr.io/lanniuniu/build-mind-engine:latest
     container_name: buildmind_engine
     restart: unless-stopped
     expose:
@@ -33,7 +33,7 @@ services:
       - pw_network
 
   api:
-    image: buildmind-api:test
+    image: ghcr.io/lanniuniu/build-mind-api:latest
     container_name: buildmind_api
     restart: unless-stopped
     env_file:
@@ -53,7 +53,7 @@ services:
       - pw_network
 
   web:
-    image: buildmind-web:test
+    image: ghcr.io/lanniuniu/build-mind-web:latest
     container_name: buildmind_web
     restart: unless-stopped
     depends_on:
