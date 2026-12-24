@@ -24,7 +24,10 @@ services:
       - pw_network
 
   engine:
-    image: ghcr.io/lanniuniu/build-mind-engine:latest
+    image: buildmind-engine:local
+    build:
+      context: ..
+      dockerfile: apps/engine/Dockerfile
     container_name: buildmind_engine
     restart: unless-stopped
     expose:
@@ -33,7 +36,10 @@ services:
       - pw_network
 
   api:
-    image: ghcr.io/lanniuniu/build-mind-api:latest
+    image: buildmind-api:local
+    build:
+      context: ..
+      dockerfile: apps/api/Dockerfile
     container_name: buildmind_api
     restart: unless-stopped
     env_file:
@@ -53,7 +59,12 @@ services:
       - pw_network
 
   web:
-    image: ghcr.io/lanniuniu/build-mind-web:latest
+    image: buildmind-web:local
+    build:
+      context: ..
+      dockerfile: apps/web/Dockerfile
+      args:
+        NEXT_PUBLIC_API_BASE_URL: /buildmind/api/v1
     container_name: buildmind_web
     restart: unless-stopped
     depends_on:
