@@ -1,4 +1,3 @@
-
 import type { Equipment } from "@/types/equipment";
 
 interface EquipmentCardProps {
@@ -51,7 +50,14 @@ export default function EquipmentCard({
   selected,
   onClick,
 }: EquipmentCardProps) {
-  const rarity = rarityStyles[equipment.rarity];
+  const rarity = rarityStyles[
+    equipment.rarity as keyof typeof rarityStyles
+  ] ?? {
+    label: "未设置",
+    color: "text-gray-400",
+    border: "border-gray-500/30",
+    background: "bg-gray-500/10",
+  };
 
   return (
     <button
@@ -95,9 +101,7 @@ export default function EquipmentCard({
             className="flex items-center justify-between text-xs"
           >
             <span className="text-muted">{stat.name}</span>
-            <span className="font-medium text-gray-200">
-              {stat.value}
-            </span>
+            <span className="font-medium text-gray-200">{stat.value}</span>
           </div>
         ))}
       </div>

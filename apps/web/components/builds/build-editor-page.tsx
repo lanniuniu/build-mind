@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { api } from "@/lib/api";
+import { useRouter, useSearchParams } from "next/navigation";
 
 type GameVersion = {
   id: string;
@@ -148,6 +149,10 @@ const RARITY_LABELS: Record<string, string> = {
 };
 
 export default function BuildEditorPage() {
+  const searchParams = useSearchParams();
+  const router = useRouter();
+
+  const requestedBuildId = searchParams.get("buildId");
   const [games, setGames] = useState<Game[]>([]);
   const [gameId, setGameId] = useState("");
   const [versionId, setVersionId] = useState("");
@@ -278,11 +283,14 @@ export default function BuildEditorPage() {
         setGames(result);
 
         const initialGame = result[0];
+
         if (!initialGame) {
           setError("目前还没有可用的游戏资料。");
           return;
         }
 
+        // 暂时仍然使用第一个游戏。
+        // 如果指定 Build 属于其他游戏，后续根据 Build 详情校正。
         const version =
           initialGame.versions.find((item) => item.isCurrent) ??
           initialGame.versions[0];
@@ -291,9 +299,6 @@ export default function BuildEditorPage() {
           setError("该游戏尚未创建版本。");
           return;
         }
-
-        setGameId(initialGame.id);
-        setVersionId(version.id);
 
         const [buildResult, equipmentResult] = await Promise.all([
           api<BuildListResponse>(
@@ -309,16 +314,37 @@ export default function BuildEditorPage() {
         setBuilds(buildResult.data);
         setEquipment(equipmentResult.items);
 
-        const firstBuild = buildResult.data[0];
+        let targetBuildId = "";
 
-        if (firstBuild) {
-          setBuildId(firstBuild.id);
+        if (requestedBuildId) {
+          const requestedBuild = buildResult.data.find(
+            (item) => item.id === requestedBuildId
+          );
 
-          const detail = await api<Build>(`/builds/${firstBuild.id}`);
+          if (!requestedBuild) {
+            setError(
+              "指定的 Build 不属于当前游戏版本，或不存在。请检查 Build ID。"
+            );
+            return;
+          }
+
+          targetBuildId = requestedBuild.id;
+        } else {
+          targetBuildId = buildResult.data[0]?.id ?? "";
+        }
+
+        setGameId(initialGame.id);
+        setVersionId(version.id);
+        setBuildId(targetBuildId);
+
+        if (targetBuildId) {
+          const detail = await api<Build>(`/builds/${targetBuildId}`);
 
           if (cancelled) return;
 
           setSelectedEquipment(detail.equipments ?? []);
+        } else {
+          setSelectedEquipment([]);
         }
       } catch (err) {
         if (!cancelled) {
@@ -334,7 +360,7 @@ export default function BuildEditorPage() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [requestedBuildId]);
 
   useEffect(() => {
     if (!currentBuild) {
