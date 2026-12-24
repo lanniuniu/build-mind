@@ -1,0 +1,120 @@
+{
+  "source": "ARPGDB Nioh 3 Wayfarer Set detail page",
+  "sets": [
+    {
+      "name": "Wayfarer Set",
+      "description": "Single Sword's Reverie. Light armor set. Five armor pieces; set thresholds are cumulative.",
+      "bonuses": [
+        {
+          "requiredCount": 2,
+          "name": "Life Recovery (Arts Proficiency Attack) D",
+          "description": "Life Recovery (Arts Proficiency Attack) D."
+        },
+        {
+          "requiredCount": 3,
+          "name": "Strong Attack Damage +7.9%",
+          "description": "Strong Attack Damage +7.9%.",
+          "effectDefinitionCode": "strong_attack_damage"
+        },
+        {
+          "requiredCount": 4,
+          "name": "Martial Art Ki Damage +9.1%",
+          "description": "Martial Art Ki Damage +9.1%.",
+          "effectDefinitionCode": "weapon_skill_ki_damage"
+        },
+        {
+          "requiredCount": 5,
+          "name": "Damage Bonus (Heart)",
+          "description": "Damage Bonus (Heart). The source lists this as a scaling-grade effect without a numeric value."
+        },
+        {
+          "requiredCount": 6,
+          "name": "Rising Tide",
+          "description": "Rising Tide. Special set effect; source does not provide a numeric value."
+        }
+      ]
+    }
+  ],
+  "equipments": [
+    {
+      "name": "Wayfarer's Headband",
+      "category": "armor",
+      "slot": "helmet",
+      "rarity": null,
+      "style": null,
+      "armorType": "light",
+      "description": "Wayfarer Set armor piece. Individual item stats/affixes are not included in this first smoke-test batch.",
+      "source": "https://arpgdb.com/nioh-3/items/wayfarer-set/",
+      "verified": true,
+      "setName": "Wayfarer Set",
+      "stats": [],
+      "scalings": [],
+      "requirements": [],
+      "affixes": []
+    },
+    {
+      "name": "Wayfarer's Vest",
+      "category": "armor",
+      "slot": "chest",
+      "rarity": null,
+      "style": null,
+      "armorType": "light",
+      "description": "Wayfarer Set armor piece. Individual item stats/affixes are not included in this first smoke-test batch.",
+      "source": "https://arpgdb.com/nioh-3/items/wayfarer-set/",
+      "verified": true,
+      "setName": "Wayfarer Set",
+      "stats": [],
+      "scalings": [],
+      "requirements": [],
+      "affixes": []
+    },
+    {
+      "name": "Wayfarer's Sleevelets",
+      "category": "armor",
+      "slot": "gloves",
+      "rarity": null,
+      "style": null,
+      "armorType": "light",
+      "description": "Wayfarer Set armor piece. Individual item stats/affixes are not included in this first smoke-test batch.",
+      "source": "https://arpgdb.com/nioh-3/items/wayfarer-set/",
+      "verified": true,
+      "setName": "Wayfarer Set",
+      "stats": [],
+      "scalings": [],
+      "requirements": [],
+      "affixes": []
+    },
+    {
+      "name": "Wayfarer's Hakama",
+      "category": "armor",
+      "slot": "legs",
+      "rarity": null,
+      "style": null,
+      "armorType": "light",
+      "description": "Wayfarer Set armor piece. Individual item stats/affixes are not included in this first smoke-test batch.",
+      "source": "https://arpgdb.com/nioh-3/items/wayfarer-set/",
+      "verified": true,
+      "setName": "Wayfarer Set",
+      "stats": [],
+      "scalings": [],
+      "requirements": [],
+      "affixes": []
+    },
+    {
+      "name": "Wayfarer's Footwear",
+      "category": "armor",
+      "slot": "boots",
+      "rarity": null,
+      "style": null,
+      "armorType": "light",
+      "description": "Wayfarer Set armor piece. Individual item stats/affixes are not included in this first smoke-test batch.",
+      "source": "https://arpgdb.com/nioh-3/items/wayfarer-set/",
+      "verified": true,
+      "setName": "Wayfarer Set",
+      "stats": [],
+      "scalings": [],
+      "requirements": [],
+      "affixes": []
+    }
+  ]
+}
