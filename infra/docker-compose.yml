@@ -1,55 +1,71 @@
-
 services:
   mysql:
     image: mysql:8.4
-    container_name: buildmind-mysql
+    container_name: buildmind_mysql
     restart: unless-stopped
     environment:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
       MYSQL_DATABASE: ${MYSQL_DATABASE}
       MYSQL_USER: ${MYSQL_USER}
       MYSQL_PASSWORD: ${MYSQL_PASSWORD}
-    ports:
-      - "127.0.0.1:3306:3306"
     volumes:
       - mysql_data:/var/lib/mysql
     healthcheck:
       test:
         [
           "CMD-SHELL",
-          "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"
+          "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent",
         ]
       interval: 10s
       timeout: 5s
       retries: 10
       start_period: 30s
+    networks:
+      - pw_network
 
-  redis:
-    image: redis:7.4-alpine
-    container_name: buildmind-redis
+  engine:
+    image: buildmind-engine:test
+    container_name: buildmind_engine
     restart: unless-stopped
+    expose:
+      - "4100"
+    networks:
+      - pw_network
+
+  api:
+    image: buildmind-api:test
+    container_name: buildmind_api
+    restart: unless-stopped
+    env_file:
+      - ../apps/api/.env
     environment:
-      REDIS_PASSWORD: ${REDIS_PASSWORD}
-    command:
-      [
-        "sh",
-        "-c",
-        "exec redis-server --appendonly yes --requirepass \"$${REDIS_PASSWORD}\""
-      ]
-    ports:
-      - "127.0.0.1:6379:6379"
-    volumes:
-      - redis_data:/data
-    healthcheck:
-      test:
-        [
-          "CMD-SHELL",
-          "redis-cli -a \"$$REDIS_PASSWORD\" ping 2>/dev/null | grep -q PONG"
-        ]
-      interval: 10s
-      timeout: 5s
-      retries: 5
+      PORT: 4000
+      DATABASE_URL: ${DATABASE_URL}
+      ENGINE_BASE_URL: http://engine:4100
+    depends_on:
+      mysql:
+        condition: service_healthy
+      engine:
+        condition: service_started
+    expose:
+      - "4000"
+    networks:
+      - pw_network
+
+  web:
+    image: buildmind-web:test
+    container_name: buildmind_web
+    restart: unless-stopped
+    depends_on:
+      - api
+    expose:
+      - "80"
+    networks:
+      - pw_network
 
 volumes:
   mysql_data:
-  redis_data:
+
+networks:
+  pw_network:
+    external: true
