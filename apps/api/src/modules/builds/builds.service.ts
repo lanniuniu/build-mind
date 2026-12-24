@@ -2,6 +2,7 @@ import {
   Injectable,
   NotFoundException,
   BadRequestException,
+  ConflictException,
 } from '@nestjs/common';
 
 import { PrismaService } from '../../prisma/prisma.service.js';
@@ -16,6 +17,7 @@ import { BuildValidatorService } from './build-validator.service.js';
 import { CopyBuildDto } from './dto/copy-build.dto.js';
 import { BuildRevisionService } from './build-revision.service.js';
 import { BuildCandidate } from './types/build-candidate.types.js';
+import { Prisma } from '../../generated/prisma/client.js';
 
 @Injectable()
 export class BuildsService {
@@ -24,6 +26,38 @@ export class BuildsService {
     private readonly buildValidatorService: BuildValidatorService,
     private readonly buildRevisionService: BuildRevisionService,
   ) {}
+
+  private static readonly MAX_BUILDS = 100;
+
+  /**
+   * 全局 Build 容量保护。
+   *
+   * 通过锁定 Game 表的第一条记录，
+   * 确保所有 Build 创建事务串行检查容量。
+   */
+  private async assertBuildCapacity(
+    tx: Prisma.TransactionClient,
+  ): Promise<void> {
+    await tx.$queryRaw`
+    SELECT id
+    FROM \`Game\`
+    ORDER BY id
+    LIMIT 1
+    FOR UPDATE
+  `;
+
+    const count = await tx.build.count();
+
+    if (count >= BuildsService.MAX_BUILDS) {
+      throw new ConflictException({
+        code: 'BUILD_LIMIT_REACHED',
+        message:
+          'Build 数量已达到系统上限（100 个），请删除不需要的 Build 后重试',
+        limit: BuildsService.MAX_BUILDS,
+        current: count,
+      });
+    }
+  }
 
   async createFromCandidate(
     gameId: string,
@@ -62,6 +96,8 @@ export class BuildsService {
     }
 
     const buildId = await this.prisma.$transaction(async (tx) => {
+      await this.assertBuildCapacity(tx);
+
       // 防止通过 URL 传入其他游戏的版本 ID。
       const version = await tx.gameVersion.findFirst({
         where: {
@@ -130,6 +166,7 @@ export class BuildsService {
     }
 
     return this.prisma.$transaction(async (tx) => {
+      await this.assertBuildCapacity(tx);
       // 1. 创建 Build
       const build = await tx.build.create({
         data: {
@@ -774,6 +811,7 @@ export class BuildsService {
 
     return this.prisma.$transaction(
       async (tx) => {
+        await this.assertBuildCapacity(tx);
         const build = await tx.build.create({
           data: {
             gameVersionId: source.gameVersionId,
