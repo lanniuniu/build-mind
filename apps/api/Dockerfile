@@ -5,9 +5,7 @@ WORKDIR /app
 # 安装 pnpm
 RUN npm install -g pnpm@11.25.0
 
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends openssl \
-    && rm -rf /var/lib/apt/lists/*
+RUN apk add --no-cache openssl
 
 # 复制 Monorepo
 COPY . .
