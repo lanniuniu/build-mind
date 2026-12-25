@@ -1,6 +1,895 @@
 {
   "source": "仁王3武士特殊头盔数据表",
-  "sets": [],
+  "sets": [
+    {
+      "name": "梦想一刀",
+      "description": "仁王3套装：梦想一刀",
+      "bonuses": [
+        {
+          "requiredCount": 2,
+          "name": "以啄技攻击恢复体力D",
+          "description": "以啄技攻击恢复体力D"
+        },
+        {
+          "requiredCount": 3,
+          "name": "强攻击伤害+4.5%",
+          "description": "强攻击伤害+4.5%"
+        },
+        {
+          "requiredCount": 4,
+          "name": "武技精力伤害+5.8%",
+          "description": "武技精力伤害+5.8%"
+        },
+        {
+          "requiredCount": 5,
+          "name": "对攻击力的反映（心）C+",
+          "description": "对攻击力的反映（心）C+"
+        },
+        {
+          "requiredCount": 6,
+          "name": "犹如满潮",
+          "description": "犹如满潮"
+        }
+      ]
+    },
+    {
+      "name": "剑禅一致",
+      "description": "仁王3套装：剑禅一致",
+      "bonuses": [
+        {
+          "requiredCount": 2,
+          "name": "格挡成功赋予造成伤害增加",
+          "description": "格挡成功赋予造成伤害增加"
+        },
+        {
+          "requiredCount": 3,
+          "name": "防御反映心C-",
+          "description": "防御反映心C-"
+        },
+        {
+          "requiredCount": 4,
+          "name": "空手格挡赋予次击衰气",
+          "description": "空手格挡赋予次击衰气"
+        },
+        {
+          "requiredCount": 5,
+          "name": "攻防强化刀D+",
+          "description": "攻防强化刀D+"
+        }
+      ]
+    },
+    {
+      "name": "薄命之剑",
+      "description": "仁王3套装：薄命之剑",
+      "bonuses": [
+        {
+          "requiredCount": 2,
+          "name": "刺击伤害+8%",
+          "description": "刺击伤害+8%"
+        },
+        {
+          "requiredCount": 3,
+          "name": "精华槽增加量+10%",
+          "description": "精华槽增加量+10%"
+        },
+        {
+          "requiredCount": 4,
+          "name": "收刀状态下武技伤害+15%",
+          "description": "收刀状态下武技伤害+15%"
+        },
+        {
+          "requiredCount": 5,
+          "name": "吸收精华赋予造成伤害增加",
+          "description": "吸收精华赋予造成伤害增加"
+        },
+        {
+          "requiredCount": 6,
+          "name": "伤害反映精华槽D+",
+          "description": "伤害反映精华槽D+"
+        }
+      ]
+    },
+    {
+      "name": "自得院流枪术",
+      "description": "仁王3套装：自得院流枪术",
+      "bonuses": [
+        {
+          "requiredCount": 2,
+          "name": "防御反映体D+",
+          "description": "防御反映体D+"
+        },
+        {
+          "requiredCount": 3,
+          "name": "刺击伤害+9%",
+          "description": "刺击伤害+9%"
+        },
+        {
+          "requiredCount": 4,
+          "name": "强攻击精力伤害+8.3%",
+          "description": "强攻击精力伤害+8.3%"
+        },
+        {
+          "requiredCount": 5,
+          "name": "攻防强化枪B",
+          "description": "攻防强化枪B"
+        }
+      ]
+    },
+    {
+      "name": "高岛流炮术",
+      "description": "仁王3套装：高岛流炮术",
+      "bonuses": [
+        {
+          "requiredCount": 2,
+          "name": "体力+110",
+          "description": "体力+110"
+        },
+        {
+          "requiredCount": 3,
+          "name": "火枪与大炮动作加快",
+          "description": "火枪与大炮动作加快"
+        },
+        {
+          "requiredCount": 4,
+          "name": "大炮伤害+10.3%",
+          "description": "大炮伤害+10.3%"
+        },
+        {
+          "requiredCount": 5,
+          "name": "对攻击力的反映（大炮伤害）A",
+          "description": "对攻击力的反映（大炮伤害）A"
+        },
+        {
+          "requiredCount": 6,
+          "name": "不消耗枪弹与炮弹+12.8%",
+          "description": "不消耗枪弹与炮弹+12.8%"
+        }
+      ]
+    },
+    {
+      "name": "七难八苦",
+      "description": "仁王3套装：七难八苦",
+      "bonuses": [
+        {
+          "requiredCount": 2,
+          "name": "负面效果时承受伤害-4%",
+          "description": "负面效果时承受伤害-4%"
+        },
+        {
+          "requiredCount": 3,
+          "name": "负面效果持续时间延长",
+          "description": "负面效果持续时间延长"
+        },
+        {
+          "requiredCount": 4,
+          "name": "异常状态承受伤害-25%",
+          "description": "异常状态承受伤害-25%"
+        },
+        {
+          "requiredCount": 5,
+          "name": "伤害反映（负面效果数）B+",
+          "description": "伤害反映（负面效果数）B+"
+        },
+        {
+          "requiredCount": 6,
+          "name": "近距离攻击伤害（绝境）+18%",
+          "description": "近距离攻击伤害（绝境）+18%"
+        },
+        {
+          "requiredCount": 7,
+          "name": "复制负面效果（绝境）",
+          "description": "复制负面效果（绝境）"
+        }
+      ]
+    },
+    {
+      "name": "今川执权",
+      "description": "仁王3套装：今川执权",
+      "bonuses": [
+        {
+          "requiredCount": 2,
+          "name": "精力恢复反映精华槽D+",
+          "description": "精力恢复反映精华槽D+"
+        },
+        {
+          "requiredCount": 3,
+          "name": "对防御力反映咒C-",
+          "description": "对防御力反映咒C-"
+        },
+        {
+          "requiredCount": 4,
+          "name": "爱用度增加量+7.5%",
+          "description": "爱用度增加量+7.5%"
+        },
+        {
+          "requiredCount": 5,
+          "name": "伤害反映爱用度C",
+          "description": "伤害反映爱用度C"
+        },
+        {
+          "requiredCount": 6,
+          "name": "吸收精华可恢复体力4",
+          "description": "吸收精华可恢复体力4"
+        }
+      ]
+    },
+    {
+      "name": "太平先驱",
+      "description": "仁王3套装：太平先驱",
+      "bonuses": [
+        {
+          "requiredCount": 2,
+          "name": "获得武功+4.2%",
+          "description": "获得武功+4.2%"
+        },
+        {
+          "requiredCount": 3,
+          "name": "承受伤害增加灵力C-",
+          "description": "承受伤害增加灵力C-"
+        },
+        {
+          "requiredCount": 4,
+          "name": "防御反映心C",
+          "description": "防御反映心C"
+        },
+        {
+          "requiredCount": 5,
+          "name": "双灵庇佑",
+          "description": "双灵庇佑"
+        },
+        {
+          "requiredCount": 6,
+          "name": "反映变化忍者",
+          "description": "反映变化忍者"
+        }
+      ]
+    },
+    {
+      "name": "赖光四天王之首",
+      "description": "仁王3套装：赖光四天王之首",
+      "bonuses": [
+        {
+          "requiredCount": 2,
+          "name": "体力+150",
+          "description": "体力+150"
+        },
+        {
+          "requiredCount": 3,
+          "name": "武技伤害+13%",
+          "description": "武技伤害+13%"
+        },
+        {
+          "requiredCount": 4,
+          "name": "攻防强化手甲C",
+          "description": "攻防强化手甲C"
+        },
+        {
+          "requiredCount": 5,
+          "name": "精力恢复速度+15%",
+          "description": "精力恢复速度+15%"
+        },
+        {
+          "requiredCount": 6,
+          "name": "武技精力消耗降低-15%",
+          "description": "武技精力消耗降低-15%"
+        },
+        {
+          "requiredCount": 7,
+          "name": "对攻击力反映武A",
+          "description": "对攻击力反映武A"
+        }
+      ]
+    },
+    {
+      "name": "刚勇流离",
+      "description": "仁王3套装：刚勇流离",
+      "bonuses": [
+        {
+          "requiredCount": 2,
+          "name": "箭弹贯穿",
+          "description": "箭弹贯穿"
+        },
+        {
+          "requiredCount": 3,
+          "name": "弓伤害+20%",
+          "description": "弓伤害+20%"
+        },
+        {
+          "requiredCount": 4,
+          "name": "箭弹精力伤害+15%",
+          "description": "箭弹精力伤害+15%"
+        },
+        {
+          "requiredCount": 5,
+          "name": "近距离攻击伤害+8%",
+          "description": "近距离攻击伤害+8%"
+        },
+        {
+          "requiredCount": 6,
+          "name": "全力张弓",
+          "description": "全力张弓"
+        }
+      ]
+    },
+    {
+      "name": "凋零勇将",
+      "description": "仁王3套装：凋零勇将",
+      "bonuses": [
+        {
+          "requiredCount": 2,
+          "name": "武士/忍者防御精力消耗降低-4.2%",
+          "description": "武士/忍者防御精力消耗降低-4.2%"
+        },
+        {
+          "requiredCount": 3,
+          "name": "冬月伤害+5.2%",
+          "description": "冬月伤害+5.2%"
+        },
+        {
+          "requiredCount": 4,
+          "name": "格挡赋予精力恢复速度增加",
+          "description": "格挡赋予精力恢复速度增加"
+        },
+        {
+          "requiredCount": 5,
+          "name": "格挡造成精力伤害",
+          "description": "格挡造成精力伤害"
+        },
+        {
+          "requiredCount": 6,
+          "name": "对攻击力反映武D+",
+          "description": "对攻击力反映武D+"
+        }
+      ]
+    },
+    {
+      "name": "风流才智之士",
+      "description": "仁王3套装：风流才智之士",
+      "bonuses": [
+        {
+          "requiredCount": 2,
+          "name": "幸运+15",
+          "description": "幸运+15"
+        },
+        {
+          "requiredCount": 3,
+          "name": "承受伤害降低-2%",
+          "description": "承受伤害降低-2%"
+        },
+        {
+          "requiredCount": 4,
+          "name": "简单命中赋予承受伤害增加+11%",
+          "description": "简单命中赋予承受伤害增加+11%"
+        },
+        {
+          "requiredCount": 5,
+          "name": "火枪动作加快",
+          "description": "火枪动作加快"
+        },
+        {
+          "requiredCount": 6,
+          "name": "伤害反映幸运B+",
+          "description": "伤害反映幸运B+"
+        },
+        {
+          "requiredCount": 7,
+          "name": "幸运+60",
+          "description": "幸运+60"
+        }
+      ]
+    },
+    {
+      "name": "聪慧心鬼",
+      "description": "仁王3套装：聪慧心鬼",
+      "bonuses": [
+        {
+          "requiredCount": 2,
+          "name": "守护灵技精力伤害+7.2%",
+          "description": "守护灵技精力伤害+7.2%"
+        },
+        {
+          "requiredCount": 3,
+          "name": "追击和近身刺击恢复体力102",
+          "description": "追击和近身刺击恢复体力102"
+        },
+        {
+          "requiredCount": 4,
+          "name": "九十九化身结束赋予畏惧无效",
+          "description": "九十九化身结束赋予畏惧无效"
+        },
+        {
+          "requiredCount": 5,
+          "name": "连续攻击精力伤害增加C-",
+          "description": "连续攻击精力伤害增加C-"
+        },
+        {
+          "requiredCount": 6,
+          "name": "追击和近身刺击赋予昂神",
+          "description": "追击和近身刺击赋予昂神"
+        }
+      ]
+    },
+    {
+      "name": "横行天下的倾奇者",
+      "description": "仁王3套装：横行天下的倾奇者",
+      "bonuses": [
+        {
+          "requiredCount": 2,
+          "name": "崩解+4",
+          "description": "崩解+4"
+        },
+        {
+          "requiredCount": 3,
+          "name": "体力+159",
+          "description": "体力+159"
+        },
+        {
+          "requiredCount": 4,
+          "name": "强攻击伤害+6%",
+          "description": "强攻击伤害+6%"
+        },
+        {
+          "requiredCount": 5,
+          "name": "幸运+40",
+          "description": "幸运+40"
+        },
+        {
+          "requiredCount": 6,
+          "name": "强攻击伤害+8%",
+          "description": "强攻击伤害+8%"
+        }
+      ]
+    },
+    {
+      "name": "神君再临",
+      "description": "仁王3套装：神君再临",
+      "bonuses": [
+        {
+          "requiredCount": 2,
+          "name": "守护灵技命中吸取体力+20",
+          "description": "守护灵技命中吸取体力+20"
+        },
+        {
+          "requiredCount": 3,
+          "name": "九十九化身耐久力+8.2%",
+          "description": "九十九化身耐久力+8.2%"
+        },
+        {
+          "requiredCount": 4,
+          "name": "灵力增加量反映精华槽C-",
+          "description": "灵力增加量反映精华槽C-"
+        },
+        {
+          "requiredCount": 5,
+          "name": "九十九化身属性伤害+7.2%",
+          "description": "九十九化身属性伤害+7.2%"
+        },
+        {
+          "requiredCount": 6,
+          "name": "水属性伤害+12%",
+          "description": "水属性伤害+12%"
+        }
+      ]
+    },
+    {
+      "name": "赤备的骄傲",
+      "description": "仁王3套装：赤备的骄傲",
+      "bonuses": [
+        {
+          "requiredCount": 2,
+          "name": "防御反映刚D",
+          "description": "防御反映刚D"
+        },
+        {
+          "requiredCount": 3,
+          "name": "防御精力消耗降低-10%",
+          "description": "防御精力消耗降低-10%"
+        },
+        {
+          "requiredCount": 4,
+          "name": "残心初始量+21",
+          "description": "残心初始量+21"
+        },
+        {
+          "requiredCount": 5,
+          "name": "武技精力伤害+7.1%",
+          "description": "武技精力伤害+7.1%"
+        },
+        {
+          "requiredCount": 6,
+          "name": "攻防强化大太刀B",
+          "description": "攻防强化大太刀B"
+        },
+        {
+          "requiredCount": 7,
+          "name": "近距离攻击伤害（无伤）+12%",
+          "description": "近距离攻击伤害（无伤）+12%"
+        }
+      ]
+    },
+    {
+      "name": "东国无双的荣耀",
+      "description": "仁王3套装：东国无双的荣耀",
+      "bonuses": [
+        {
+          "requiredCount": 2,
+          "name": "武技伤害+5%",
+          "description": "武技伤害+5%"
+        },
+        {
+          "requiredCount": 3,
+          "name": "被攻击承受伤害降低-3%",
+          "description": "被攻击承受伤害降低-3%"
+        },
+        {
+          "requiredCount": 4,
+          "name": "雷属性伤害+4%",
+          "description": "雷属性伤害+4%"
+        },
+        {
+          "requiredCount": 5,
+          "name": "攻击力反映体C+",
+          "description": "攻击力反映体C+"
+        },
+        {
+          "requiredCount": 6,
+          "name": "造成雷属性伤害时吸取体力B+",
+          "description": "造成雷属性伤害时吸取体力B+"
+        }
+      ]
+    },
+    {
+      "name": "二心将领",
+      "description": "仁王3套装：二心将领",
+      "bonuses": [
+        {
+          "requiredCount": 2,
+          "name": "体力+110",
+          "description": "体力+110"
+        },
+        {
+          "requiredCount": 3,
+          "name": "武技精力消耗降低-10%",
+          "description": "武技精力消耗降低-10%"
+        },
+        {
+          "requiredCount": 4,
+          "name": "武技吸取体力+1%",
+          "description": "武技吸取体力+1%"
+        },
+        {
+          "requiredCount": 5,
+          "name": "武技赋予多才多艺（精力消耗减轻）",
+          "description": "武技赋予多才多艺（精力消耗减轻）"
+        },
+        {
+          "requiredCount": 6,
+          "name": "攻防强化双刀D+",
+          "description": "攻防强化双刀D+"
+        }
+      ]
+    },
+    {
+      "name": "风林火山",
+      "description": "仁王3套装：风林火山",
+      "bonuses": [
+        {
+          "requiredCount": 2,
+          "name": "强攻击吸取体力3%",
+          "description": "强攻击吸取体力3%"
+        },
+        {
+          "requiredCount": 3,
+          "name": "风属性伤害增加灵力C-",
+          "description": "风属性伤害增加灵力C-"
+        },
+        {
+          "requiredCount": 4,
+          "name": "恢复体力赋予承受伤害减少",
+          "description": "恢复体力赋予承受伤害减少"
+        },
+        {
+          "requiredCount": 5,
+          "name": "对火状态敌人近距离伤害+8%",
+          "description": "对火状态敌人近距离伤害+8%"
+        },
+        {
+          "requiredCount": 6,
+          "name": "防御精力恢复速度+12%",
+          "description": "防御精力恢复速度+12%"
+        },
+        {
+          "requiredCount": 7,
+          "name": "属性附武伤害+20%",
+          "description": "属性附武伤害+20%"
+        }
+      ]
+    },
+    {
+      "name": "甲斐的副将",
+      "description": "仁王3套装：甲斐的副将",
+      "bonuses": [
+        {
+          "requiredCount": 2,
+          "name": "感应宝物",
+          "description": "感应宝物"
+        },
+        {
+          "requiredCount": 3,
+          "name": "灵力增加量正面效果+4%",
+          "description": "灵力增加量正面效果+4%"
+        },
+        {
+          "requiredCount": 4,
+          "name": "吸收精华赋予造成伤害增加",
+          "description": "吸收精华赋予造成伤害增加"
+        },
+        {
+          "requiredCount": 5,
+          "name": "伤害反映智C+",
+          "description": "伤害反映智C+"
+        }
+      ]
+    },
+    {
+      "name": "殿军名将",
+      "description": "仁王3套装：殿军名将",
+      "bonuses": [
+        {
+          "requiredCount": 2,
+          "name": "闪避动作精力消耗降低-4.2%",
+          "description": "闪避动作精力消耗降低-4.2%"
+        },
+        {
+          "requiredCount": 3,
+          "name": "异常状态时移动速度上升",
+          "description": "异常状态时移动速度上升"
+        },
+        {
+          "requiredCount": 4,
+          "name": "无伤近距离伤害+10%",
+          "description": "无伤近距离伤害+10%"
+        },
+        {
+          "requiredCount": 5,
+          "name": "武技吸取体力+2%",
+          "description": "武技吸取体力+2%"
+        }
+      ]
+    },
+    {
+      "name": "三恶妄为",
+      "description": "仁王3套装：三恶妄为",
+      "bonuses": [
+        {
+          "requiredCount": 2,
+          "name": "追击和近身刺击恢复体力+100",
+          "description": "追击和近身刺击恢复体力+100"
+        },
+        {
+          "requiredCount": 3,
+          "name": "对麻痹敌人近距离伤害+50%",
+          "description": "对麻痹敌人近距离伤害+50%"
+        },
+        {
+          "requiredCount": 4,
+          "name": "近距离精力伤害+4%",
+          "description": "近距离精力伤害+4%"
+        },
+        {
+          "requiredCount": 5,
+          "name": "施加麻痹造成精力伤害",
+          "description": "施加麻痹造成精力伤害"
+        },
+        {
+          "requiredCount": 6,
+          "name": "追击和近身刺击伤害+20%",
+          "description": "追击和近身刺击伤害+20%"
+        }
+      ]
+    },
+    {
+      "name": "武家政权之基石",
+      "description": "仁王3套装：武家政权之基石",
+      "bonuses": [
+        {
+          "requiredCount": 2,
+          "name": "武技精力消耗降低-5.7%",
+          "description": "武技精力消耗降低-5.7%"
+        },
+        {
+          "requiredCount": 3,
+          "name": "敌人风状态累积+10%",
+          "description": "敌人风状态累积+10%"
+        },
+        {
+          "requiredCount": 4,
+          "name": "常世中恢复体力",
+          "description": "常世中恢复体力"
+        },
+        {
+          "requiredCount": 5,
+          "name": "风属性伤害增加灵力C+",
+          "description": "风属性伤害增加灵力C+"
+        },
+        {
+          "requiredCount": 6,
+          "name": "常世内近距离伤害+12%",
+          "description": "常世内近距离伤害+12%"
+        },
+        {
+          "requiredCount": 7,
+          "name": "伤害反映灵力A",
+          "description": "伤害反映灵力A"
+        }
+      ]
+    },
+    {
+      "name": "军神的明鉴",
+      "description": "仁王3套装：军神的明鉴",
+      "bonuses": [
+        {
+          "requiredCount": 2,
+          "name": "远距离伤害降低-8%",
+          "description": "远距离伤害降低-8%"
+        },
+        {
+          "requiredCount": 3,
+          "name": "被攻击承受伤害降低-3%",
+          "description": "被攻击承受伤害降低-3%"
+        },
+        {
+          "requiredCount": 4,
+          "name": "伤害反映装备重量C",
+          "description": "伤害反映装备重量C"
+        },
+        {
+          "requiredCount": 5,
+          "name": "被攻击承受伤害降低-4%",
+          "description": "被攻击承受伤害降低-4%"
+        },
+        {
+          "requiredCount": 6,
+          "name": "属性伤害降低+45",
+          "description": "属性伤害降低+45"
+        }
+      ]
+    },
+    {
+      "name": "怪童丸",
+      "description": "仁王3套装：怪童丸",
+      "bonuses": [
+        {
+          "requiredCount": 2,
+          "name": "攻击动作期间承受攻击伤害降低-7%",
+          "description": "攻击动作期间承受攻击伤害降低-7%"
+        },
+        {
+          "requiredCount": 3,
+          "name": "近距离吸血2%",
+          "description": "近距离吸血2%"
+        },
+        {
+          "requiredCount": 4,
+          "name": "蓄力攻击期间不会畏惧",
+          "description": "蓄力攻击期间不会畏惧"
+        },
+        {
+          "requiredCount": 5,
+          "name": "攻防强化斧B",
+          "description": "攻防强化斧B"
+        },
+        {
+          "requiredCount": 6,
+          "name": "攻击力反映武B+",
+          "description": "攻击力反映武B+"
+        }
+      ]
+    },
+    {
+      "name": "一人当千之精锐",
+      "description": "仁王3套装：一人当千之精锐",
+      "bonuses": [
+        {
+          "requiredCount": 2,
+          "name": "箭弹命中恢复体力10",
+          "description": "箭弹命中恢复体力10"
+        },
+        {
+          "requiredCount": 3,
+          "name": "箭弹命中施加移动速度降低+10%",
+          "description": "箭弹命中施加移动速度降低+10%"
+        },
+        {
+          "requiredCount": 4,
+          "name": "拿起远距离武器移动速度+30%",
+          "description": "拿起远距离武器移动速度+30%"
+        },
+        {
+          "requiredCount": 5,
+          "name": "箭弹命中施加承受伤害增加+8.2%",
+          "description": "箭弹命中施加承受伤害增加+8.2%"
+        },
+        {
+          "requiredCount": 6,
+          "name": "近距离攻击延长负面效果",
+          "description": "近距离攻击延长负面效果"
+        }
+      ]
+    },
+    {
+      "name": "十一面观音的庇佑",
+      "description": "仁王3套装：十一面观音的庇佑",
+      "bonuses": [
+        {
+          "requiredCount": 2,
+          "name": "毒抗性+10",
+          "description": "毒抗性+10"
+        },
+        {
+          "requiredCount": 3,
+          "name": "体力恢复量+10%",
+          "description": "体力恢复量+10%"
+        },
+        {
+          "requiredCount": 4,
+          "name": "格挡成功赋予承受伤害减少",
+          "description": "格挡成功赋予承受伤害减少"
+        },
+        {
+          "requiredCount": 5,
+          "name": "防御精力消耗降低-8%",
+          "description": "防御精力消耗降低-8%"
+        },
+        {
+          "requiredCount": 6,
+          "name": "无伤近距离伤害+10%",
+          "description": "无伤近距离伤害+10%"
+        },
+        {
+          "requiredCount": 7,
+          "name": "伤害反映毒抗性A",
+          "description": "伤害反映毒抗性A"
+        }
+      ]
+    },
+    {
+      "name": "坂上党的骄傲",
+      "description": "仁王3套装：坂上党的骄傲",
+      "bonuses": [
+        {
+          "requiredCount": 2,
+          "name": "体力+150",
+          "description": "体力+150"
+        },
+        {
+          "requiredCount": 3,
+          "name": "被攻击承受伤害降低-4%",
+          "description": "被攻击承受伤害降低-4%"
+        },
+        {
+          "requiredCount": 4,
+          "name": "箭矢持有上限+3",
+          "description": "箭矢持有上限+3"
+        },
+        {
+          "requiredCount": 5,
+          "name": "残心精力恢复+8%",
+          "description": "残心精力恢复+8%"
+        },
+        {
+          "requiredCount": 6,
+          "name": "不消耗箭弹+20%",
+          "description": "不消耗箭弹+20%"
+        },
+        {
+          "requiredCount": 7,
+          "name": "攻防强化枪D+",
+          "description": "攻防强化枪D+"
+        }
+      ]
+    }
+  ],
   "equipments": [
     {
       "name": "猪前立头盔",
@@ -223,7 +1112,6 @@
       "description": "套装：高岛流炮术。2件：体力+110；3件：火枪与大炮动作加快；4件：大炮伤害+10.3%；5件：对攻击力的反映（大炮伤害）A；6件：不消耗枪弹与炮弹+12.8%。标准属性需求：体18、技19。掉落来源：高岛秋帆。备注：包含西洋炮术家铁锤斧子，无臂甲。",
       "verified": false
     },
-
     {
       "name": "祈月斗将之铠",
       "category": "armor",
@@ -338,7 +1226,6 @@
       "toughness": 143,
       "verified": false
     },
-
     {
       "name": "御家人之铠",
       "category": "armor",
@@ -455,7 +1342,6 @@
       "toughness": 143,
       "verified": false
     },
-
     {
       "name": "传家大铠",
       "category": "armor",
@@ -569,7 +1455,6 @@
       "toughness": 286,
       "verified": false
     },
-
     {
       "name": "镰仓大人之铠",
       "category": "armor",
@@ -642,7 +1527,6 @@
       "toughness": 312,
       "verified": false
     },
-
     {
       "name": "算盘",
       "category": "accessory",
