@@ -1,0 +1,814 @@
+{
+  "source": "仁王3武士特殊头盔数据表",
+  "sets": [],
+  "equipments": [
+    {
+      "name": "猪前立头盔",
+      "category": "armor",
+      "slot": "helmet",
+      "style": "samurai",
+      "armorType": "medium",
+      "weight": 3.6,
+      "toughness": 20,
+      "description": "特殊效果：承受的伤害减半（无伤状态）2.0%。特殊效果需求：体力8、武力8。",
+      "verified": false
+    },
+    {
+      "name": "扇前立头盔",
+      "category": "armor",
+      "slot": "helmet",
+      "style": "samurai",
+      "armorType": "medium",
+      "weight": 3.8,
+      "toughness": 23,
+      "description": "特殊效果：打倒敌人时赋予承受伤害减少。特殊效果需求：体力13、武力13。",
+      "verified": false
+    },
+    {
+      "name": "三钴剑前立头盔",
+      "category": "armor",
+      "slot": "helmet",
+      "style": "samurai",
+      "armorType": "medium",
+      "weight": 3.6,
+      "toughness": 20,
+      "description": "特殊效果：祓除常世赋予造成伤害增加。特殊效果需求：体力8、武力8。",
+      "verified": false
+    },
+    {
+      "name": "蝾螺形盔",
+      "category": "armor",
+      "slot": "helmet",
+      "style": "samurai",
+      "armorType": "medium",
+      "weight": 3.3,
+      "toughness": 19,
+      "description": "特殊效果：持续性伤害不会导致死亡。特殊效果需求：体力5、武力5。",
+      "verified": false
+    },
+    {
+      "name": "六字名号头盔",
+      "category": "armor",
+      "slot": "helmet",
+      "style": "samurai",
+      "armorType": "medium",
+      "weight": 3.6,
+      "toughness": 20,
+      "description": "特殊效果：精力+10。特殊效果需求：体力8、武力8。",
+      "verified": false
+    },
+    {
+      "name": "稿编笠头盔",
+      "category": "armor",
+      "slot": "helmet",
+      "style": "samurai",
+      "armorType": "light",
+      "weight": 1.7,
+      "toughness": 16,
+      "description": "特殊效果：绝境时赋予自动恢复体力。特殊效果需求：体力18、技术18。",
+      "verified": false
+    },
+    {
+      "name": "爱字前立头盔",
+      "category": "armor",
+      "slot": "helmet",
+      "style": "samurai",
+      "armorType": "heavy",
+      "weight": 5.6,
+      "toughness": 47,
+      "description": "特殊效果：抗常世+0.4。特殊效果需求：刚力18、武力18。",
+      "verified": false
+    },
+    {
+      "name": "改良冠形盔",
+      "category": "armor",
+      "slot": "helmet",
+      "style": "samurai",
+      "armorType": "medium",
+      "weight": 3.6,
+      "toughness": 20,
+      "description": "特殊效果：承受的远距离伤害降低-0.9%。特殊效果需求：体力8、武力8。",
+      "verified": false
+    },
+    {
+      "name": "龙头形盔",
+      "category": "armor",
+      "slot": "helmet",
+      "style": "samurai",
+      "armorType": "light",
+      "weight": 1.5,
+      "toughness": 10,
+      "description": "特殊效果：属性攻击伤害降低+5。特殊效果需求：体力8、技术8。",
+      "verified": false
+    },
+    {
+      "name": "蜷曲蛇形盔",
+      "category": "armor",
+      "slot": "helmet",
+      "style": "samurai",
+      "armorType": "light",
+      "weight": 1.5,
+      "toughness": 8,
+      "description": "特殊效果：对处于毒状态敌人的近距离伤害+2.0%。特殊效果需求：体力5、技术5。",
+      "verified": false
+    },
+    {
+      "name": "道服",
+      "category": "armor",
+      "slot": "chest",
+      "style": "samurai",
+      "armorType": "light",
+      "description": "获得精华加成。标准属性需求：体5、技5。任务：武道·初传。",
+      "weight": 5.3,
+      "toughness": 30,
+      "verified": false
+    },
+    {
+      "name": "不请自来者之铠",
+      "category": "armor",
+      "slot": "chest",
+      "style": "samurai",
+      "armorType": "light",
+      "description": "装备品掉落率加成。标准属性需求：体5、技6。",
+      "weight": 9.8,
+      "toughness": 59,
+      "verified": false
+    },
+    {
+      "name": "游历剑士装束",
+      "category": "armor",
+      "slot": "chest",
+      "style": "samurai",
+      "armorType": "light",
+      "setName": "梦想一刀",
+      "description": "套装：梦想一刀。2件：以啄技攻击恢复体力D；3件：强攻击伤害+4.5%；4件：武技精力伤害+5.8%；5件：对攻击力的反映（心）C+；6件：犹如满潮。标准属性需求：体6、技8。掉落来源：高手伊东一刀斋。",
+      "weight": 9.8,
+      "toughness": 65,
+      "verified": false
+    },
+    {
+      "name": "弓手装束",
+      "category": "armor",
+      "slot": "chest",
+      "style": "samurai",
+      "armorType": "light",
+      "description": "弓伤害加成。标准属性需求：体9、技9。",
+      "weight": 10.4,
+      "toughness": 72,
+      "verified": false
+    },
+    {
+      "name": "剑术无双之衣",
+      "category": "armor",
+      "slot": "chest",
+      "style": "samurai",
+      "armorType": "light",
+      "setName": "剑禅一致",
+      "description": "套装：剑禅一致。2件：格挡成功赋予造成伤害增加；3件：防御反映心C-；4件：空手格挡赋予次击衰气；5件：攻防强化刀D+。备注：包含次击衰气效果。标准属性需求：体13、技12。",
+      "weight": 8.8,
+      "toughness": 66,
+      "verified": false
+    },
+    {
+      "name": "旗本之衣",
+      "category": "armor",
+      "slot": "chest",
+      "style": "samurai",
+      "armorType": "light",
+      "description": "精力加成。标准属性需求：体14、技15。",
+      "weight": 10.4,
+      "toughness": 85,
+      "verified": false
+    },
+    {
+      "name": "新选组队服",
+      "category": "armor",
+      "slot": "chest",
+      "style": "samurai",
+      "armorType": "light",
+      "description": "防御精力消耗降低。标准属性需求：体17、技17。掉落来源：新选组杂兵。",
+      "weight": 11.1,
+      "toughness": 111,
+      "verified": false
+    },
+    {
+      "name": "第一队队长队服",
+      "category": "armor",
+      "slot": "chest",
+      "style": "samurai",
+      "armorType": "light",
+      "setName": "薄命之剑",
+      "description": "套装：薄命之剑。2件：刺击伤害+8%；3件：精华槽增加量+10%；4件：收刀状态下武技伤害+15%；5件：吸收精华赋予造成伤害增加；6件：伤害反映精华槽D+。标准属性需求：体18、技17。掉落来源：冲田总司。备注：包含加州清光太刀。",
+      "verified": false
+    },
+    {
+      "name": "海内无双之衣",
+      "category": "armor",
+      "slot": "chest",
+      "style": "samurai",
+      "armorType": "light",
+      "setName": "自得院流枪术",
+      "description": "套装：自得院流枪术。2件：防御反映体D+；3件：刺击伤害+9%；4件：强攻击精力伤害+8.3%；5件：攻防强化枪B。标准属性需求：体17、技16。掉落来源：高手高桥泥舟。备注：无臂甲，无对应武器。",
+      "weight": 9.8,
+      "toughness": 137,
+      "verified": false
+    },
+    {
+      "name": "西洋炮术家装束",
+      "category": "armor",
+      "slot": "chest",
+      "style": "samurai",
+      "armorType": "light",
+      "setName": "高岛流炮术",
+      "description": "套装：高岛流炮术。2件：体力+110；3件：火枪与大炮动作加快；4件：大炮伤害+10.3%；5件：对攻击力的反映（大炮伤害）A；6件：不消耗枪弹与炮弹+12.8%。标准属性需求：体18、技19。掉落来源：高岛秋帆。备注：包含西洋炮术家铁锤斧子，无臂甲。",
+      "verified": false
+    },
+    {
+      "source": "仁王3武士防具数据表",
+      "sets": [],
+      "equipments": [
+        {
+          "name": "祈月斗将之铠",
+          "category": "armor",
+          "slot": "chest",
+          "style": "samurai",
+          "armorType": "light",
+          "setName": "七难八苦",
+          "description": "套装：七难八苦。2件：负面效果时承受伤害-4%；3件：负面效果持续时间延长；4件：异常状态承受伤害-25%；5件：伤害反映（负面效果数）B+；6件：近距离攻击伤害（绝境）+18%；7件：复制负面效果（绝境）。标准属性需求：体18、技18。备注：伤害反映存在上限，复制负面效果效果仅在绝境条件下触发。",
+          "weight": 11.1,
+          "toughness": 98,
+          "verified": false
+        },
+        {
+          "name": "世嗣中铠",
+          "category": "armor",
+          "slot": "chest",
+          "style": "samurai",
+          "armorType": "medium",
+          "description": "防御精力消耗降低。标准属性需求：体5、武5。初始套装。",
+          "weight": 18.2,
+          "toughness": 105,
+          "verified": false
+        },
+        {
+          "name": "炎狱武者之铠",
+          "category": "armor",
+          "slot": "chest",
+          "style": "samurai",
+          "armorType": "medium",
+          "description": "固有词条：强攻击精力消耗降低-1%、精力+20。近距离攻击伤害（地狱）+4.9%；另有近距离攻击伤害（地狱）+1.5%、体力恢复量（地狱）+3.9%。标准属性需求：体5、武5。数字豪华版特典。",
+          "weight": 24.1,
+          "toughness": 130,
+          "verified": false
+        },
+        {
+          "name": "冰狱武者之铠",
+          "category": "armor",
+          "slot": "chest",
+          "style": "samurai",
+          "armorType": "medium",
+          "description": "固有词条：强攻击精力消耗降低-1%、精力+20。近距离攻击伤害（地狱）+4.9%；另有近距离攻击伤害（地狱）+1.5%、体力恢复量（地狱）+3.9%。标准属性需求：体5、武5。数字豪华版特典。",
+          "weight": 24.7,
+          "toughness": 130,
+          "verified": false
+        },
+        {
+          "name": "少武者中铠",
+          "category": "armor",
+          "slot": "chest",
+          "style": "samurai",
+          "armorType": "medium",
+          "description": "获得精华加成。标准属性需求：体5、武5。",
+          "weight": 21.5,
+          "toughness": 130,
+          "verified": false
+        },
+        {
+          "name": "护国禅师的袈裟",
+          "category": "armor",
+          "slot": "chest",
+          "style": "samurai",
+          "armorType": "medium",
+          "setName": "今川执权",
+          "description": "套装：今川执权。2件：精力恢复反映精华槽D+；3件：对防御力反映咒C-；4件：爱用度增加量+7.5%；5件：伤害反映爱用度C；6件：吸收精华可恢复体力4。标准属性需求：体6、武5。掉落来源：太原雪斋。",
+          "weight": 22.8,
+          "toughness": 130,
+          "verified": false
+        },
+        {
+          "name": "足轻中铠",
+          "category": "armor",
+          "slot": "chest",
+          "style": "samurai",
+          "armorType": "medium",
+          "description": "精力加成。标准属性需求：体7、武6。",
+          "weight": 23.4,
+          "toughness": 130,
+          "verified": false
+        },
+        {
+          "name": "大义之铠",
+          "category": "armor",
+          "slot": "chest",
+          "style": "samurai",
+          "armorType": "medium",
+          "setName": "太平先驱",
+          "description": "套装：太平先驱。2件：获得武功+4.2%；3件：承受伤害增加灵力C-；4件：防御反映心C；5件：双灵庇佑；6件：反映变化忍者。标准属性需求：体7、武10。",
+          "weight": 24.1,
+          "toughness": 137,
+          "verified": false
+        },
+        {
+          "name": "浪人中铠",
+          "category": "armor",
+          "slot": "chest",
+          "style": "samurai",
+          "armorType": "medium",
+          "description": "获得金钱加成。标准属性需求：体8、武11。",
+          "weight": 24.1,
+          "toughness": 137,
+          "verified": false
+        },
+        {
+          "name": "讨鬼勇猛之铠",
+          "category": "armor",
+          "slot": "chest",
+          "style": "samurai",
+          "armorType": "medium",
+          "setName": "赖光四天王之首",
+          "description": "套装：赖光四天王之首。2件：体力+150；3件：武技伤害+13%；4件：攻防强化手甲C；5件：精力恢复速度+15%；6件：武技精力消耗降低-15%；7件：对攻击力反映武A。标准属性需求：体8、武11。",
+          "weight": 24.1,
+          "toughness": 143,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "source": "仁王3武士中甲数据表",
+      "sets": [],
+      "equipments": [
+        {
+          "name": "御家人之铠",
+          "category": "armor",
+          "slot": "chest",
+          "style": "samurai",
+          "armorType": "medium",
+          "description": "被攻击时承受伤害降低（绝境）。标准属性需求：体10、武9。",
+          "weight": 24.1,
+          "toughness": 143,
+          "verified": false
+        },
+        {
+          "name": "大型八龙",
+          "category": "armor",
+          "slot": "chest",
+          "style": "samurai",
+          "armorType": "medium",
+          "setName": "刚勇流离",
+          "description": "套装：刚勇流离。2件：箭弹贯穿；3件：弓伤害+20%；4件：箭弹精力伤害+15%；5件：近距离攻击伤害+8%；6件：全力张弓。标准属性需求：体10、武11。备注：包含全力张弓效果。",
+          "weight": 24.7,
+          "toughness": 150,
+          "verified": false
+        },
+        {
+          "name": "九郎判官之铠",
+          "category": "armor",
+          "slot": "chest",
+          "style": "samurai",
+          "armorType": "medium",
+          "setName": "凋零勇将",
+          "description": "套装：凋零勇将。2件：武士/忍者防御精力消耗降低-4.2%；3件：冬月伤害+5.2%；4件：格挡赋予精力恢复速度增加；5件：格挡造成精力伤害；6件：对攻击力反映武D+。标准属性需求：体12、武12。备注：忍者刀与武士刀版本不同。",
+          "weight": 22.8,
+          "toughness": 150,
+          "verified": false
+        },
+        {
+          "name": "燕尾中铠",
+          "category": "armor",
+          "slot": "chest",
+          "style": "samurai",
+          "armorType": "medium",
+          "setName": "风流才智之士",
+          "description": "套装：风流才智之士。2件：幸运+15；3件：承受伤害降低-2%；4件：简单命中赋予承受伤害增加+11%；5件：火枪动作加快；6件：伤害反映幸运B+；7件：幸运+60。标准属性需求：体11、武13。",
+          "weight": 25.4,
+          "toughness": 156,
+          "verified": false
+        },
+        {
+          "name": "侍大将中铠",
+          "category": "armor",
+          "slot": "chest",
+          "style": "samurai",
+          "armorType": "medium",
+          "description": "对无伤敌人近距离伤害加成。标准属性需求：体11、武16。",
+          "weight": 25.4,
+          "toughness": 163,
+          "verified": false
+        },
+        {
+          "name": "弟君锦衣",
+          "category": "armor",
+          "slot": "chest",
+          "style": "samurai",
+          "armorType": "medium",
+          "setName": "聪慧心鬼",
+          "description": "套装：聪慧心鬼。2件：守护灵技精力伤害+7.2%；3件：追击和近身刺击恢复体力102；4件：九十九化身结束赋予畏惧无效；5件：连续攻击精力伤害增加C-；6件：追击和近身刺击赋予昂神。标准属性需求：体13、武12。",
+          "weight": 16.7,
+          "toughness": 108,
+          "verified": false
+        },
+        {
+          "name": "绝群倾奇之铠",
+          "category": "armor",
+          "slot": "chest",
+          "style": "samurai",
+          "armorType": "medium",
+          "setName": "横行天下的倾奇者",
+          "description": "套装：横行天下的倾奇者。2件：崩解+4；3件：体力+159；4件：强攻击伤害+6%；5件：幸运+40；6件：强攻击伤害+8%。标准属性需求：体13、武18。",
+          "weight": 26,
+          "toughness": 169,
+          "verified": false
+        },
+        {
+          "name": "百战武者中铠",
+          "category": "armor",
+          "slot": "chest",
+          "style": "samurai",
+          "armorType": "medium",
+          "description": "体力加成。标准属性需求：体16、武12。",
+          "weight": 25.4,
+          "toughness": 163,
+          "verified": false
+        },
+        {
+          "name": "威光中铠",
+          "category": "armor",
+          "slot": "chest",
+          "style": "samurai",
+          "armorType": "medium",
+          "description": "承受远距离伤害降低。标准属性需求：体16、武15。",
+          "weight": 22,
+          "toughness": 149,
+          "verified": false
+        },
+        {
+          "name": "葵纹之铠",
+          "category": "armor",
+          "slot": "chest",
+          "style": "samurai",
+          "armorType": "medium",
+          "setName": "神君再临",
+          "description": "套装：神君再临。2件：守护灵技命中吸取体力+20；3件：九十九化身耐久力+8.2%；4件：灵力增加量反映精华槽C-；5件：九十九化身属性伤害+7.2%；6件：水属性伤害+12%。标准属性需求：体14、武19。",
+          "weight": 22,
+          "toughness": 143,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "source": "仁王3武士重甲数据表",
+      "sets": [],
+      "equipments": [
+        {
+          "name": "传家大铠",
+          "category": "armor",
+          "slot": "chest",
+          "style": "samurai",
+          "armorType": "heavy",
+          "description": "承受伤害降低（攻击动作期间）。标准属性需求：刚5、武5。",
+          "weight": 31.2,
+          "toughness": 254,
+          "verified": false
+        },
+        {
+          "name": "赤备大将大铠",
+          "category": "armor",
+          "slot": "chest",
+          "style": "samurai",
+          "armorType": "heavy",
+          "setName": "赤备的骄傲",
+          "description": "套装：赤备的骄傲。2件：防御反映刚D；3件：防御精力消耗降低-10%；4件：残心初始量+21；5件：武技精力伤害+7.1%；6件：攻防强化大太刀B；7件：近距离攻击伤害（无伤）+12%。标准属性需求：刚6、武5。掉落来源：山县昌景。",
+          "weight": 31.9,
+          "toughness": 260,
+          "verified": false
+        },
+        {
+          "name": "东国无双之铠",
+          "category": "armor",
+          "slot": "chest",
+          "style": "samurai",
+          "armorType": "heavy",
+          "setName": "东国无双的荣耀",
+          "description": "套装：东国无双的荣耀。2件：武技伤害+5%；3件：被攻击承受伤害降低-3%；4件：雷属性伤害+4%；5件：攻击力反映体C+；6件：造成雷属性伤害时吸取体力B+。标准属性需求：刚6、武6。",
+          "weight": 32.5,
+          "toughness": 260,
+          "verified": false
+        },
+        {
+          "name": "美浓宿老之铠",
+          "category": "armor",
+          "slot": "chest",
+          "style": "samurai",
+          "armorType": "heavy",
+          "description": "属性攻击伤害降低。标准属性需求：刚6、武8。",
+          "weight": 33.8,
+          "toughness": 267,
+          "verified": false
+        },
+        {
+          "name": "御一门众之铠",
+          "category": "armor",
+          "slot": "chest",
+          "style": "samurai",
+          "armorType": "heavy",
+          "setName": "二心将领",
+          "description": "套装：二心将领。2件：体力+110；3件：武技精力消耗降低-10%；4件：武技吸取体力+1%；5件：武技赋予多才多艺（精力消耗减轻）；6件：攻防强化双刀D+。标准属性需求：刚7、武6。掉落来源：内藤昌丰。",
+          "weight": 33.2,
+          "toughness": 267,
+          "verified": false
+        },
+        {
+          "name": "甲斐之虎铠甲",
+          "category": "armor",
+          "slot": "chest",
+          "style": "samurai",
+          "armorType": "heavy",
+          "setName": "风林火山",
+          "description": "套装：风林火山。2件：强攻击吸取体力3%；3件：风属性伤害增加灵力C-；4件：恢复体力赋予承受伤害减少；5件：对火状态敌人近距离伤害+8%；6件：防御精力恢复速度+12%；7件：属性附武伤害+20%。标准属性需求：刚8、武10。掉落来源：武田信玄。备注：包含甲斐国江太刀和兼光薙刀镰。",
+          "weight": 35.1,
+          "toughness": 273,
+          "verified": false
+        },
+        {
+          "name": "修理亮之铠",
+          "category": "armor",
+          "slot": "chest",
+          "style": "samurai",
+          "armorType": "heavy",
+          "setName": "甲斐的副将",
+          "description": "套装：甲斐的副将。2件：感应宝物；3件：灵力增加量正面效果+4%；4件：吸收精华赋予造成伤害增加；5件：伤害反映智C+。标准属性需求：刚9、武8。掉落来源：内藤昌丰。",
+          "verified": false
+        },
+        {
+          "name": "逃弹正之铠",
+          "category": "armor",
+          "slot": "chest",
+          "style": "samurai",
+          "armorType": "heavy",
+          "setName": "殿军名将",
+          "description": "套装：殿军名将。2件：闪避动作精力消耗降低-4.2%；3件：异常状态时移动速度上升；4件：无伤近距离伤害+10%；5件：武技吸取体力+2%。标准属性需求：刚9、武8。掉落来源：高坂昌信。",
+          "verified": false
+        },
+        {
+          "name": "枭雄之铠",
+          "category": "armor",
+          "slot": "chest",
+          "style": "samurai",
+          "armorType": "heavy",
+          "setName": "三恶妄为",
+          "description": "套装：三恶妄为。2件：追击和近身刺击恢复体力+100；3件：对麻痹敌人近距离伤害+50%；4件：近距离精力伤害+4%；5件：施加麻痹造成精力伤害；6件：追击和近身刺击伤害+20%。标准属性需求：刚9、武10。",
+          "weight": 35.1,
+          "toughness": 280,
+          "verified": false
+        },
+        {
+          "name": "邪马台国之铠",
+          "category": "armor",
+          "slot": "chest",
+          "style": "samurai",
+          "armorType": "heavy",
+          "description": "承受伤害降低（攻击动作期间）。标准属性需求：刚12、武10。",
+          "weight": 35.1,
+          "toughness": 286,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "source": "仁王3武士重甲数据表",
+      "sets": [],
+      "equipments": [
+        {
+          "name": "镰仓大人之铠",
+          "category": "armor",
+          "slot": "chest",
+          "style": "samurai",
+          "armorType": "heavy",
+          "setName": "武家政权之基石",
+          "description": "套装：武家政权之基石。2件：武技精力消耗降低-5.7%；3件：敌人风状态累积+10%；4件：常世中恢复体力；5件：风属性伤害增加灵力C+；6件：常世内近距离伤害+12%；7件：伤害反映灵力A。标准属性需求：刚9、武12。",
+          "weight": 35.1,
+          "toughness": 286,
+          "verified": false
+        },
+        {
+          "name": "盾无",
+          "category": "armor",
+          "slot": "chest",
+          "style": "samurai",
+          "armorType": "heavy",
+          "setName": "军神的明鉴",
+          "description": "套装：军神的明鉴。2件：远距离伤害降低-8%；3件：被攻击承受伤害降低-3%；4件：伤害反映装备重量C；5件：被攻击承受伤害降低-4%；6件：属性伤害降低+45。标准属性需求：刚12、武13。",
+          "weight": 35.8,
+          "toughness": 293,
+          "verified": false
+        },
+        {
+          "name": "怪童大铠",
+          "category": "armor",
+          "slot": "chest",
+          "style": "samurai",
+          "armorType": "heavy",
+          "setName": "怪童丸",
+          "description": "套装：怪童丸。2件：攻击动作期间承受攻击伤害降低-7%；3件：近距离吸血2%；4件：蓄力攻击期间不会畏惧；5件：攻防强化斧B；6件：攻击力反映武B+。标准属性需求：刚14、武15。",
+          "weight": 36.4,
+          "toughness": 306,
+          "verified": false
+        },
+        {
+          "name": "木曾紫之铠",
+          "category": "armor",
+          "slot": "chest",
+          "style": "samurai",
+          "armorType": "heavy",
+          "setName": "一人当千之精锐",
+          "description": "套装：一人当千之精锐。2件：箭弹命中恢复体力10；3件：箭弹命中施加移动速度降低+10%；4件：拿起远距离武器移动速度+30%；5件：箭弹命中施加承受伤害增加+8.2%；6件：近距离攻击延长负面效果。标准属性需求：刚15、武13。掉落来源：巴御前。",
+          "weight": 36.4,
+          "toughness": 299,
+          "verified": false
+        },
+        {
+          "name": "崇佛诚心之铠",
+          "category": "armor",
+          "slot": "chest",
+          "style": "samurai",
+          "armorType": "heavy",
+          "setName": "十一面观音的庇佑",
+          "description": "套装：十一面观音的庇佑。2件：毒抗性+10；3件：体力恢复量+10%；4件：格挡成功赋予承受伤害减少；5件：防御精力消耗降低-8%；6件：无伤近距离伤害+10%；7件：伤害反映毒抗性A。标准属性需求：刚18、武17。",
+          "weight": 37.1,
+          "toughness": 312,
+          "verified": false
+        },
+        {
+          "name": "田村后裔之铠",
+          "category": "armor",
+          "slot": "chest",
+          "style": "samurai",
+          "armorType": "heavy",
+          "setName": "坂上党的骄傲",
+          "description": "套装：坂上党的骄傲。2件：体力+150；3件：被攻击承受伤害降低-4%；4件：箭矢持有上限+3；5件：残心精力恢复+8%；6件：不消耗箭弹+20%；7件：攻防强化枪D+。标准属性需求：刚19、武19。",
+          "weight": 37.7,
+          "toughness": 312,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "source": "ARPGDB Nioh 3 Accessories Patch 3.00.02",
+      "sets": [],
+      "equipments": [
+        {
+          "name": "算盘",
+          "category": "accessory",
+          "slot": "accessory",
+          "description": "英文原名：Abacus。固定效果：获得金钱+3.1%。",
+          "verified": false
+        },
+        {
+          "name": "兄弟护身符",
+          "category": "accessory",
+          "slot": "accessory",
+          "description": "英文原名：Brothers' Omamori。固定效果：防御力+10。",
+          "verified": false
+        },
+        {
+          "name": "梳子",
+          "category": "accessory",
+          "slot": "accessory",
+          "description": "英文原名：Comb。固定效果：精华槽量表增加+1.4%。",
+          "verified": false
+        },
+        {
+          "name": "占卜盘",
+          "category": "accessory",
+          "slot": "accessory",
+          "description": "英文原名：Divination Board。固定效果：阴阳术术力+20。",
+          "verified": false
+        },
+        {
+          "name": "龙笛",
+          "category": "accessory",
+          "slot": "accessory",
+          "description": "英文原名：Dragon Whistle。固定效果：自动回收刀冢+20.0%。",
+          "verified": false
+        },
+        {
+          "name": "扇子",
+          "category": "accessory",
+          "slot": "accessory",
+          "description": "英文原名：Fan。固定效果：精力恢复速度+3.0%。",
+          "verified": false
+        },
+        {
+          "name": "扇子（绝境）",
+          "category": "accessory",
+          "slot": "accessory",
+          "description": "英文原名：Fan (Critical)。固定效果：绝境时精力恢复速度+8.9%。",
+          "verified": false
+        },
+        {
+          "name": "扇子（无伤）",
+          "category": "accessory",
+          "slot": "accessory",
+          "description": "英文原名：Fan (Unscathed)。固定效果：无伤时精力恢复速度+3.6%。",
+          "verified": false
+        },
+        {
+          "name": "火护身符",
+          "category": "accessory",
+          "slot": "accessory",
+          "description": "英文原名：Fire Omamori。固定效果：火属性伤害降低+15。",
+          "verified": false
+        },
+        {
+          "name": "葫芦",
+          "category": "accessory",
+          "slot": "accessory",
+          "description": "英文原名：Gourd。固定效果：获得精华+1.8%。",
+          "verified": false
+        },
+        {
+          "name": "手镜",
+          "category": "accessory",
+          "slot": "accessory",
+          "description": "英文原名：Hand Mirror。固定效果：魂核掉落率+4.5%。",
+          "verified": false
+        },
+        {
+          "name": "日本剪刀",
+          "category": "accessory",
+          "slot": "accessory",
+          "description": "英文原名：Japanese Scissors。固定效果：灵力+4.0。",
+          "verified": false
+        },
+        {
+          "name": "弘法大师念珠",
+          "category": "accessory",
+          "slot": "accessory",
+          "style": "ninja",
+          "description": "英文原名：Kobo Daishi's Beads。忍者专用饰品，属于弘法大师套装（Devout Practitioner）。",
+          "verified": false
+        },
+        {
+          "name": "雷护身符",
+          "category": "accessory",
+          "slot": "accessory",
+          "description": "英文原名：Lightning Omamori。固定效果：雷属性伤害降低+15。",
+          "verified": false
+        },
+        {
+          "name": "勾玉",
+          "category": "accessory",
+          "slot": "accessory",
+          "description": "英文原名：Magatama。固定效果：灵力增加量+1.4%。",
+          "verified": false
+        },
+        {
+          "name": "勾玉（绝境）",
+          "category": "accessory",
+          "slot": "accessory",
+          "description": "英文原名：Magatama (Critical)。固定效果：绝境时灵力增加量+4.1%。",
+          "verified": false
+        },
+        {
+          "name": "勾玉（无伤）",
+          "category": "accessory",
+          "slot": "accessory",
+          "description": "英文原名：Magatama (Unscathed)。固定效果：无伤时灵力增加量+1.7%。",
+          "verified": false
+        },
+        {
+          "name": "八尺勾玉",
+          "category": "accessory",
+          "slot": "accessory",
+          "style": "ninja",
+          "description": "英文原名：Magatama Yasakani。忍者专用饰品。来源页面未列出固定效果。",
+          "verified": false
+        },
+        {
+          "name": "药箱（道具掉落率）",
+          "category": "accessory",
+          "slot": "accessory",
+          "description": "英文原名：Medicine Case (Item Drop Rate)。固定效果：道具掉落率+3.1%。",
+          "verified": false
+        },
+        {
+          "name": "药箱（药品效果）",
+          "category": "accessory",
+          "slot": "accessory",
+          "description": "英文原名：Medicine Case (Medicine Efficacy)。固定效果：药品效果+2.8%。",
+          "verified": false
+        }
+      ]
+    }
+  ]
+}
