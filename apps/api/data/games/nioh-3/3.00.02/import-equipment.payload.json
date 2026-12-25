@@ -1,120 +1,706 @@
 {
-  "source": "ARPGDB Nioh 3 Wayfarer Set detail page",
-  "sets": [
-    {
-      "name": "Wayfarer Set",
-      "description": "Single Sword's Reverie. Light armor set. Five armor pieces; set thresholds are cumulative.",
-      "bonuses": [
-        {
-          "requiredCount": 2,
-          "name": "Life Recovery (Arts Proficiency Attack) D",
-          "description": "Life Recovery (Arts Proficiency Attack) D."
-        },
-        {
-          "requiredCount": 3,
-          "name": "Strong Attack Damage +7.9%",
-          "description": "Strong Attack Damage +7.9%.",
-          "effectDefinitionCode": "strong_attack_damage"
-        },
-        {
-          "requiredCount": 4,
-          "name": "Martial Art Ki Damage +9.1%",
-          "description": "Martial Art Ki Damage +9.1%.",
-          "effectDefinitionCode": "weapon_skill_ki_damage"
-        },
-        {
-          "requiredCount": 5,
-          "name": "Damage Bonus (Heart)",
-          "description": "Damage Bonus (Heart). The source lists this as a scaling-grade effect without a numeric value."
-        },
-        {
-          "requiredCount": 6,
-          "name": "Rising Tide",
-          "description": "Rising Tide. Special set effect; source does not provide a numeric value."
-        }
-      ]
-    }
-  ],
+  "source": "仁王3武器数据表",
+  "sets": [],
   "equipments": [
     {
-      "name": "Wayfarer's Headband",
-      "category": "armor",
-      "slot": "helmet",
-      "rarity": null,
-      "style": null,
-      "armorType": "light",
-      "description": "Wayfarer Set armor piece. Individual item stats/affixes are not included in this first smoke-test batch.",
-      "source": "https://arpgdb.com/nioh-3/items/wayfarer-set/",
-      "verified": true,
-      "setName": "Wayfarer Set",
-      "stats": [],
-      "scalings": [],
-      "requirements": [],
-      "affixes": []
+      "name": "双木刀",
+      "category": "weapon",
+      "slot": "dual_swords",
+      "style": "samurai",
+      "breakValue": 43,
+      "blockValue": 50,
+      "description": "参考能力值：心 | 武 | 咒\n固有词条：无",
+      "verified": false
     },
     {
-      "name": "Wayfarer's Vest",
-      "category": "armor",
-      "slot": "chest",
-      "rarity": null,
-      "style": null,
-      "armorType": "light",
-      "description": "Wayfarer Set armor piece. Individual item stats/affixes are not included in this first smoke-test batch.",
-      "source": "https://arpgdb.com/nioh-3/items/wayfarer-set/",
-      "verified": true,
-      "setName": "Wayfarer Set",
-      "stats": [],
-      "scalings": [],
-      "requirements": [],
-      "affixes": []
+      "name": "美浓传太刀双刀",
+      "category": "weapon",
+      "slot": "dual_swords",
+      "style": "samurai",
+      "breakValue": 50,
+      "blockValue": 40,
+      "description": "参考能力值：心 | 武 | 咒\n固有词条：上段架势攻击伤害 +4.2%",
+      "verified": false
     },
     {
-      "name": "Wayfarer's Sleevelets",
-      "category": "armor",
-      "slot": "gloves",
-      "rarity": null,
-      "style": null,
-      "armorType": "light",
-      "description": "Wayfarer Set armor piece. Individual item stats/affixes are not included in this first smoke-test batch.",
-      "source": "https://arpgdb.com/nioh-3/items/wayfarer-set/",
-      "verified": true,
-      "setName": "Wayfarer Set",
-      "stats": [],
-      "scalings": [],
-      "requirements": [],
-      "affixes": []
+      "name": "相州传太刀双刀",
+      "category": "weapon",
+      "slot": "dual_swords",
+      "style": "samurai",
+      "breakValue": 50,
+      "blockValue": 40,
+      "description": "参考能力值：心 | 武 | 咒\n固有词条：强攻击精力伤害 +1.9%",
+      "verified": false
     },
     {
-      "name": "Wayfarer's Hakama",
-      "category": "armor",
-      "slot": "legs",
-      "rarity": null,
-      "style": null,
-      "armorType": "light",
-      "description": "Wayfarer Set armor piece. Individual item stats/affixes are not included in this first smoke-test batch.",
-      "source": "https://arpgdb.com/nioh-3/items/wayfarer-set/",
-      "verified": true,
-      "setName": "Wayfarer Set",
-      "stats": [],
-      "scalings": [],
-      "requirements": [],
-      "affixes": []
+      "name": "关物太刀双刀",
+      "category": "weapon",
+      "slot": "dual_swords",
+      "style": "samurai",
+      "breakValue": 50,
+      "blockValue": 40,
+      "description": "参考能力值：心 | 武 | 咒\n固有词条：上段武技伤害 +4.4%",
+      "verified": false
     },
     {
-      "name": "Wayfarer's Footwear",
-      "category": "armor",
-      "slot": "boots",
-      "rarity": null,
-      "style": null,
-      "armorType": "light",
-      "description": "Wayfarer Set armor piece. Individual item stats/affixes are not included in this first smoke-test batch.",
-      "source": "https://arpgdb.com/nioh-3/items/wayfarer-set/",
-      "verified": true,
-      "setName": "Wayfarer Set",
-      "stats": [],
-      "scalings": [],
-      "requirements": [],
-      "affixes": []
+      "name": "地狱锯",
+      "category": "weapon",
+      "slot": "dual_swords",
+      "style": "samurai",
+      "breakValue": 43,
+      "blockValue": 50,
+      "description": "参考能力值：心 | 武 | 咒\n固有词条：获得精华增加灵力 C\n工法书获取：狱卒鬼(针山)掉落",
+      "verified": false
+    },
+    {
+      "name": "关兼则双刀",
+      "category": "weapon",
+      "slot": "dual_swords",
+      "style": "samurai",
+      "breakValue": 50,
+      "blockValue": 40,
+      "description": "参考能力值：心 | 武 | 咒\n固有词条：下段武技精力伤害 +4.4%",
+      "verified": false
+    },
+    {
+      "name": "御一门众双刀",
+      "category": "weapon",
+      "slot": "dual_swords",
+      "style": "samurai",
+      "breakValue": 50,
+      "blockValue": 40,
+      "description": "参考能力值：心 | 武 | 咒\n固有词条：二心将领：2件：体力 +110；3件：武技精力消耗降低 -10.0%；4件：武技吸取体力 +1.0%；5件：武技赋予▲多才多艺（精力消耗减轻）；6件：攻防强化（双刀） D+\n备注：多才多艺（精力消耗减轻）：转心后发动精力消耗减轻效果。以不同种类武技命中目标可累积次数，累积次数越高，精力消耗减轻效果越高。",
+      "verified": false
+    },
+    {
+      "name": "染血双锲",
+      "category": "weapon",
+      "slot": "dual_swords",
+      "style": "samurai",
+      "breakValue": 50,
+      "blockValue": 40,
+      "description": "参考能力值：心 | 武 | 咒\n固有词条：强攻击伤害 +4.2%",
+      "verified": false
+    },
+    {
+      "name": "山姥菜刀",
+      "category": "weapon",
+      "slot": "dual_swords",
+      "style": "samurai",
+      "breakValue": 50,
+      "blockValue": 40,
+      "description": "参考能力值：心 | 武 | 咒\n固有词条：获得精华增加灵力 C\n工法书获取：山姥掉落",
+      "verified": false
+    },
+    {
+      "name": "不动国行·药研藤四郎",
+      "category": "weapon",
+      "slot": "dual_swords",
+      "style": "samurai",
+      "breakValue": 43,
+      "blockValue": 50,
+      "description": "参考能力值：心 | 武 | 咒\n固有词条：三恶妄为：2件：追击和近身刺击可恢复体力 +100；3件：对处于▼麻痹状态敌人的近距离伤害 +50.0%；4件：近距离攻击精力伤害 +4.0%；5件：施加▼麻痹状态造成精力伤害；6件：追击和近身刺击伤害 +20.0%",
+      "verified": false
+    },
+    {
+      "name": "狮子王·骨食",
+      "category": "weapon",
+      "slot": "dual_swords",
+      "style": "samurai",
+      "breakValue": 50,
+      "blockValue": 40,
+      "description": "参考能力值：心 | 武 | 咒\n固有词条：赋予风属性 +8",
+      "verified": false
+    },
+    {
+      "name": "弟君双刀",
+      "category": "weapon",
+      "slot": "dual_swords",
+      "style": "samurai",
+      "breakValue": 50,
+      "blockValue": 40,
+      "description": "参考能力值：心 | 武 | 咒\n固有词条：聪慧心鬼：2件：守护灵技的精力伤害 +7.2%；3件：追击和近身刺击可恢复体力 102；4件：九十九化身结束时赋予▲畏惧无效；5件：连续攻击精力伤害增加 C-；6件：追击与近身刺击赋予▲昂神",
+      "verified": false
+    },
+    {
+      "name": "大般若长光·刨切",
+      "category": "weapon",
+      "slot": "dual_swords",
+      "style": "samurai",
+      "breakValue": 50,
+      "blockValue": 40,
+      "description": "参考能力值：心 | 武 | 咒\n固有词条：风流才智之士：2件：幸运 +15；3件：被攻击时承受的伤害降低 -2.0%；4件：简单命中时赋予▼承受伤害增加 +11.0%；5件：火枪动作加快；6件：伤害反映（幸运） B+；7件：幸运 +60",
+      "verified": false
+    },
+    {
+      "name": "来国次双刀",
+      "category": "weapon",
+      "slot": "dual_swords",
+      "style": "samurai",
+      "breakValue": 43,
+      "blockValue": 50,
+      "description": "参考能力值：心 | 武 | 咒\n固有词条：中段架式攻击伤害 +4.2%",
+      "verified": false
+    },
+    {
+      "name": "和泉守兼定·葵纹越前康继",
+      "category": "weapon",
+      "slot": "dual_swords",
+      "style": "samurai",
+      "breakValue": 43,
+      "blockValue": 50,
+      "description": "参考能力值：心 | 武 | 咒\n固有词条：对精力耗尽敌人的近距离伤害 +4.9%",
+      "verified": false
+    },
+    {
+      "name": "本庄正宗·军刀",
+      "category": "weapon",
+      "slot": "dual_swords",
+      "style": "samurai",
+      "breakValue": 50,
+      "blockValue": 40,
+      "description": "参考能力值：心 | 武 | 咒\n固有词条：神君再临：2件：守护灵技命中可吸取体力 +20；3件：九十九化身时的耐久力 +8.2%；4件：灵力增加量反映（精华槽） C-；5件：九十九化身时的属性伤害 +7.2%；6件：水属性伤害 +12.0%",
+      "verified": false
+    },
+    {
+      "name": "一期一振·亲子藤四郎",
+      "category": "weapon",
+      "slot": "dual_swords",
+      "style": "samurai",
+      "breakValue": 50,
+      "blockValue": 40,
+      "description": "参考能力值：心 | 武 | 咒\n固有词条：近距离攻击伤害 +3.8%",
+      "verified": false
+    },
+    {
+      "name": "狱妖双刀",
+      "category": "weapon",
+      "slot": "dual_swords",
+      "style": "samurai",
+      "breakValue": 50,
+      "blockValue": 40,
+      "description": "参考能力值：心 | 武 | 咒\n固有词条：近距离攻击伤害（地狱）+6.0%\n工法书获取：数字豪华版特典",
+      "verified": false
+    },
+    {
+      "name": "木刀",
+      "category": "weapon",
+      "slot": "sword",
+      "style": "samurai",
+      "breakValue": 50,
+      "blockValue": 28,
+      "description": "参考能力值：心 | 武 | 智\n固有词条：无",
+      "verified": false
+    },
+    {
+      "name": "备前传太刀",
+      "category": "weapon",
+      "slot": "sword",
+      "style": "samurai",
+      "breakValue": 69,
+      "blockValue": 38,
+      "description": "参考能力值：心 | 武 | 智\n固有词条：上段架势攻击的精力消耗降低 -1.9%",
+      "verified": false
+    },
+    {
+      "name": "千手院太刀",
+      "category": "weapon",
+      "slot": "sword",
+      "style": "samurai",
+      "breakValue": 69,
+      "blockValue": 38,
+      "description": "参考能力值：心 | 武 | 智\n固有词条：防御精力消耗降低 -2.1%",
+      "verified": false
+    },
+    {
+      "name": "备前长船",
+      "category": "weapon",
+      "slot": "sword",
+      "style": "samurai",
+      "breakValue": 69,
+      "blockValue": 38,
+      "description": "参考能力值：心 | 武 | 智\n固有词条：强攻击精力消耗降低 -1.9%",
+      "verified": false
+    },
+    {
+      "name": "当麻国行",
+      "category": "weapon",
+      "slot": "sword",
+      "style": "samurai",
+      "breakValue": 69,
+      "blockValue": 38,
+      "description": "参考能力值：心 | 武 | 智\n固有词条：中段架势攻击伤害 +4.2%",
+      "verified": false
+    },
+    {
+      "name": "长船兼光",
+      "category": "weapon",
+      "slot": "sword",
+      "style": "samurai",
+      "breakValue": 69,
+      "blockValue": 38,
+      "description": "参考能力值：心 | 武 | 智\n固有词条：强攻击伤害 +4.2%",
+      "verified": false
+    },
+    {
+      "name": "九字兼定",
+      "category": "weapon",
+      "slot": "sword",
+      "style": "samurai",
+      "breakValue": 69,
+      "blockValue": 38,
+      "description": "参考能力值：心 | 武 | 智\n固有词条：近距离攻击精力伤害 +1.5%",
+      "verified": false
+    },
+    {
+      "name": "楚叶矢之剑",
+      "category": "weapon",
+      "slot": "sword",
+      "style": "samurai",
+      "breakValue": 69,
+      "blockValue": 38,
+      "description": "参考能力值：心 | 武 | 智\n固有词条：太平先驱：\n2：获得武功 +4.2%\n3：承受伤害增加灵力 C-\n4：防御反映（心） C\n5：双灵庇佑\n6：反映变化（忍者）\n备注：双灵庇佑可同时获得两种风格的守护灵特殊效果；反映变化（忍者）会将忍者风格近战武器的参考能力值变更为武士风格参考能力值。",
+      "verified": false
+    },
+    {
+      "name": "大天狗正家",
+      "category": "weapon",
+      "slot": "sword",
+      "style": "samurai",
+      "breakValue": 69,
+      "blockValue": 38,
+      "description": "参考能力值：心 | 武 | 智\n固有词条：剑禅一致：\n2：格挡成功时赋予▲造成伤害增加\n3：防御反映（心） C-\n4：空手格挡赋予▲次击衰气\n5：攻防强化（刀） D+\n工法书获取：任务【武道·奥传】报酬\n备注：次击衰气表示下次攻击造成的精力伤害增加。",
+      "verified": false
+    },
+    {
+      "name": "薄绿",
+      "category": "weapon",
+      "slot": "sword",
+      "style": "samurai",
+      "breakValue": 69,
+      "blockValue": 38,
+      "description": "参考能力值：心 | 武 | 智\n固有词条：凋零勇将：\n2：{武|忍}防御精力消耗降低 -4.2%\n3：冬月伤害 +5.2%\n4：格挡赋予▲精力恢复速度增加\n5：格挡造成精力伤害\n6：对攻击力的反映（武） D+\n备注：{武|忍}表示此效果对未装备的风格亦有效。该武器有忍刀与武士刀版本，对应不同套装。",
+      "verified": false
+    },
+    {
+      "name": "鬼切",
+      "category": "weapon",
+      "slot": "sword",
+      "style": "samurai",
+      "breakValue": 69,
+      "blockValue": 38,
+      "description": "参考能力值：心 | 武 | 智\n固有词条：赖光四天王之首：\n2：体力 +150\n3：武技伤害 +13.0%\n4：攻防强化（手甲） C\n5：精力恢复速度 +15.0%\n6：武技精力伤害降低 -15.0%\n7：对攻击力的反映（武） A",
+      "verified": false
+    },
+    {
+      "name": "童子切安纲",
+      "category": "weapon",
+      "slot": "sword",
+      "style": "samurai",
+      "breakValue": 69,
+      "blockValue": 38,
+      "description": "参考能力值：心 | 武 | 智\n固有词条：近距离攻击伤害 +3.8%",
+      "verified": false
+    },
+    {
+      "name": "髭切",
+      "category": "weapon",
+      "slot": "sword",
+      "style": "samurai",
+      "breakValue": 69,
+      "blockValue": 38,
+      "description": "参考能力值：心 | 武 | 智\n固有词条：武家政权之基石：\n2：武技精力消耗降低 -5.7%\n3：敌人的▼风状态累积 +10.0%\n4：身处常世时恢复体力\n5：造成风属性伤害时增加灵力 C+\n6：近距离攻击伤害（常世内） +12.0%\n7：伤害反映（灵力） A\n工法书获取：源赖朝掉落",
+      "verified": false
+    },
+    {
+      "name": "笑面青江",
+      "category": "weapon",
+      "slot": "sword",
+      "style": "samurai",
+      "breakValue": 69,
+      "blockValue": 38,
+      "description": "参考能力值：心 | 武 | 智\n固有词条：上段架式攻击伤害 +4.2%",
+      "verified": false
+    },
+    {
+      "name": "大典太光世",
+      "category": "weapon",
+      "slot": "sword",
+      "style": "samurai",
+      "breakValue": 69,
+      "blockValue": 38,
+      "description": "参考能力值：心 | 武 | 智\n固有词条：赋予水属性 +8",
+      "verified": false
+    },
+    {
+      "name": "蜥蜴丸",
+      "category": "weapon",
+      "slot": "sword",
+      "style": "samurai",
+      "breakValue": 69,
+      "blockValue": 38,
+      "description": "参考能力值：心 | 武 | 智\n固有词条：获得精华增加灵力 C",
+      "verified": false
+    },
+    {
+      "name": "长曾袮虎彻",
+      "category": "weapon",
+      "slot": "sword",
+      "style": "samurai",
+      "breakValue": 69,
+      "blockValue": 38,
+      "description": "参考能力值：心 | 武 | 智\n固有词条：速攻击吸取体力 5%\n工法书获取：近藤勇掉落",
+      "verified": false
+    },
+    {
+      "name": "鬼丸国纲",
+      "category": "weapon",
+      "slot": "sword",
+      "style": "samurai",
+      "breakValue": 69,
+      "blockValue": 38,
+      "description": "参考能力值：心 | 武 | 智\n固有词条：武技伤害 +4.0%",
+      "verified": false
+    },
+    {
+      "name": "邪马台国之剑",
+      "category": "weapon",
+      "slot": "sword",
+      "style": "samurai",
+      "breakValue": 69,
+      "blockValue": 38,
+      "description": "参考能力值：心 | 武 | 智\n固有词条：吸收精华后赋予▲造成伤害增加\n工法书获取：邪马台国小兵掉落",
+      "verified": false
+    },
+    {
+      "name": "加州清光",
+      "category": "weapon",
+      "slot": "sword",
+      "style": "samurai",
+      "breakValue": 69,
+      "blockValue": 38,
+      "description": "参考能力值：心 | 武 | 智\n固有词条：薄命之剑\n工法书获取：冲田总司掉落",
+      "verified": false
+    },
+    {
+      "name": "家光的装饰刀",
+      "category": "weapon",
+      "slot": "sword",
+      "style": "samurai",
+      "breakValue": 69,
+      "blockValue": 38,
+      "description": "参考能力值：心 | 武 | 智\n固有词条：灵力增加量 +0.7%\n工法书获取：任务【宿怨的尽头】收集品",
+      "verified": false
+    },
+    {
+      "name": "处斩丽刀",
+      "category": "weapon",
+      "slot": "sword",
+      "style": "samurai",
+      "breakValue": 69,
+      "blockValue": 38,
+      "description": "参考能力值：心 | 武 | 智\n固有词条：聪慧心鬼：\n2：守护灵技的精力伤害 +7.2%\n3：追击和近身刺击可恢复体力 102\n4：九十九化身结束时赋予▲畏惧无效\n5：连续攻击精力伤害增加 C-\n6：追击与近身刺击赋予▲昂神\n工法书获取：于【宿怨的尽头】选择【杀死国松】获得；或二周目通关后获得\n备注：畏惧无效表示受到敌人攻击也不会畏惧；昂神表示获得灵力增加。",
+      "verified": false
+    },
+    {
+      "name": "狱妖刀",
+      "category": "weapon",
+      "slot": "sword",
+      "style": "samurai",
+      "breakValue": 69,
+      "blockValue": 38,
+      "description": "参考能力值：心 | 武 | 智\n固有词条：近距离攻击伤害（地狱）+6.0%\n工法书获取：数字豪华版特典",
+      "verified": false
+    },
+    {
+      "name": "木枪",
+      "category": "weapon",
+      "slot": "spear",
+      "style": "samurai",
+      "breakValue": 56,
+      "blockValue": 37,
+      "description": "参考能力值：体 | 心 | 技\n固有词条：无",
+      "verified": false
+    },
+    {
+      "name": "长枪",
+      "category": "weapon",
+      "slot": "spear",
+      "style": "samurai",
+      "breakValue": 60,
+      "blockValue": 45,
+      "description": "参考能力值：体 | 心 | 技\n固有词条：下段架势攻击的精力消耗降低 -1.9%",
+      "verified": false
+    },
+    {
+      "name": "数枪",
+      "category": "weapon",
+      "slot": "spear",
+      "style": "samurai",
+      "breakValue": 60,
+      "blockValue": 45,
+      "description": "参考能力值：体 | 心 | 技\n固有词条：上段架势攻击伤害 +4.2%",
+      "verified": false
+    },
+    {
+      "name": "单镰枪",
+      "category": "weapon",
+      "slot": "spear",
+      "style": "samurai",
+      "breakValue": 60,
+      "blockValue": 45,
+      "description": "参考能力值：体 | 心 | 技\n固有词条：中段架势攻击伤害 +4.2%",
+      "verified": false
+    },
+    {
+      "name": "万骨",
+      "category": "weapon",
+      "slot": "spear",
+      "style": "samurai",
+      "breakValue": 60,
+      "blockValue": 45,
+      "description": "参考能力值：体 | 心 | 技\n固有词条：灵力增加量 +0.7%",
+      "verified": false
+    },
+    {
+      "name": "十字枪",
+      "category": "weapon",
+      "slot": "spear",
+      "style": "samurai",
+      "breakValue": 60,
+      "blockValue": 45,
+      "description": "参考能力值：体 | 心 | 技\n固有词条：中段架势攻击的精力消耗降低 -1.9%",
+      "verified": false
+    },
+    {
+      "name": "组长之枪",
+      "category": "weapon",
+      "slot": "spear",
+      "style": "samurai",
+      "breakValue": 60,
+      "blockValue": 45,
+      "description": "参考能力值：体 | 心 | 技\n固有词条：上段武技伤害 +4.4%",
+      "verified": false
+    },
+    {
+      "name": "侍童十字枪",
+      "category": "weapon",
+      "slot": "spear",
+      "style": "samurai",
+      "breakValue": 60,
+      "blockValue": 45,
+      "description": "参考能力值：体 | 心 | 技\n固有词条：武技精力伤害 +2.5%",
+      "verified": false
+    },
+    {
+      "name": "小松明",
+      "category": "weapon",
+      "slot": "spear",
+      "style": "samurai",
+      "breakValue": 60,
+      "blockValue": 45,
+      "description": "参考能力值：体 | 心 | 技\n固有词条：速攻击吸取体力 5%",
+      "verified": false
+    },
+    {
+      "name": "武者十字枪",
+      "category": "weapon",
+      "slot": "spear",
+      "style": "samurai",
+      "breakValue": 60,
+      "blockValue": 45,
+      "description": "参考能力值：体 | 心 | 技\n固有词条：下段架势攻击伤害 +4.2%",
+      "verified": false
+    },
+    {
+      "name": "古笼火之枪",
+      "category": "weapon",
+      "slot": "spear",
+      "style": "samurai",
+      "breakValue": 60,
+      "blockValue": 45,
+      "description": "参考能力值：体 | 心 | 技\n固有词条：赋予火属性 +8\n工法书获取：古笼火掉落",
+      "verified": false
+    },
+    {
+      "name": "步兵大将之枪",
+      "category": "weapon",
+      "slot": "spear",
+      "style": "samurai",
+      "breakValue": 60,
+      "blockValue": 45,
+      "description": "参考能力值：体 | 心 | 技\n固有词条：强攻击精力消耗降低 -1.9%",
+      "verified": false
+    },
+    {
+      "name": "牛角十字枪",
+      "category": "weapon",
+      "slot": "spear",
+      "style": "samurai",
+      "breakValue": 60,
+      "blockValue": 45,
+      "description": "参考能力值：体 | 心 | 技\n固有词条：近距离攻击精力伤害 +1.5%",
+      "verified": false
+    },
+    {
+      "name": "蜻蛉切",
+      "category": "weapon",
+      "slot": "spear",
+      "style": "samurai",
+      "breakValue": 60,
+      "blockValue": 45,
+      "description": "参考能力值：体 | 心 | 技\n固有词条：东国无双的荣耀：\n2：武技伤害 +5.0%\n3：被攻击时承受的伤害降低 -3.0%\n4：雷属性伤害 +4.0%\n5：对攻击力的反映（体） C+\n6：造成雷属性伤害时吸取体力 B+",
+      "verified": false
+    },
+    {
+      "name": "穿岩十字枪",
+      "category": "weapon",
+      "slot": "spear",
+      "style": "samurai",
+      "breakValue": 60,
+      "blockValue": 45,
+      "description": "参考能力值：体 | 心 | 技\n固有词条：刺击伤害 +4.2%",
+      "verified": false
+    },
+    {
+      "name": "瓮通枪",
+      "category": "weapon",
+      "slot": "spear",
+      "style": "samurai",
+      "breakValue": 60,
+      "blockValue": 45,
+      "description": "参考能力值：体 | 心 | 技\n固有词条：近距离攻击伤害 +3.8%",
+      "verified": false
+    },
+    {
+      "name": "千鸟十字枪",
+      "category": "weapon",
+      "slot": "spear",
+      "style": "samurai",
+      "breakValue": 60,
+      "blockValue": 45,
+      "description": "参考能力值：体 | 心 | 技\n固有词条：近距离攻击的精力伤害降低 -1.7%",
+      "verified": false
+    },
+    {
+      "name": "人间无骨",
+      "category": "weapon",
+      "slot": "spear",
+      "style": "samurai",
+      "breakValue": 60,
+      "blockValue": 45,
+      "description": "参考能力值：体 | 心 | 技\n固有词条：武技伤害 +4.0%",
+      "verified": false
+    },
+    {
+      "name": "鬼半藏之枪",
+      "category": "weapon",
+      "slot": "spear",
+      "style": "samurai",
+      "breakValue": 60,
+      "blockValue": 45,
+      "description": "参考能力值：体 | 心 | 技\n固有词条：背后攻击伤害 +4.5%",
+      "verified": false
+    },
+    {
+      "name": "御手杵",
+      "category": "weapon",
+      "slot": "spear",
+      "style": "samurai",
+      "breakValue": 60,
+      "blockValue": 45,
+      "description": "参考能力值：体 | 心 | 技\n固有词条：中段架势攻击吸取体力 +4%",
+      "verified": false
+    },
+    {
+      "name": "皆朱枪",
+      "category": "weapon",
+      "slot": "spear",
+      "style": "samurai",
+      "breakValue": 60,
+      "blockValue": 45,
+      "description": "参考能力值：体 | 心 | 技\n固有词条：横行天下的倾奇者：\n2：崩解 +4\n3：体力 +159\n4：强攻击伤害 +6.0%\n5：幸运 +40\n6：强攻击伤害 +8.0%",
+      "verified": false
+    },
+    {
+      "name": "日本号",
+      "category": "weapon",
+      "slot": "spear",
+      "style": "samurai",
+      "breakValue": 60,
+      "blockValue": 45,
+      "description": "参考能力值：体 | 心 | 技\n固有词条：赋予火属性 +8",
+      "verified": false
+    },
+    {
+      "name": "邪马台国之矛",
+      "category": "weapon",
+      "slot": "spear",
+      "style": "samurai",
+      "breakValue": 60,
+      "blockValue": 45,
+      "description": "参考能力值：体 | 心 | 技\n固有词条：中段架式防御精力消耗降低 -2.3%\n工法书获取：邪马台国小兵掉落",
+      "verified": false
+    },
+    {
+      "name": "地狱刺叉",
+      "category": "weapon",
+      "slot": "spear",
+      "style": "samurai",
+      "breakValue": 60,
+      "blockValue": 45,
+      "description": "参考能力值：体 | 心 | 技\n固有词条：下段武技精力伤害 +4.4%\n工法书获取：狱卒鬼（焦热）掉落",
+      "verified": false
+    },
+    {
+      "name": "地狱冰枪",
+      "category": "weapon",
+      "slot": "spear",
+      "style": "samurai",
+      "breakValue": 60,
+      "blockValue": 45,
+      "description": "参考能力值：体 | 心 | 技\n固有词条：武技精力消耗降低 -2.0%\n工法书获取：狱卒鬼（八寒）掉落",
+      "verified": false
+    },
+    {
+      "name": "狱妖之枪",
+      "category": "weapon",
+      "slot": "spear",
+      "style": "samurai",
+      "breakValue": 60,
+      "blockValue": 45,
+      "description": "参考能力值：体 | 心 | 技\n固有词条：近距离攻击伤害（地狱）+6.0%\n工法书获取：数字豪华版特典",
+      "verified": false
+    },
+    {
+      "name": "白鸟枪",
+      "category": "weapon",
+      "slot": "spear",
+      "style": "samurai",
+      "breakValue": 60,
+      "blockValue": 45,
+      "description": "参考能力值：体 | 心 | 技\n固有词条：伤害反映（弓伤害） D+",
+      "verified": false
+    },
+    {
+      "name": "畀沙门戟",
+      "category": "weapon",
+      "slot": "spear",
+      "style": "samurai",
+      "breakValue": 60,
+      "blockValue": 45,
+      "description": "参考能力值：体 | 心 | 技\n固有词条：坂上党的骄傲：\n2：体力 +150\n3：被攻击时承受的伤害降低 -4.0%\n4：箭矢持有数量上限 +3\n5：残心精力恢复量 +8.0%\n6：不消耗箭弹 +20.0%\n7：攻防强化（枪） D+",
+      "verified": false
+    },
+    {
+      "name": "隼风矛",
+      "category": "weapon",
+      "slot": "spear",
+      "style": "samurai",
+      "breakValue": 60,
+      "blockValue": 45,
+      "description": "参考能力值：体 | 心 | 技\n固有词条：弓伤害 +2.0%",
+      "verified": false
     }
   ]
 }
